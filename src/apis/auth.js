@@ -42,6 +42,33 @@ export const verifyOTP = async (data) => {
   }
 };
 
+/**
+ * Đưa giỏ hàng lúc chưa đăng nhập (localStorage) vào giỏ của tài khoản rồi xoá bản local.
+ * Món không thêm được (hết hàng, ngừng bán...) thì bỏ qua để không chặn việc đăng nhập.
+ */
+const mergeGuestCart = async () => {
+  let guestItems = [];
+  try {
+    guestItems = JSON.parse(localStorage.getItem("cart")) || [];
+  } catch {
+    guestItems = [];
+  }
+  for (const item of guestItems) {
+    if (!item?.variantId) continue;
+    try {
+      await request(axiosPrivate, {
+        url: "/carts",
+        method: "POST",
+        data: { variantId: item.variantId, quantity: Math.max(1, Number(item.quantity) || 1) },
+      });
+    } catch (error) {
+      console.warn("Skip guest cart item", item.variantId, error?.message);
+    }
+  }
+  localStorage.removeItem("cart");
+  localStorage.removeItem("selectedProductsForCheckout");
+};
+
 export const login = async (data) => {
   try {
     const { usernameOrEmail, password } = data;
@@ -58,7 +85,7 @@ export const login = async (data) => {
     localStorage.setItem("refreshToken", refreshToken);
     localStorage.setItem("fullName", fullName);
     localStorage.setItem("role", role);
-    localStorage.removeItem("cart");
+    await mergeGuestCart();
     syncLanguageAfterLogin(language);
     return response.data;
   } catch (error) {

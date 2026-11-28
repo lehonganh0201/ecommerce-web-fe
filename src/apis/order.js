@@ -12,7 +12,9 @@ export const createdOrder = async (data) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi ở đặt hàng:", error);
-    throw new Error(t("shopApi:order.createFailed"));
+    // Giữ lý do từ backend (hết hàng, ngừng bán...) để báo cho khách.
+    const reason = typeof error?.errors === "string" ? error.errors : error?.response?.data?.errors;
+    throw new Error(typeof reason === "string" && reason ? reason : t("shopApi:order.createFailed"));
   }
 };
 

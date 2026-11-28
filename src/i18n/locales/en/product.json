@@ -109,7 +109,9 @@
   },
   "item": {
     "sold_one": "Sold: {{count}}",
-    "sold_other": "Sold: {{count}}"
+    "sold_other": "Sold: {{count}}",
+    "selectVariantFirst": "This product has several options, please choose one",
+    "outOfStock": "Out of stock"
   },
   "filter": {
     "categories": "Product categories",

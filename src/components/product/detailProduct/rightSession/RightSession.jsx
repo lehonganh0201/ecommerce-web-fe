@@ -134,8 +134,9 @@ const RightSession = ({ product, onPreviewImage }) => {
           quantity: quantityToAdd,
         };
 
-        await addToCart(data);
-        dispatch(setQuantityOfCart(quantityOfCart + quantityToAdd));
+        const cart = await addToCart(data);
+        // Header đếm số dòng trong giỏ khi đã đăng nhập.
+        dispatch(setQuantityOfCart(cart?.data?.items?.length ?? quantityOfCart + 1));
         toast.success(t("detail.addToCartSuccess"));
       } else {
         const productCart = {

@@ -1,5 +1,4 @@
-/* eslint-disable */
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 
@@ -9,123 +8,112 @@ import "./Cart.scss";
 import TitleRouter from "@/components/product/titleRouter/TitleRouter";
 import Layout from "@/components/commons/layout/Layout";
 import CartItem from "@/components/cart/CartItem";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { setOrderList, setPrice, setQuantityOfCart } from "@/store/orderSlice";
-import { getProductsInCart } from "@/apis/cart";
-import { getProductByVariantId } from "@/apis/variant";
-import { getProductById } from "@/apis/product";
+import { deleteProductInCart, getProductsInCart, updateProductInCart } from "@/apis/cart";
+import { fromServerCartItem, readGuestCart, refreshItems, writeGuestCart } from "@/utils/product/cartItems";
 
 const Cart = () => {
   const { t } = useTranslation("cart");
-  const [listProducts, setListProducts] = useState([]);
-  const [selectedProducts, setSelectedProducts] = useState([]);
-  const [totalPrice, setTotalPrice] = useState(0);
-  const [isLogin, setIsLogin] = useState(false);
-
-  const selectedProductsFromStore = useSelector(
-    (state) => state.order.orderList || []
-  );
-
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [variantIds, setVariantIds] = useState([]);
-  const [productIdVariant, setproductIdVariant] = useState([]); // lay gia tri productId từ variant bằng variantID
+  const isLogin = Boolean(localStorage.getItem("accessToken"));
+
+  const [listProducts, setListProducts] = useState([]);
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState(null);
+
+  const syncCount = (items) => {
+    // Header đếm số dòng khi đã đăng nhập, tổng số lượng khi là khách (giữ như cũ).
+    dispatch(setQuantityOfCart(isLogin ? items.length : items.reduce((sum, item) => sum + item.quantity, 0)));
+  };
 
   useEffect(() => {
-    // Kiểm tra trạng thái login
-    const token = localStorage.getItem("accessToken");
-    setIsLogin(!!token);
-
-    const fetchListProductsInCart = async () => {
+    let cancelled = false;
+    (async () => {
       try {
-        // Initial selectedProducts = [] để total = 0
-        setSelectedProducts([]);
-
-        if (token) {
-          // Nếu đã đăng nhập, lấy từ API
+        let items;
+        if (isLogin) {
           const response = await getProductsInCart();
-          const variantIds = response.data.items.map((item) => item.variantId); //  lay list id variant
-          setVariantIds(variantIds);
-
-          // === Gọi API variant để lấy productId ===
-          const variantResList = await Promise.all(
-            variantIds.map((id) => getProductByVariantId(id))
-          );
-          // Loc ra id cua product
-          const productIds = variantResList.map((res) => res.data.productId);
-          setproductIdVariant(productIds);
-
-          // === 2. Gọi API product để lấy thông tin sản phẩm ===
-          const productResList = await Promise.all(
-            productIds.map((id) => getProductById(id))
-          );
-          const productList = productResList.map((res) => res.data);
-
-          // Merge detail vào mỗi item để tránh mismatch index sau khi xóa/sửa
-          const enrichedItems = response.data.items.map((item, i) => ({
-            ...item,
-            detail: productList[i]
-          }));
-          setListProducts(enrichedItems);
-
-          // Initial totalPrice = 0 (chưa select gì)
-          setTotalPrice(0);
+          items = (response?.data?.items || []).map(fromServerCartItem);
         } else {
-          // Nếu chưa đăng nhập, lấy từ localStorage
-          const localCart = getLocalCart();
-          setListProducts(localCart);
-          // Initial selected = [] để total = 0
-          setSelectedProducts([]);
-          setTotalPrice(0);
+          // Giỏ của khách lưu ở trình duyệt: lấy lại giá / tồn kho / phân loại hiện tại.
+          items = await refreshItems(readGuestCart());
+          writeGuestCart(items);
         }
+        if (cancelled) return;
+        setListProducts(items);
+        syncCount(items);
       } catch (error) {
         console.log("Error fetching products in cart:", error);
-
-        // Fallback về localStorage nếu API fail
-        const localCart = getLocalCart();
-        setListProducts(localCart);
-        setSelectedProducts([]);
-        setTotalPrice(0);
+        if (!cancelled) toast.error(error?.message || t("toast.loadFailed"));
+      } finally {
+        if (!cancelled) setLoading(false);
       }
+    })();
+    return () => {
+      cancelled = true;
     };
-
-    fetchListProductsInCart();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Tính total chỉ khi selectedProducts thay đổi (tăng khi chọn CartItem)
-  useEffect(() => {
-    let total = 0;
-    selectedProducts?.forEach((product) => {
-      total += (product.price || 0) * (product.quantity || 0);  // Đảm bảo price/quantity tồn tại
-    });
-    console.log("Calculated totalPrice:", total, "from selected:", selectedProducts.length);  // DEBUG
-    setTotalPrice(total);
-  }, [selectedProducts]);
+  const selectable = listProducts.filter((product) => product.available);
+  const selectedProducts = useMemo(
+    () => listProducts.filter((product) => product.available && selectedIds.includes(product.variantId)),
+    [listProducts, selectedIds],
+  );
+  const totalPrice = selectedProducts.reduce((sum, product) => sum + product.price * product.quantity, 0);
+  const allSelected = selectable.length > 0 && selectedProducts.length === selectable.length;
 
-  // Function để lấy cart từ localStorage
-  const getLocalCart = () => {
+  const toggleSelect = (variantId) =>
+    setSelectedIds((prev) => (prev.includes(variantId) ? prev.filter((id) => id !== variantId) : [...prev, variantId]));
+
+  const toggleSelectAll = () => setSelectedIds(allSelected ? [] : selectable.map((product) => product.variantId));
+
+  const applyList = (next) => {
+    setListProducts(next);
+    if (!isLogin) writeGuestCart(next);
+    syncCount(next);
+  };
+
+  const changeQuantity = async (variantId, quantity) => {
+    const current = listProducts.find((product) => product.variantId === variantId);
+    if (!current) return;
+    const next = Math.min(Math.max(1, quantity), Math.max(1, current.stock || 0));
+    if (quantity > next) toast.error(t("toast.stockLimit", { count: current.stock }));
+    if (next === current.quantity) return;
+
+    if (!isLogin) {
+      applyList(listProducts.map((product) => (product.variantId === variantId ? { ...product, quantity: next } : product)));
+      return;
+    }
+    setBusyId(variantId);
     try {
-      return JSON.parse(localStorage.getItem("cart")) || [];
+      const response = await updateProductInCart({ variantId, quantity: next });
+      const updated = (response?.data?.items || []).map(fromServerCartItem);
+      applyList(updated.length ? updated : listProducts.map((p) => (p.variantId === variantId ? { ...p, quantity: next } : p)));
     } catch (error) {
-      console.error("Error reading cart from localStorage:", error);
-      return [];
+      toast.error(error.message);
+    } finally {
+      setBusyId(null);
     }
   };
 
-  // Function để cập nhật localStorage cart
-  const updateLocalCart = (updatedCart) => {
-    try {
-      localStorage.setItem("cart", JSON.stringify(updatedCart));
-
-      // Cập nhật Redux state
-      const totalQuantity = updatedCart.reduce(
-        (total, item) => total + (item.quantity || 0),
-        0
-      );
-      dispatch(setQuantityOfCart(totalQuantity));
-    } catch (error) {
-      console.error("Error updating localStorage cart:", error);
+  const removeItem = async (variantId) => {
+    if (isLogin) {
+      setBusyId(variantId);
+      try {
+        await deleteProductInCart(variantId);
+      } catch (error) {
+        toast.error(error.message);
+        setBusyId(null);
+        return;
+      }
+      setBusyId(null);
     }
+    applyList(listProducts.filter((product) => product.variantId !== variantId));
+    setSelectedIds((prev) => prev.filter((id) => id !== variantId));
   };
 
   const handleClickBuy = () => {
@@ -133,25 +121,16 @@ const Cart = () => {
       toast.error(t("toast.selectProducts"));
       return;
     }
-
     if (!isLogin) {
+      // Đăng nhập xong, giỏ tạm này được gộp vào giỏ của tài khoản.
       toast.error(t("toast.loginToCheckout"));
-      // Lưu selected products vào localStorage để restore sau khi login
-      localStorage.setItem(
-        "selectedProductsForCheckout",
-        JSON.stringify(selectedProducts)
-      );
       navigate("/auth");
       return;
     }
-
     dispatch(setOrderList(selectedProducts));
     dispatch(setPrice(totalPrice));
     navigate("/order");
   };
-  console.log("carrt ", listProducts);
-  console.log("Variant IDs:", variantIds);
-  console.log("productIdVariant", productIdVariant);
 
   return (
     <div>
@@ -162,28 +141,11 @@ const Cart = () => {
             <div className="card-container">
               <h1>{t("heading")}</h1>
 
-              {/* Hiển thị thông báo nếu chưa đăng nhập */}
               {!isLogin && listProducts.length > 0 && (
-                <div
-                  className="guest-notice"
-                  style={{
-                    background: "#f0f8ff",
-                    padding: "10px",
-                    borderRadius: "5px",
-                    marginBottom: "20px",
-                    textAlign: "center",
-                  }}
-                >
+                <div className="guest-notice">
                   <p>
                     {t("guest.notice")}
-                    <span
-                      onClick={() => navigate("/auth")}
-                      style={{
-                        color: "#007bff",
-                        cursor: "pointer",
-                        marginLeft: "5px",
-                      }}
-                    >
+                    <span className="guest-notice__link" onClick={() => navigate("/auth")}>
                       {t("common:action.login")}
                     </span>{" "}
                     {t("guest.noticeSuffix")}
@@ -191,43 +153,34 @@ const Cart = () => {
                 </div>
               )}
 
+              {listProducts.length > 0 && (
+                <label className="card-container__select-all">
+                  <input type="checkbox" checked={allSelected} disabled={selectable.length === 0} onChange={toggleSelectAll} />
+                  {t("selectAll", { count: selectable.length })}
+                </label>
+              )}
+
               <div className="card-container__list">
-                {listProducts.length > 0 ? (
-                  listProducts.map((product, index) => (
+                {loading ? (
+                  <div className="empty-cart">
+                    <p>{t("loading")}</p>
+                  </div>
+                ) : listProducts.length > 0 ? (
+                  listProducts.map((product) => (
                     <CartItem
-                      key={product.variantId || product.id}
+                      key={product.variantId}
                       product={product}
-                      index={index}
-                      setListProducts={setListProducts}
-                      setSelectedProducts={setSelectedProducts}
-                      selectedProducts={selectedProducts}
-                      isLogin={isLogin}
-                      updateLocalCart={updateLocalCart}
-                      variantIds={variantIds}
+                      selected={selectedIds.includes(product.variantId)}
+                      onToggleSelect={toggleSelect}
+                      onQuantityChange={changeQuantity}
+                      onRemove={removeItem}
+                      busy={busyId === product.variantId}
                     />
                   ))
                 ) : (
-                  <div
-                    className="empty-cart"
-                    style={{
-                      textAlign: "center",
-                      padding: "50px 0",
-                      color: "#666",
-                    }}
-                  >
+                  <div className="empty-cart">
                     <p>{t("empty")}</p>
-                    <button
-                      onClick={() => navigate("/")}
-                      style={{
-                        marginTop: "20px",
-                        padding: "10px 20px",
-                        background: "#007bff",
-                        color: "white",
-                        border: "none",
-                        borderRadius: "5px",
-                        cursor: "pointer",
-                      }}
-                    >
+                    <button className="empty-cart__button" onClick={() => navigate("/")}>
                       {t("continueShopping")}
                     </button>
                   </div>
@@ -237,7 +190,7 @@ const Cart = () => {
               {listProducts.length > 0 && (
                 <div className="card-container__total">
                   <p>
-                    {t("total")} <span>{formatCurrency(totalPrice)}</span>
+                    {t("totalSelected", { count: selectedProducts.length })} <span>{formatCurrency(totalPrice)}</span>
                   </p>
                   <div className="card-container__total-buttons">
                     <button className="btn1" onClick={() => navigate("/")}>

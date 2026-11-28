@@ -86,3 +86,48 @@
     }
   }
 }
+// ---- Giỏ hàng: thông báo khách, chọn tất cả, trạng thái rỗng ----
+.guest-notice {
+  background: #f0f8ff;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+
+  &__link {
+    color: #007bff;
+    cursor: pointer;
+    margin-left: 5px;
+  }
+}
+
+.card-container__select-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  cursor: pointer;
+
+  input {
+    width: 16px;
+    height: 16px;
+    accent-color: #ff6347;
+  }
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 50px 0;
+  color: #666;
+
+  &__button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+}

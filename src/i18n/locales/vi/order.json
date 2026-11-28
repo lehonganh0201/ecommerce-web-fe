@@ -45,7 +45,8 @@
     "shippingFee": "Phí vận chuyển:",
     "total": "Tổng cộng:",
     "backToCart": "Quay lại giỏ hàng",
-    "placeOrder": "Đặt hàng"
+    "placeOrder": "Đặt hàng",
+    "someUnavailable": "Một số sản phẩm đã hết hàng hoặc ngừng bán nên được bỏ khỏi đơn."
   },
   "paymentMethod": {
     "cod": "Thanh toán khi nhận hàng",
@@ -75,7 +76,8 @@
     "noItems": "Không có sản phẩm trong đơn hàng này",
     "address": "Địa chỉ: {{address}}",
     "unknown": "Không xác định",
-    "orderTotal": "Tổng đơn: {{amount}}"
+    "orderTotal": "Tổng đơn: {{amount}}",
+    "variant": "Phân loại:"
   },
   "status": {
     "pending": "Chờ xác nhận",

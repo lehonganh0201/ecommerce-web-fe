@@ -13,9 +13,22 @@
   "loginToCheckout": "Log in to check out",
   "toast": {
     "selectProducts": "Please select products to check out!",
-    "loginToCheckout": "You need to log in to check out"
+    "loginToCheckout": "You need to log in to check out",
+    "loadFailed": "Could not load your cart",
+    "stockLimit_one": "Only {{count}} item left in stock",
+    "stockLimit_other": "Only {{count}} items left in stock"
   },
   "item": {
-    "searchSimilar": "Find similar products"
-  }
+    "searchSimilar": "Find similar products",
+    "variant": "Variant:",
+    "unavailable": "No longer for sale",
+    "outOfStock": "Out of stock",
+    "stockLeft_one": "Only {{count}} left",
+    "stockLeft_other": "Only {{count}} left",
+    "remove": "Remove from cart"
+  },
+  "selectAll": "Select all ({{count}})",
+  "loading": "Loading your cart...",
+  "totalSelected_one": "Total ({{count}} item):",
+  "totalSelected_other": "Total ({{count}} items):"
 }

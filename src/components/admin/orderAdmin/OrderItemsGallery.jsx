@@ -3,6 +3,7 @@ import ImageOrderGallery from "./ImageOrderGallery";
 import { getProductByVariantId } from "@/apis/variant";
 import { getProductByProductId } from "@/apis/product";
 import { useTranslation } from "react-i18next";
+import { optionLabel } from "@/utils/product/optionLabel";
 
 const OrderItemsGallery = ({ items, token }) => {
   const { t } = useTranslation("adminOrder");
@@ -13,28 +14,25 @@ const OrderItemsGallery = ({ items, token }) => {
     async function fetchImages() {
       const newItems = await Promise.all(
         items.map(async (item) => {
-          if (item.image) return item;
+          // Tên / ảnh / giá / phân loại lấy từ ảnh chụp lúc đặt hàng; chỉ tồn kho là đọc từ phân loại hiện tại.
+          let variant = null;
+          let product = null;
           try {
-            const res = await getProductByVariantId(item.variantId);
-            const variant = res.data;
-            const response = await getProductByProductId(variant.productId);
-            const product = response.data.data;
-
-            console.log("variant:", variant);
-            console.log("product:", product);
-            return {
-              ...item,
-              image: variant.image,
-              productName: product.name,
-              stock: variant.stockQuantity,
-              attributes: variant.variantAttributes,
-              price: variant.price,
-              imagePrd: product.images,
-            };
+            variant = (await getProductByVariantId(item.variantId)).data;
+            product = (await getProductByProductId(variant.productId)).data.data;
           } catch (err) {
             console.log("err:", err);
-            return { ...item, image: "" };
           }
+          const attributes = item.attributes?.length ? item.attributes : variant?.variantAttributes || [];
+          return {
+            ...item,
+            productName: item.productName || product?.name,
+            image: item.image || variant?.image || product?.images?.[0]?.image || "",
+            imagePrd: product?.images || [],
+            stock: variant?.stockQuantity,
+            attributes: attributes.map((attr) => ({ name: optionLabel(attr.name), value: attr.value })),
+            price: item.unitPrice ?? variant?.price,
+          };
         })
       );
       setItemsWithImages(newItems);

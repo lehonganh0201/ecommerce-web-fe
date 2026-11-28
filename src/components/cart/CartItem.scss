@@ -211,3 +211,35 @@
     }
   }
 }
+// ---- Phân loại, hết hàng / ngừng bán ----
+.card-item {
+  .card-item__variant {
+    color: #757575;
+    font-size: 14px;
+  }
+
+  .card-item__warning {
+    color: #ee4d2d;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .card-item__stock {
+    color: #ee4d2d;
+    font-size: 13px;
+  }
+
+  .quantity button:disabled,
+  .quantity input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &--unavailable {
+    img,
+    .price,
+    h3 {
+      opacity: 0.5;
+    }
+  }
+}

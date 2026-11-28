@@ -46,7 +46,8 @@
     "shippingFee": "Shipping fee:",
     "total": "Total:",
     "backToCart": "Back to cart",
-    "placeOrder": "Place order"
+    "placeOrder": "Place order",
+    "someUnavailable": "Some items are out of stock or no longer for sale and were removed from this order."
   },
   "paymentMethod": {
     "cod": "Cash on delivery",
@@ -76,7 +77,8 @@
     "noItems": "No products in this order",
     "address": "Address: {{address}}",
     "unknown": "Unknown",
-    "orderTotal": "Order total: {{amount}}"
+    "orderTotal": "Order total: {{amount}}",
+    "variant": "Variant:"
   },
   "status": {
     "pending": "Awaiting confirmation",

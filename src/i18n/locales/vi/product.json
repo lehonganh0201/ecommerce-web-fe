@@ -107,7 +107,9 @@
     "title": "Ưu đãi đặc biệt"
   },
   "item": {
-    "sold_other": "Đã bán: {{count}}"
+    "sold_other": "Đã bán: {{count}}",
+    "selectVariantFirst": "Sản phẩm có nhiều phân loại, vui lòng chọn phân loại",
+    "outOfStock": "Hết hàng"
   },
   "filter": {
     "categories": "Danh mục sản phẩm",

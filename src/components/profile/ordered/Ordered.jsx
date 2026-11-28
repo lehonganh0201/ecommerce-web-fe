@@ -44,6 +44,10 @@ const Ordered = () => {
             const updatedItems = Array.isArray(order.orderItems)
               ? await Promise.all(
                   order.orderItems.map(async (item) => {
+                    // Đơn có ảnh chụp lúc đặt (tên, ảnh, phân loại) thì không cần gọi thêm API.
+                    if (item.productName) {
+                      return { ...item, imageUrl: item.image };
+                    }
                     try {
                       const detail = await getProductByVariantId(item.variantId);
                       const product = await getProductById(detail?.data?.productId);
@@ -52,7 +56,7 @@ const Ordered = () => {
                       return {
                         ...item,
                         productName: product?.data?.name,
-                        imageUrl: product?.data?.images[0].image
+                        imageUrl: detail?.data?.image || product?.data?.images?.[0]?.image || ""
                       };
                     } catch (itemError) {
                       console.error(`Error fetching product for variant ${item.variantId}:`, itemError);

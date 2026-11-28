@@ -1,190 +1,107 @@
-/* eslint-disable */
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { MdCancel } from "react-icons/md";
 import { FaCaretDown } from "react-icons/fa6";
 import { formatCurrency } from "@/i18n/format";
 import { useTranslation } from "react-i18next";
-
-import "./CartItem.scss";
 import { useNavigate } from "react-router-dom";
 
-const CartItem = ({
-  setListProducts,
-  product,
-  setSelectedProducts,
-  selectedProducts,
-  variantIds,
-  index,
-  isLogin,
-  updateLocalCart,
-}) => {
+import "./CartItem.scss";
+
+/**
+ * Một dòng trong giỏ hàng. product đã được chuẩn hoá (utils/product/cartItems.js):
+ * { variantId, productId, productName, imageUrl, attributes: [{type, value}], price, quantity, stock, available }
+ * Mọi thay đổi số lượng / xoá đều đi qua onQuantityChange / onRemove để trang giỏ hàng gọi API.
+ */
+const CartItem = ({ product, selected, onToggleSelect, onQuantityChange, onRemove, busy }) => {
   const { t } = useTranslation("cart");
-  const detail = product.detail;
-  console.log("product item cart", product);
   const navigate = useNavigate();
+  const [draft, setDraft] = useState(String(product.quantity));
+  const maxQuantity = Math.max(1, product.stock || 0);
+  const unavailable = !product.available;
 
-  const handleIncrease = (variantId) => {
-    setListProducts((prev) => {
-      const newList = prev.map((p) =>
-        p.variantId === variantId
-          ? { ...p, quantity: p.quantity + 1 }
-          : p
-      );
-      if (!isLogin) {
-        updateLocalCart(newList);
-      }
-      // TODO: Nếu đã login, gọi API update quantity cho variantId
-      return newList;
-    });
+  useEffect(() => setDraft(String(product.quantity)), [product.quantity]);
 
-    setSelectedProducts((prev) => {
-      return prev.map((p) =>
-        p.variantId === variantId
-          ? { ...p, quantity: p.quantity + 1 }
-          : p
-      );
-    });
+  const commitDraft = () => {
+    const value = Math.min(Math.max(1, parseInt(draft, 10) || 1), maxQuantity);
+    setDraft(String(value));
+    if (value !== product.quantity) onQuantityChange(product.variantId, value);
   };
 
-  const handleDecrease = (variantId) => {
-    setListProducts((prev) => {
-      const newList = prev.map((p) =>
-        p.variantId === variantId && p.quantity > 1
-          ? { ...p, quantity: p.quantity - 1 }
-          : p
-      );
-      if (!isLogin) {
-        updateLocalCart(newList);
-      }
-      // TODO: Nếu đã login, gọi API update quantity cho variantId
-      return newList;
-    });
-
-    setSelectedProducts((prev) => {
-      return prev.map((p) =>
-        p.variantId === variantId && p.quantity > 1
-          ? { ...p, quantity: p.quantity - 1 }
-          : p
-      );
-    });
-  };
-
-  const handleQuantityChange = (e, variantId) => {
-    const newQuantity = Math.max(1, parseInt(e.target.value, 10)); // Đảm bảo số lượng luôn >= 1
-    setListProducts((prev) => {
-      const newList = prev.map((p) =>
-        p.variantId === variantId
-          ? { ...p, quantity: newQuantity }
-          : p
-      );
-      if (!isLogin) {
-        updateLocalCart(newList);
-      }
-      // TODO: Nếu đã login, gọi API update quantity cho variantId
-      return newList;
-    });
-
-    setSelectedProducts((prev) => {
-      return prev.map((p) =>
-        p.variantId === variantId
-          ? { ...p, quantity: newQuantity }
-          : p
-      );
-    });
-  };
-
-  const handleClickCheckbox = (variantId) => {
-    setSelectedProducts((prev) => {
-      const newProducts = [...prev];
-      const index = newProducts.findIndex(
-        (p) => p.variantId === variantId
-      );
-      if (index === -1) {
-        // Clone product để tránh reference issue
-        newProducts.push({ ...product });
-      } else {
-        newProducts.splice(index, 1);
-      }
-      return newProducts;
-    });
-  };
-
-  const handleClickDelete = (variantId) => {
-    setListProducts((prev) => {
-      const newList = prev.filter((p) => p.variantId !== variantId);
-      if (!isLogin) {
-        updateLocalCart(newList);
-      }
-      // TODO: Nếu đã login, gọi API remove item từ cart (e.g., removeFromCart(variantId))
-      return newList;
-    });
-
-    setSelectedProducts((prev) =>
-      prev.filter((p) => p.variantId !== variantId)
-    );
-  };
-
-  // Fix: Navigate đến search với query tên sản phẩm
   const handleSearchSimilar = () => {
-    const productName = detail?.name || product.name || "sản phẩm";  // Fallback nếu không có name // i18n-ignore: từ khóa tìm kiếm
-    const encodedQuery = encodeURIComponent(productName);  // Encode để URL safe
-    navigate(`/search?searchKeyword=${encodedQuery}`);
+    navigate(`/search?searchKeyword=${encodeURIComponent(product.productName || "")}`);
   };
 
   return (
-    <div className="card-item">
+    <div className={`card-item ${unavailable ? "card-item--unavailable" : ""}`}>
       <div className="card-item__left">
         <input
           type="checkbox"
-          checked={selectedProducts?.some(
-            (p) => p.variantId === product.variantId
-          )}
-          onChange={() => handleClickCheckbox(product.variantId)}
+          checked={selected && !unavailable}
+          disabled={unavailable}
+          onChange={() => onToggleSelect(product.variantId)}
+          aria-label={product.productName}
         />
 
-        {/* Ảnh sản phẩm */}
         <img
-          src={detail?.images?.[0]?.image || product.images?.[0] || "/images/default-product.png"}
-          alt={detail?.name || product.name || "product"}
+          src={product.imageUrl || "/images/default-product.png"}
+          alt={product.productName || ""}
+          onClick={() => product.productId && navigate(`/product/${product.productId}`)}
+          style={{ cursor: product.productId ? "pointer" : undefined }}
         />
         <div className="card-item__left-info">
-          <h3>{detail?.name || product.name}</h3>
+          <h3>{product.productName}</h3>
 
-          {product.attributes &&
-            product.attributes.map((attribute, index) => (
-              <p key={index}>
-                {attribute.type}: {attribute.value}
-              </p>
-            ))}
+          {product.attributes?.length > 0 && (
+            <p className="card-item__variant">
+              {t("item.variant")} {product.attributes.map((attribute) => attribute.value).join(", ")}
+            </p>
+          )}
+          {unavailable ? (
+            <p className="card-item__warning">{product.stock > 0 ? t("item.unavailable") : t("item.outOfStock")}</p>
+          ) : (
+            product.stock <= 5 && <p className="card-item__stock">{t("item.stockLeft", { count: product.stock })}</p>
+          )}
           <p className="price">
-            {/* Gia cua mot san pham */}
             <span className="sale">{formatCurrency(product.price)}</span>
-            {/* <span className="real">{formatNumber(product.price)} đ</span> */}
           </p>
           <div className="quantity">
-            <button onClick={() => handleDecrease(product.variantId)}>-</button>
+            <button
+              type="button"
+              disabled={busy || product.quantity <= 1}
+              onClick={() => onQuantityChange(product.variantId, product.quantity - 1)}
+            >
+              -
+            </button>
             <input
               type="number"
-              value={product.quantity}
-              onChange={(e) => handleQuantityChange(e, product.variantId)}
-              min="1" // Đảm bảo số lượng không nhỏ hơn 1
+              value={draft}
+              min="1"
+              max={maxQuantity}
+              disabled={busy || unavailable}
+              onChange={(e) => setDraft(e.target.value)}
+              onBlur={commitDraft}
+              onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
             />
-            <button onClick={() => handleIncrease(product.variantId)}>+</button>
+            <button
+              type="button"
+              disabled={busy || unavailable || product.quantity >= maxQuantity}
+              onClick={() => onQuantityChange(product.variantId, product.quantity + 1)}
+            >
+              +
+            </button>
           </div>
-          <p className="price__res">
-            {formatCurrency(product.quantity * product.price)}
-          </p>
+          <p className="price__res">{formatCurrency(product.quantity * product.price)}</p>
         </div>
       </div>
 
       <div className="card-item__right">
-        <p className="price">
-          {formatCurrency(product.quantity * product.price)}
-        </p>
+        <p className="price">{formatCurrency(product.quantity * product.price)}</p>
         <div className="card-item__right-search">
           <MdCancel
             className="icon-cancel"
-            onClick={() => handleClickDelete(product.variantId)}
+            role="button"
+            aria-label={t("item.remove")}
+            onClick={() => !busy && onRemove(product.variantId)}
           />
           <div className="search" onClick={handleSearchSimilar}>
             <p>{t("item.searchSimilar")}</p>

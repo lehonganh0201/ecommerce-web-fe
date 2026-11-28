@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { getOrderStatusInfo } from "@/apis/order";
 import "./OrderedItem.scss";
 import { getProductByVariantId } from "@/apis/variant";
+import { optionLabel } from "@/utils/product/optionLabel";
 
 const OrderedItem = ({ item }) => {
   const { t } = useTranslation("order");
@@ -123,10 +124,16 @@ const OrderedItem = ({ item }) => {
               <div className="w-full flex justify-between items-center">
                 <div className="flex flex-col gap-2">
                   <h3 className="font-semibold">{displayName}</h3>
+                  {product?.attributes?.length > 0 && (
+                    <p className="text-sm text-gray-500">
+                      {t("history.variant")}{" "}
+                      {product.attributes.map((attr) => `${optionLabel(attr.name)}: ${attr.value}`).join(", ")}
+                    </p>
+                  )}
                   <p>
                     {t("history.unitPrice")}{" "}
                     <span className="text-[#7d2111]">
-                      {formatCurrency(getUnitPrice(product?.totalPrice, product?.quantity))}
+                      {formatCurrency(product?.unitPrice ?? getUnitPrice(product?.totalPrice, product?.quantity))}
                     </span>
                   </p>
                   <p>

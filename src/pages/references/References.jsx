@@ -34,6 +34,10 @@ const References = () => {
 
         const updatedItems = await Promise.all(
           rawItems.map(async (item) => {
+            // Đơn có ảnh chụp lúc đặt (tên, ảnh, phân loại) thì không cần gọi thêm API.
+            if (item.productName) {
+              return { ...item, imageUrl: item.image };
+            }
             try {
               console.log(`Enriching item with variantId: ${item.variantId}`);  // DEBUG per item
               const detail = await getProductByVariantId(item.variantId);

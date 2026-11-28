@@ -223,3 +223,33 @@
     }
   }
 }
+
+// ---- Hết hàng ----
+.product-item {
+  .product-item_img {
+    position: relative;
+  }
+
+  .product-item_badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .product-item_add-to-card:disabled {
+    background: #bdbdbd;
+    cursor: not-allowed;
+  }
+
+  &--out .product-item_img img {
+    opacity: 0.6;
+  }
+}

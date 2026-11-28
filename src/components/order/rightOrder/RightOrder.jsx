@@ -1,165 +1,70 @@
-/* eslint-disable */
 import React, { useEffect, useState } from "react";
 
 import "./RightOrder.scss";
-import { useSelector, useDispatch } from "react-redux"; // Thêm dispatch nếu cần update store
+import { useSelector, useDispatch } from "react-redux";
 import { formatCurrency } from "@/i18n/format";
 import { useTranslation } from "react-i18next";
 import { GrFormPrevious } from "react-icons/gr";
 import { useNavigate } from "react-router-dom";
 import { createdOrder } from "@/apis/order";
 import { toast } from "react-toastify";
-import { getProductsInCart } from "@/apis/cart"; // Nếu cần fallback
-import { getProductByVariantId } from "@/apis/variant";
-import { getProductById } from "@/apis/product";
+import { getProductsInCart } from "@/apis/cart";
+import { setOrderList, setPrice as setStorePrice, setQuantityOfCart } from "@/store/orderSlice";
+import { refreshItems } from "@/utils/product/cartItems";
+
+const sumPrice = (items) => items.reduce((total, item) => total + item.price * item.quantity, 0);
 
 const RightOrder = ({ orderInformation, setOrderInformation }) => {
   const { t } = useTranslation("order");
-  console.log("RightOrder ~ orderInformation:", orderInformation);
-  const selectedProductsFromStore = useSelector(
-    (state) => state.order.orderList || []
-  );
-  const totalPriceFromStore = useSelector(
-    (state) => state.order.totalPrice || 0
-  );
+  const selectedProductsFromStore = useSelector((state) => state.order.orderList || []);
   const [products, setProducts] = useState([]);
-  const [price, setPrice] = useState(totalPriceFromStore);
-  const [isLogin, setIsLogin] = useState(false);
-  const [variantIds, setVariantIds] = useState([]);
-  const [productIdVariant, setProductIdVariant] = useState([]);
-  const [productDetails, setProductDetails] = useState([]);
+  const [price, setPrice] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   useEffect(() => {
-    // Kiểm tra trạng thái login
-    const token = localStorage.getItem("accessToken");
-    setIsLogin(!!token);
-
-    const fetchProductsForOrder = async () => {
+    if (selectedProductsFromStore.length === 0) {
+      navigate("/cart");
+      return;
+    }
+    let cancelled = false;
+    (async () => {
       try {
-        if (token && selectedProductsFromStore.length > 0) {
-          // Nếu đã đăng nhập và có orderList từ store, fetch chi tiết dựa trên variantIds
-          const variantIdsFromStore = selectedProductsFromStore
-            .map((item) => item.variantId)
-            .filter((id) => id !== undefined && id !== null); // Lọc bỏ undefined/null
-
-          if (variantIdsFromStore.length === 0) {
-            // Nếu không có variantId hợp lệ, dùng store data trực tiếp
-            setProducts(selectedProductsFromStore);
-            setPrice(totalPriceFromStore);
-            return;
-          }
-
-          setVariantIds(variantIdsFromStore);
-
-          // === Gọi API variant để lấy productId ===
-          const variantResList = await Promise.all(
-            variantIdsFromStore.map((id) => getProductByVariantId(id))
-          );
-          const productIds = variantResList.map((res) => res.data.productId);
-          setProductIdVariant(productIds);
-
-          // === Gọi API product để lấy thông tin sản phẩm ===
-          const productResList = await Promise.all(
-            productIds.map((id) => getProductById(id))
-          );
-          const productList = productResList.map((res) => res.data);
-          setProductDetails(productList);
-
-          // Tạo map từ variantId sang productDetail để merge đúng
-          const variantToProductMap = new Map();
-          variantIdsFromStore.forEach((variantId, index) => {
-            if (productList[index]) {
-              variantToProductMap.set(variantId, productList[index]);
-            }
-          });
-
-          // Merge chi tiết vào products (dựa trên orderList)
-          const mergedProducts = selectedProductsFromStore
-            .filter((item) => item.variantId) // Chỉ lấy các sản phẩm có variantId hợp lệ
-            .map((storeItem) => {
-              const productDetail = variantToProductMap.get(
-                storeItem.variantId
-              );
-              return {
-                ...storeItem,
-                ...productDetail, // Merge name, imageUrl, attributes, price từ productDetails
-                productName:
-                  productDetail?.name ||
-                  storeItem.productName ||
-                  storeItem.name,
-                imageUrl: productDetail?.imageUrl || storeItem.imageUrl,
-                images: productDetail?.images || storeItem.images || [],
-                attributes:
-                  productDetail?.attributes || storeItem.attributes || [],
-                price: productDetail?.price || storeItem.price,
-              };
-            });
-          setProducts(mergedProducts);
-          setPrice(totalPriceFromStore); // Hoặc recalculate từ merged
-
-          // Fallback nếu API fail, dùng store data trực tiếp
-        } else if (selectedProductsFromStore.length > 0) {
-          // Không login hoặc fallback: Dùng store data (giả sử store đã có full info)
-          setProducts(selectedProductsFromStore);
-          setPrice(totalPriceFromStore);
-        } else {
-          // Không có sản phẩm, redirect về cart
-          navigate("/cart");
+        // Lấy lại giá, tồn kho, phân loại hiện tại: dữ liệu trong store có thể đã cũ.
+        const refreshed = await refreshItems(selectedProductsFromStore.filter((item) => item.variantId));
+        if (cancelled) return;
+        const purchasable = refreshed
+          .filter((item) => item.available)
+          .map((item) => ({ ...item, quantity: Math.min(item.quantity, item.stock) }));
+        if (purchasable.length < selectedProductsFromStore.length) {
+          toast.warn(t("checkout.someUnavailable"));
         }
+        setProducts(purchasable);
+        setPrice(sumPrice(purchasable));
       } catch (error) {
         console.log("Error fetching products for order:", error);
-        toast.error(t("checkout.loadProductsError"));
-
-        // Fallback: Dùng store data
-        setProducts(selectedProductsFromStore);
-        setPrice(totalPriceFromStore);
+        if (!cancelled) toast.error(t("checkout.loadProductsError"));
       }
+    })();
+    return () => {
+      cancelled = true;
     };
-
-    fetchProductsForOrder();
-  }, [selectedProductsFromStore, totalPriceFromStore]); // Deps: Trigger khi store thay đổi
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedProductsFromStore]);
 
   const handleClickQuantity = (product, status) => {
     const updatedProducts = products.map((item) => {
-      if (item.variantId === product.variantId) {
-        const newQuantity =
-          status === "increase"
-            ? item.quantity + 1
-            : Math.max(1, item.quantity - 1); // Min 1
-        return {
-          ...item,
-          quantity: newQuantity,
-        };
-      }
-      return item;
+      if (item.variantId !== product.variantId) return item;
+      const wanted = status === "increase" ? item.quantity + 1 : item.quantity - 1;
+      return { ...item, quantity: Math.min(Math.max(1, wanted), Math.max(1, item.stock)) };
     });
     setProducts(updatedProducts);
-
-    // Recalculate total
-    const newTotal = updatedProducts.reduce(
-      (total, item) => total + item.price * item.quantity,
-      0
-    );
-    setPrice(newTotal);
-
-    // Update store nếu cần (dispatch action update orderList)
-    // dispatch(updateOrderQuantity({ variantId: product.variantId, quantity: newQuantity }));
-
-    // Update orderInformation cho API
-    setOrderInformation((prev) => ({
-      ...prev,
-      orderItems: updatedProducts.map((p) => ({
-        variantId: p.variantId,
-        quantity: p.quantity,
-      })),
-    }));
+    setPrice(sumPrice(updatedProducts));
   };
 
   useEffect(() => {
-    // Sync với store nếu có thay đổi từ ngoài
     setOrderInformation((prev) => ({
       ...prev,
       orderItems: products.map((product) => ({
@@ -167,10 +72,18 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
         quantity: product.quantity,
       })),
     }));
-  }, [products]);
+  }, [products, setOrderInformation]);
+
+  const refreshCartCount = async () => {
+    try {
+      const response = await getProductsInCart();
+      dispatch(setQuantityOfCart(response?.data?.items?.length || 0));
+    } catch {
+      // Không quan trọng: header sẽ tự cập nhật ở lần tải sau.
+    }
+  };
 
   const handleOrder = async () => {
-    console.log("Updated order information:", orderInformation);
     if (products.length === 0) {
       toast.error(t("checkout.noProductsToOrder"));
       return;
@@ -180,17 +93,27 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
       return;
     }
 
+    setSubmitting(true);
     try {
       const response = await createdOrder(orderInformation);
       toast.success(t("checkout.orderSuccess"));
-      if (response.data.payment.paymentUrl) {
-        window.location.href = response.data.payment.paymentUrl;
-      } else {
-        navigate("/");
+      // Backend đã bỏ các món vừa đặt khỏi giỏ hàng → cập nhật số trên header.
+      await refreshCartCount();
+      const paymentUrl = response.data.payment.paymentUrl;
+      if (paymentUrl) {
+        window.location.href = paymentUrl;
+        return;
       }
+      // Điều hướng trước rồi mới xoá danh sách, để effect phía trên không đẩy về /cart.
+      navigate("/");
+      dispatch(setOrderList([]));
+      dispatch(setStorePrice(0));
     } catch (error) {
       console.log("Error creating order:", error);
-      toast.error(t("checkout.orderFailed"));
+      // VD: "Không đủ hàng trong kho...", "Phân loại này đã ngừng bán."
+      toast.error(error?.message || t("checkout.orderFailed"));
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -205,12 +128,7 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
               className="rightOrder__list-item"
             >
               <img
-                src={
-                  product.images?.[0]?.image ||
-                  product.imageUrl ||
-                  product.image ||
-                  ""
-                }
+                src={product.imageUrl || product.image || product.images?.[0]?.image || ""}
                 alt={product.productName || product.name}
               />
               <div className="rightOrder__list-item-info">
@@ -238,6 +156,7 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
                     <button
                       className="rightOrder__list-item-info-price-quantity-button"
                       onClick={() => handleClickQuantity(product, "increase")}
+                      disabled={product.quantity >= product.stock}
                     >
                       +
                     </button>
@@ -282,7 +201,7 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
         <button
           className="rightOrder__button-btn"
           onClick={handleOrder}
-          disabled={products.length === 0}
+          disabled={products.length === 0 || submitting}
         >
           {t("checkout.placeOrder")}
         </button>

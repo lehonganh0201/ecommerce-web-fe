@@ -13,9 +13,19 @@
   "loginToCheckout": "Đăng nhập để thanh toán",
   "toast": {
     "selectProducts": "Vui lòng chọn sản phẩm để thanh toán!",
-    "loginToCheckout": "Bạn cần đăng nhập để thanh toán"
+    "loginToCheckout": "Bạn cần đăng nhập để thanh toán",
+    "loadFailed": "Không tải được giỏ hàng",
+    "stockLimit_other": "Chỉ còn {{count}} sản phẩm trong kho"
   },
   "item": {
-    "searchSimilar": "Tìm kiếm sản phẩm tương tự"
-  }
+    "searchSimilar": "Tìm kiếm sản phẩm tương tự",
+    "variant": "Phân loại:",
+    "unavailable": "Sản phẩm đã ngừng bán",
+    "outOfStock": "Hết hàng",
+    "stockLeft_other": "Chỉ còn {{count}} sản phẩm",
+    "remove": "Xoá khỏi giỏ hàng"
+  },
+  "selectAll": "Chọn tất cả ({{count}})",
+  "loading": "Đang tải giỏ hàng...",
+  "totalSelected_other": "Tổng thanh toán ({{count}} sản phẩm):"
 }

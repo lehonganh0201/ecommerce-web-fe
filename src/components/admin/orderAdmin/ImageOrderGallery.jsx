@@ -13,7 +13,6 @@ useEffect(() => {
   }
 }, [items]); 
 
-console.log("selectedItem:", selectedItem?.imagePrd[0]?.image);
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleItemClick = (item) => {
@@ -36,7 +35,7 @@ console.log("selectedItem:", selectedItem?.imagePrd[0]?.image);
           >
             {item  ? (
               <img
-                src={item.image || item?.imagePrd[0]?.image}
+                src={item.image || item?.imagePrd?.[0]?.image}
                 alt={item.name || item.name}
                 className="w-full h-full object-cover"
               />
@@ -74,7 +73,7 @@ console.log("selectedItem:", selectedItem?.imagePrd[0]?.image);
                   <div className="rounded-lg overflow-hidden aspect-square">
                     {selectedItem ? (
                       <img
-                        src={selectedItem.image || selectedItem?.imagePrd[0]?.image}
+                        src={selectedItem.image || selectedItem?.imagePrd?.[0]?.image}
                         alt={selectedItem.name}
                         className="w-full h-full object-cover"
                       />

@@ -47,16 +47,24 @@ export const deleteAllProductsInCart = async () => {
   }
 };
 
+// Giữ thông báo lỗi của backend (VD: "Không đủ hàng trong kho...") thay vì câu chung chung.
+const withBackendMessage = (error, fallbackKey) => {
+  const message = typeof error?.errors === "string" ? error.errors : error?.response?.data?.errors;
+  const wrapped = new Error(typeof message === "string" && message ? message : t(fallbackKey));
+  wrapped.status = error?.status ?? error?.response?.status;
+  return wrapped;
+};
+
 export const deleteProductInCart = async (variantId) => {
   try {
     const response = await request(axiosPrivate, {
       url: `/carts/${variantId}`,
-      method: "POST",
+      method: "DELETE",
     });
     return response.data;
   } catch (error) {
     console.log(error);
-    throw new Error(t("shopApi:cart.removeFailed"));
+    throw withBackendMessage(error, "shopApi:cart.removeFailed");
   }
 };
 
@@ -70,6 +78,6 @@ export const updateProductInCart = async (data) => {
     return response.data;
   } catch (error) {
     console.log(error);
-    throw new Error(t("shopApi:cart.updateFailed"));
+    throw withBackendMessage(error, "shopApi:cart.updateFailed");
   }
 };
