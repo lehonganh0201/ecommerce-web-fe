@@ -5,8 +5,10 @@ import { IoMdMail } from "react-icons/io";
 import { BsTelephoneFill } from "react-icons/bs";
 import { RiMapPin2Fill } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {motion} from 'framer-motion'
 const ContactPage = () => {
+	const { t } = useTranslation("pages");
 	const navigate = useNavigate();
 	return (
 		<Layout>
@@ -22,21 +24,20 @@ const ContactPage = () => {
 								onClick={() => navigate("/")}
 								className="cursor-pointer hover:text-[#ff6347] duration-200"
 							>
-								Trang chủ
+								{t("layout:menu.home")}
 							</span>
 							<FaChevronRight
 								size={12}
 								className="inline-block"
 							/>
-							<p className="font-bold text-[#ff6347]">Liên hệ</p>
+							<p className="font-bold text-[#ff6347]">{t("layout:menu.contact")}</p>
 						</div>
 						<div className="block-title text-center mb-10">
 							<h2 className="text-3xl font-semibold leading-loose">
-								Thông tin liên hệ
+								{t("contact.title")}
 							</h2>
 							<p className="text-gray-400">
-								Chúng tôi hân hạnh vì có cơ hội đồng hành với
-								hơn 10.000 khách hàng trên khắp thế giới
+								{t("contact.subtitle")}
 							</p>
 						</div>
 						<div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-10">
@@ -49,9 +50,9 @@ const ContactPage = () => {
 											className="inline-block"
 										/>
 									</div>
-									<h3 className="font-bold ">Địa chỉ</h3>
+									<h3 className="font-bold ">{t("contact.address")}</h3>
 									<span className="text-gray-500">
-										266 Đội Cấn, Ba Đình, Hà Nội
+										{"266 Đội Cấn, Ba Đình, Hà Nội" /* i18n-ignore */}
 									</span>
 								</div>
 							</div>
@@ -105,7 +106,7 @@ const ContactPage = () => {
 								<input
 									type="text"
 									required
-									placeholder="Họ và tên"
+									placeholder={t("contact.form.fullName")}
 									className="w-full bg-gray-50 border border-gray-300 px-4 py-3 rounded-md focus:ring-0 focus:outline-none placeholder-gray-400"
 								/>
 								<input
@@ -118,17 +119,17 @@ const ContactPage = () => {
 								<input
 									type="tel"
 									required
-									placeholder="Điện thoại"
+									placeholder={t("contact.form.phone")}
 									className="w-full bg-gray-50 border border-gray-300 px-4 py-3 rounded-md focus:ring-0 focus:outline-none placeholder-gray-400"
 								/>
 								<textarea
 									rows={6}
-									placeholder="Nội dung"
+									placeholder={t("contact.form.content")}
 									className="w-full bg-gray-50 border border-gray-300 px-4 py-3 rounded-md focus:ring-0 focus:outline-none placeholder-gray-400"
 								></textarea>
 								<div>
 									<button type="submit" className="px-6 py-3 cursor-pointer text-white bg-[#FF6347] rounded-md hover:bg-white hover:text-[#FF6347] hover:border-[#ff6347] border border-transparent hover:border duration-200">
-										Gửi thông tin
+										{t("contact.form.submit")}
 									</button>
 								</div>
 							</form>

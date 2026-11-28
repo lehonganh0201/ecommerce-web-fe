@@ -2,7 +2,9 @@
 import { Edit, Eye, Trash } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 const CategoryListItem = ({ category, onView, onEdit, onDelete }) => {
+  const { t } = useTranslation("adminCategory");
   return (
     <motion.tr
       initial={{ opacity: 0, y: -10 }}
@@ -26,7 +28,7 @@ const CategoryListItem = ({ category, onView, onEdit, onDelete }) => {
         <div className="text-sm text-gray-500">
           {category.description.length > 0
             ? category.description
-            : "Không có mô tả"}
+            : t("item.noDescription")}
         </div>
       </td>
       <td className="px-4 py-4 whitespace-nowrap text-sm font-medium">
@@ -34,21 +36,21 @@ const CategoryListItem = ({ category, onView, onEdit, onDelete }) => {
           <button
             onClick={() => onView(category)}
             className="cursor-pointer text-blue-600 hover:text-blue-900"
-            title="Xem chi tiết"
+            title={t("common:action.viewDetail")}
           >
             <Eye className="h-4 w-4" />
           </button>
           <button
             onClick={() => onEdit(category)}
             className="cursor-pointer text-orange-500 hover:text-orange-700"
-            title="Sửa"
+            title={t("common:action.edit")}
           >
             <Edit className="h-4 w-4" />
           </button>
           <button
             onClick={() => onDelete(category)}
             className="cursor-pointer text-red-500 hover:text-red-700"
-            title="Xóa"
+            title={t("common:action.delete")}
           >
             <Trash className="h-4 w-4" />
           </button>

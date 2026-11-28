@@ -8,28 +8,30 @@ import { PiHandCoinsFill } from "react-icons/pi";
 import "./Banner.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import { useTranslation } from "react-i18next";
 
 const Banner = () => {
+  const { t } = useTranslation("layout");
   const benefits = [
     {
       icon: <ImHeadphones />,
-      title: "Giao hàng toàn quốc",
-      desc: "Thanh toán (COD) khi nhận hàng",
+      title: t("banner.nationwideShipping"),
+      desc: t("banner.cod"),
     },
     {
       icon: <FiPackage />,
-      title: "Miễn phí giao hàng",
-      desc: "Theo chính sách",
+      title: t("banner.freeShipping"),
+      desc: t("banner.perPolicy"),
     },
     {
       icon: <FaTruck />,
-      title: "Đổi trả trong 7 ngày",
-      desc: "Kể từ ngày giao hàng",
+      title: t("banner.returns7Days"),
+      desc: t("banner.fromDeliveryDate"),
     },
     {
       icon: <PiHandCoinsFill />,
-      title: "Hỗ trợ 24/7",
-      desc: "Theo chính sách",
+      title: t("banner.support247"),
+      desc: t("banner.perPolicy"),
     },
   ];
 

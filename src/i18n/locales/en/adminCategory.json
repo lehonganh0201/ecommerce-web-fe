@@ -1,0 +1,50 @@
+{
+  "page": {
+    "title": "Category management",
+    "loadError": "Error: {{message}} - Cause: {{reason}} "
+  },
+  "apiError": {
+    "fetchList": "Failed to load categories",
+    "fetchDetail": "Couldn't load category details"
+  },
+  "toast": {
+    "uploading": "Uploading...",
+    "uploadSuccess": "Image uploaded!",
+    "uploadError": "Failed to upload image!",
+    "createSuccess": "Category added!",
+    "updateWithImageSuccess": "Category and image updated!",
+    "updateSuccess": "Category updated!",
+    "submitError": "ERROR: {{message}}",
+    "deleteSuccess": "Category deleted!",
+    "deleteError": "Error: {{message}}"
+  },
+  "filters": {
+    "searchPlaceholder": "Search categories...",
+    "exportExcel": "Export to Excel",
+    "add": "Add category"
+  },
+  "form": {
+    "name": "Category name",
+    "description": "Description",
+    "image": "Image"
+  },
+  "modal": {
+    "addTitle": "Add category",
+    "editTitle": "Edit category"
+  },
+  "list": {
+    "name": "Category name",
+    "actions": "Actions",
+    "itemName": "categories"
+  },
+  "item": {
+    "noDescription": "No description"
+  },
+  "view": {
+    "title": "Category information"
+  },
+  "delete": {
+    "title": "Confirm deletion",
+    "message": "Delete category"
+  }
+}

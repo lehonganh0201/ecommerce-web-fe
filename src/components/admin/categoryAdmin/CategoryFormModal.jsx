@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import CategoryForm from "./CategoryForm";
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const CategoryFormModal = ({
 	isOpen,
@@ -9,6 +10,7 @@ const CategoryFormModal = ({
 	initialData,
 	formType,
 }) => {
+	const { t } = useTranslation("adminCategory");
 	const [formData, setFormData] = useState({
 		id: "",
 		name: "",
@@ -64,7 +66,7 @@ const CategoryFormModal = ({
 			>
 				<div className="flex justify-between items-center p-4 border-b">
 					<h3 className="text-lg font-semibold">
-						{formType === "add" ? "Thêm danh mục" : "Sửa danh mục"}
+						{formType === "add" ? t("modal.addTitle") : t("modal.editTitle")}
 					</h3>
 					<button
 						onClick={onClose}

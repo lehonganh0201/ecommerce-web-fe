@@ -5,8 +5,10 @@ import { IoSend } from "react-icons/io5";
 import { FaStar } from "react-icons/fa6";
 import { createReview } from "@/apis/review";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
+  const { t } = useTranslation("product");
   const [comment, setComment] = useState("");
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
@@ -22,7 +24,7 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
       const url = URL.createObjectURL(file);
       setPreviewUrl(url);
     } else {
-      toast.error("Vui lòng chọn file ảnh hợp lệ");
+      toast.error(t("review.invalidImage"));
     }
   };
 
@@ -37,11 +39,11 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
 
   const handleAddComment = async () => {
     if (rating < 1 || rating > 5) {
-      toast.error("Vui lòng chọn số sao đánh giá từ 1 đến 5");
+      toast.error(t("review.ratingRequired"));
       return;
     }
     if (comment.trim() === "") {
-      toast.error("Vui lòng nhập nội dung đánh giá");
+      toast.error(t("review.contentRequired"));
       return;
     }
 
@@ -56,7 +58,7 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
       }
 
       const response = await createReview(formData);
-      toast.success("Đánh giá đã được gửi thành công!");
+      toast.success(t("review.submitSuccess"));
       
       // Clear states
       setComment("");
@@ -72,7 +74,7 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
       
     } catch (error) {
       console.error("Lỗi khi gửi đánh giá:", error);
-      toast.error("Có lỗi xảy ra khi gửi đánh giá. Vui lòng thử lại!");
+      toast.error(t("review.submitError"));
     } finally {
       setIsSubmitting(false);
     }
@@ -83,7 +85,7 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
       {/* Header */}
       <div className="w-full h-[70px] flex items-center justify-between px-4 border-b">
         <div></div>
-        <p className="text-[20px] font-bold">Thêm đánh giá</p>
+        <p className="text-[20px] font-bold">{t("review.addTitle")}</p>
         <IoMdClose
           className="w-[20px] h-[20px] cursor-pointer"
           onClick={() => setIsShowAddComment(false)}
@@ -125,7 +127,7 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
             id="image-upload"
           />
           <label htmlFor="image-upload" className="cursor-pointer block text-center px-4 py-2 border border-dashed border-gray-300 rounded bg-gray-50 mb-2">
-            Chọn ảnh
+            {t("review.chooseImage")}
           </label>
           {previewUrl && (
             <div className="w-full text-center">
@@ -141,7 +143,7 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
         {/* Nhập đánh giá */}
         <div className="w-full flex gap-[10px] items-center">
           <input
-            placeholder="Nhập nội dung đánh giá"
+            placeholder={t("review.contentPlaceholder")}
             type="text"
             onChange={(e) => setComment(e.target.value)}
             value={comment}

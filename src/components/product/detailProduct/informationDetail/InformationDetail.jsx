@@ -8,6 +8,9 @@ import { getAvgRatingByProductId, getReviewsByProductId } from "@/apis/review";
 import { getVariantsByProductId } from "@/apis/variant";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { formatCurrency } from "@/i18n/format";
+import { optionLabel } from "@/utils/product/optionLabel";
 
 // const [ratingAvgRes, reviewsRes] = await Promise.all([
 //   // getAvgRatingByProductId(product.id),
@@ -19,6 +22,7 @@ const InformationDetail = ({
   setIsShowAddComment,
   isShowAddComment,
 }) => {
+  const { t } = useTranslation("product");
   const [typeMenu, setTypeMenu] = useState("info");
   const [rate, setRate] = useState(0);
   const [comments, setComments] = useState({
@@ -55,13 +59,13 @@ const InformationDetail = ({
         if (axios.isAxiosError(error) && error.response) {
           switch (error.response.status) {
             case 500:
-              toast.error("Lỗi hệ thống");
+              toast.error(t("error.system"));
               break;
             case 404:
-              toast.error("Sản phẩm không tồn tại");
+              toast.error(t("error.notFound"));
               break;
             default:
-              toast.error("Đã xảy ra lỗi, vui lòng kiểm tra lại kết nối!");
+              toast.error(t("error.connection"));
           }
         }
       }
@@ -96,7 +100,7 @@ const InformationDetail = ({
   const handleClickAddComment = () => {
     const accessToken = localStorage.getItem("accessToken");
     if (!accessToken) {
-      toast.error("Bạn cần đăng nhập để thực hiện thao tác này");
+      toast.error(t("error.loginRequired"));
       navigate("/auth");
       return;
     } else {
@@ -116,19 +120,19 @@ const InformationDetail = ({
             className={`${typeMenu === "info" ? "active" : ""}`}
             onClick={() => setTypeMenu("info")}
           >
-            Thông tin sản phẩm
+            {t("detail.tabInfo")}
           </li>
           <li
             className={`${typeMenu === "exchangePolicy" ? "active" : ""}`}
             onClick={() => setTypeMenu("exchangePolicy")}
           >
-            Chính sách đổi trả
+            {t("detail.tabPolicy")}
           </li>
           <li
             className={`${typeMenu === "comment" ? "active" : ""}`}
             onClick={() => setTypeMenu("comment")}
           >
-            Đánh giá sản phẩm
+            {t("detail.tabReviews")}
           </li>
         </ul>
       </div>
@@ -136,27 +140,29 @@ const InformationDetail = ({
         <div data-aos="fade-up" className="info">
           {product.description}
           {/* HIỂN THỊ THUỘC TÍNH VARIANTS */}
-          {variants?.length > 0 && (
+          {(product?.options?.length > 0 || variants?.length > 0) && (
             <div className="product-attributes">
               <table className="attributes-table">
                 <tbody>
                   <tr>
-                    <td className="attr-name">Mã sản phẩm</td>
-                    <td className="attr-name">{variants[0].id}</td>
+                    <td className="attr-name">{t("detail.productCode")}</td>
+                    <td className="attr-name">{product.id}</td>
                   </tr>
-                  {Array.from(
-                    new Map(
-                      variants[0].variantAttributes.map((attr) => [
-                        attr.name,
-                        attr,
-                      ])
-                    ).values()
-                  ).map((attr) => (
-                    <tr key={attr.name}>
-                      <td className="attr-name">{attr.name}</td>
-                      <td className="attr-value">{attr.value}</td>
-                    </tr>
-                  ))}
+                  {product?.options?.length > 0
+                    ? product.options.map((option) => (
+                        <tr key={option.id ?? option.name}>
+                          <td className="attr-name">{optionLabel(option.name)}</td>
+                          <td className="attr-value">{option.values.map((value) => value.value).join(", ")}</td>
+                        </tr>
+                      ))
+                    : Array.from(
+                        new Map((variants[0].variantAttributes || []).map((attr) => [attr.name, attr])).values()
+                      ).map((attr) => (
+                        <tr key={attr.name}>
+                          <td className="attr-name">{optionLabel(attr.name)}</td>
+                          <td className="attr-value">{attr.value}</td>
+                        </tr>
+                      ))}
                 </tbody>
               </table>
             </div>
@@ -167,10 +173,10 @@ const InformationDetail = ({
       {typeMenu === "comment" &&
         (comments.reviews.length === 0 ? (
           <div data-aos="fade-up" className="comment__no">
-            Chưa có đánh giá nào
+            {t("detail.noReviews")}
             {shouldShowAddCommentButton && (
               <div className="comment__have__write">
-                <button onClick={handleClickAddComment}>Viết đánh giá</button>
+                <button onClick={handleClickAddComment}>{t("detail.writeReview")}</button>
               </div>
             )}
           </div>
@@ -207,7 +213,8 @@ const InformationDetail = ({
                 </span>
               </div>
               <div className="comment__have__rate-count">
-                <span>{comments.totalReviews || comments.reviews.length}</span> Đánh giá
+                <span>{comments.totalReviews || comments.reviews.length}</span>{" "}
+                {t("detail.reviewCount", { count: comments.totalReviews || comments.reviews.length })}
               </div>
             </div>
             <div className="comment__have__list">
@@ -233,7 +240,7 @@ const InformationDetail = ({
                       <div className="comment__review-image">
                         <img
                           src={comment.image}
-                          alt="Ảnh đánh giá"
+                          alt={t("detail.reviewImageAlt")}
                           className="review-image"
                         />
                       </div>
@@ -244,7 +251,7 @@ const InformationDetail = ({
             </div>
             {shouldShowAddCommentButton && (
               <div className="comment__have__write">
-                <button onClick={handleClickAddComment}>Viết đánh giá</button>
+                <button onClick={handleClickAddComment}>{t("detail.writeReview")}</button>
               </div>
             )}
           </div>
@@ -268,55 +275,33 @@ const InformationDetail = ({
       {typeMenu === "exchangePolicy" && (
         <div data-aos="fade-up" className="exchangePolicy">
           <div className="policy-item">
-            <h4>Đổi trả</h4>
-            <p>
-              Quý khách có thể đổi hoặc trả sản phẩm trong vòng 14 ngày kể từ
-              ngày nhận hàng. Sản phẩm phải còn nguyên tem, nhãn mác, chưa qua
-              sử dụng và còn đầy đủ bao bì.
-            </p>
+            <h4>{t("policy.returnTitle")}</h4>
+            <p>{t("policy.returnText")}</p>
           </div>
 
           <div className="policy-item">
-            <h4>Bảo hành</h4>
-            <p>
-              Sản phẩm được bảo hành 12 tháng đối với các lỗi kỹ thuật từ nhà
-              sản xuất. Các lỗi do người dùng gây ra sẽ không được bảo hành.
-            </p>
+            <h4>{t("policy.warrantyTitle")}</h4>
+            <p>{t("policy.warrantyText")}</p>
           </div>
 
           <div className="policy-item">
-            <h4>Vận chuyển</h4>
-            <p>
-              Hỗ trợ giao hàng trên toàn quốc. Miễn phí vận chuyển cho đơn hàng
-              trên 500.000₫. Thời gian giao hàng dự kiến từ 2-5 ngày làm việc
-              tùy khu vực.
-            </p>
+            <h4>{t("policy.shippingTitle")}</h4>
+            <p>{t("policy.shippingText", { amount: formatCurrency(500000) })}</p>
           </div>
 
           <div className="policy-item">
-            <h4>Hỗ trợ khách hàng</h4>
-            <p>
-              Quý khách vui lòng liên hệ hotline: 1900 1234 hoặc email:
-              support@shop.com.vn để được hỗ trợ nhanh nhất.
-            </p>
+            <h4>{t("policy.supportTitle")}</h4>
+            <p>{t("policy.supportText")}</p>
           </div>
 
           <div className="policy-item">
-            <h4>Khuyến mãi & quà tặng</h4>
-            <p>
-              Các chương trình khuyến mãi và quà tặng đi kèm sản phẩm chỉ áp
-              dụng trong thời gian diễn ra chương trình. Không áp dụng đồng thời
-              với các chương trình giảm giá khác.
-            </p>
+            <h4>{t("policy.promotionTitle")}</h4>
+            <p>{t("policy.promotionText")}</p>
           </div>
 
           <div className="policy-item">
-            <h4>Lưu ý quan trọng</h4>
-            <p>
-              Sản phẩm giảm giá sâu, hàng outlet, hoặc sản phẩm đã qua khuyến
-              mãi đặc biệt có thể không được đổi trả. Vui lòng đọc kỹ điều kiện
-              trước khi mua.
-            </p>
+            <h4>{t("policy.noteTitle")}</h4>
+            <p>{t("policy.noteText")}</p>
           </div>
         </div>
       )}

@@ -1,0 +1,167 @@
+{
+  "page": {
+    "title": "Product management"
+  },
+  "error": {
+    "generic": "Error: {{message}}",
+    "withReason": "Error: {{message}} - Reason: {{reason}}",
+    "withReasonMultiline": "Error: {{message}} \n Reason: {{reason}}"
+  },
+  "toast": {
+    "createSuccess": "Product created successfully",
+    "updateSuccess": "Product updated successfully",
+    "deleteSuccess": "Product deleted successfully",
+    "deleteFailed": "Could not delete the product",
+    "statusChangeSuccess": "Status changed successfully!",
+    "statusChangeFailed": "Could not change the product status",
+    "switchedToAll": "Switched to All to show the change",
+    "fetchProductsFailed": "Could not load products",
+    "fetchCategoriesFailed": "Could not load categories",
+    "fetchProductFailed": "Could not load the product."
+  },
+  "filters": {
+    "searchPlaceholder": "Search products...",
+    "exportExcel": "Export to Excel",
+    "addProduct": "Add product",
+    "statusLabel": "Status:",
+    "all": "All",
+    "visible": "Visible products",
+    "hidden": "Hidden products"
+  },
+  "status": {
+    "visible": "Visible",
+    "hidden": "Hidden"
+  },
+  "list": {
+    "name": "Product name",
+    "description": "Description",
+    "variants": "Variations",
+    "variantCount_one": "{{count}} variant",
+    "variantCount_other": "{{count}} variants",
+    "noVariants": "No variations",
+    "price": "Price",
+    "stock": "Stock",
+    "sold": "Sold",
+    "outOfStock": "Out of stock",
+    "visibility": "Visibility",
+    "actions": "Actions",
+    "itemName": "products",
+    "turnOn": "On",
+    "turnOff": "Off"
+  },
+  "pagination": {
+    "summary": "Showing <b>{{from}}</b> to <b>{{to}}</b> of <b>{{total}}</b> {{itemName}}",
+    "perPage": "{{itemName}} per page:"
+  },
+  "form": {
+    "name": "Product name",
+    "category": "Category",
+    "selectCategory": "Select a category",
+    "description": "Product description"
+  },
+  "delete": {
+    "title": "Confirm product deletion",
+    "message": "Are you sure you want to delete this product?",
+    "hint": "The product, its images and all variants will be deleted permanently. Products that already have orders cannot be deleted; hide them instead.",
+    "deleting": "Deleting..."
+  },
+  "view": {
+    "title": "Product details \"{{name}}\"",
+    "id": "Product ID",
+    "category": "Category",
+    "createdAt": "Created",
+    "price": "Price",
+    "status": "Product status",
+    "description": "Product description",
+    "stockLabel": "Stock",
+    "stockValue_one": "{{count}} item",
+    "stockValue_other": "{{count}} items",
+    "variants": "Variations",
+    "noVariants": "This product has no variants on sale.",
+    "colImage": "Image",
+    "colPrice": "Price",
+    "colStock": "Stock",
+    "noImage": "No image",
+    "editProduct": "Edit product"
+  },
+  "editor": {
+    "addTitle": "Add a new product",
+    "editTitle": "Edit product",
+    "back": "Back",
+    "create": "Save & publish",
+    "saveChanges": "Save changes",
+    "unsaved": "Unsaved changes",
+    "noChanges": "No changes yet",
+    "leaveTitle": "Leave without saving?",
+    "leaveContent": "Your unsaved changes will be lost.",
+    "leaveOk": "Leave",
+    "unmatchedWarning_one": "{{count}} existing variant does not match the current variation groups. It will be removed when you save (variants that already have orders are only deactivated).",
+    "unmatchedWarning_other": "{{count}} existing variants do not match the current variation groups. They will be removed when you save (variants that already have orders are only deactivated).",
+    "basicTitle": "Basic information",
+    "namePlaceholder": "e.g. Herbal moisturising shower gel 500ml",
+    "descriptionPlaceholder": "Describe benefits, ingredients, how to use...",
+    "salesTitle": "Sales information",
+    "salesDescription": "Turn on variations if the product comes in several options, e.g. scent, colour, size.",
+    "images": {
+      "label": "Product images",
+      "add": "Add image ({{count}}/{{max}})",
+      "cover": "Cover",
+      "moveLeft": "Move left",
+      "moveRight": "Move right",
+      "remove": "Remove image",
+      "hint": "The first image is the cover. Drag and drop or click to choose JPG, PNG or WEBP; images are compressed automatically.",
+      "limit": "At most {{max}} images",
+      "uploadFailed": "Image upload failed"
+    },
+    "groups": {
+      "toggle": "Has variations",
+      "groupLabel": "Variation {{index}}",
+      "groupPlaceholder": "e.g. Scent, Colour, Size",
+      "valuesLabel": "Options",
+      "valuePlaceholder1": "Add an option, e.g. Aloe vera",
+      "valuePlaceholder2": "Add an option, e.g. 500ml",
+      "valueImage": "Add an image for this option",
+      "imageHint": "Each option's image is shown when the customer selects it.",
+      "removeValue": "Remove option",
+      "removeGroup": "Remove variation",
+      "addFirst": "Add variation",
+      "addSecond": "Add variation 2",
+      "disableTitle": "Turn off variations?",
+      "disableContent": "The variant table will be merged into a single price and stock.",
+      "disableOk": "Turn off"
+    },
+    "table": {
+      "title": "Variant list",
+      "summary_one": "Selling {{count}}/{{total}} variant · Total stock {{stock}}",
+      "summary_other": "Selling {{count}}/{{total}} variants · Total stock {{stock}}",
+      "bulkLabel": "Apply to all variants:",
+      "bulkHint": "Only applies to rows that are on sale.",
+      "applyAll": "Apply",
+      "unnamedGroup": "Unnamed variation",
+      "price": "Price",
+      "stock": "Stock",
+      "sku": "Variant SKU",
+      "skuAuto": "Generated on save",
+      "skuHint": "Leave empty to generate a code from the product name.",
+      "sell": "Sell",
+      "sellHint": "Turn off if this combination is not sold."
+    },
+    "error": {
+      "required": "Required",
+      "tooLong": "Too long",
+      "imagesRequired": "Add at least 1 product image",
+      "imagesUploading": "Images are still uploading, please wait",
+      "groupRequired": "Add at least one variation or turn variations off",
+      "duplicateGroup": "Duplicate variation name",
+      "valueRequired": "Add at least one option",
+      "duplicateValue": "Duplicate option",
+      "noRowEnabled": "At least one variant must be on sale",
+      "pricePositive": "Price must be greater than 0",
+      "stockInvalid": "Invalid quantity",
+      "skuInvalid": "Use unaccented letters, digits, . - _ only",
+      "skuDuplicate": "Duplicate SKU",
+      "fixBeforeSave": "Please check the fields highlighted in red",
+      "saveFailed": "Could not save the product"
+    }
+  }
+}

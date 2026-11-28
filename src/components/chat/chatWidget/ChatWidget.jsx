@@ -3,11 +3,98 @@ import { useNavigate } from "react-router-dom";
 import SockJS from "sockjs-client";
 import { Client } from "@stomp/stompjs";
 import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
+import { useTranslation } from "react-i18next";
+import { fetchChatHistory } from "@/apis/chat";
+import i18n, { getCurrentLanguage } from "@/i18n";
+import { formatCurrency } from "@/i18n/format";
+
+const MAX_LENGTH = 1000;
+const DEFAULT_IMAGE = "/images/default.jpg";
+
+// Backend trả type USER | CHATBOT | SYSTEM
+const toUiType = (type) =>
+  type === "USER" ? "user" : type === "SYSTEM" ? "system" : "bot";
+
+const formatPrice = (price) =>
+  price != null
+    ? formatCurrency(price)
+    : "N/A";
+
+const ProductCard = ({ product, onOpen }) => {
+  const { t } = useTranslation("chat");
+  const image = product.images?.[0]?.image || DEFAULT_IMAGE;
+  const description = product.description
+    ? product.description.length > 60
+      ? product.description.substring(0, 60) + "..."
+      : product.description
+    : "";
+
+  return (
+    <div className="bg-white border border-gray-200 rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-200">
+      <img
+        src={image}
+        alt={product.name}
+        className="w-full h-24 object-cover rounded-lg mb-2"
+        onError={(e) => {
+          e.currentTarget.onerror = null;
+          e.currentTarget.src = DEFAULT_IMAGE;
+        }}
+      />
+      <h4 className="font-semibold text-sm text-gray-800 mb-1">{product.name}</h4>
+      <p className="text-sm font-bold text-blue-600 mb-1">{formatPrice(product.basePrice)}</p>
+      <p className="text-xs text-gray-500 mb-2">{t("product.stock", { count: product.stock || 0 })}</p>
+      {description && <p className="text-xs text-gray-700 mb-3">{description}</p>}
+      <button
+        type="button"
+        onClick={() => onOpen(product.id)}
+        className="w-full bg-blue-500 text-white px-3 py-2 rounded-lg text-xs font-medium hover:bg-blue-600 transition-colors duration-200 cursor-pointer"
+      >
+        {t("common:action.viewDetail")}
+      </button>
+    </div>
+  );
+};
+
+// Nội dung luôn render dạng text (React tự escape) -> không còn lỗ hổng XSS như khi dùng dangerouslySetInnerHTML
+const MessageBubble = ({ message, onOpenProduct }) => {
+  const { type, content, products } = message;
+  const bubbleClass =
+    type === "user"
+      ? "ml-auto bg-blue-500 text-white rounded-2xl p-3 shadow-lg"
+      : type === "bot"
+      ? "mr-auto bg-gray-100 text-gray-800 rounded-2xl p-3 shadow-sm"
+      : "mx-auto bg-yellow-100 text-yellow-800 rounded-xl p-2 shadow-sm";
+
+  return (
+    <div className={`mb-3 max-w-xs ${bubbleClass}`}>
+      {content && <p className="whitespace-pre-line text-sm">{content}</p>}
+      {products?.length > 0 && (
+        <div className="grid gap-2 mt-3">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} onOpen={onOpenProduct} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const TypingIndicator = () => (
+  <div className="mb-3 max-w-xs mr-auto bg-gray-100 rounded-2xl p-3 shadow-sm">
+    <div className="flex items-center space-x-1">
+      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0s]"></span>
+      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0.1s]"></span>
+      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+    </div>
+  </div>
+);
 
 const ChatWidget = () => {
+  const { t } = useTranslation("chat");
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -15,65 +102,79 @@ const ChatWidget = () => {
   const TOKEN = localStorage.getItem("accessToken");
   const navigate = useNavigate();
 
-  const scrollToBottom = () => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  // FIX: useEffect để scroll sau khi messages hoặc isTyping thay đổi (sau re-render)
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, isTyping]);
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isTyping, isOpen]);
+
+  // Tải lịch sử chat lần đầu mở widget (lịch sử chỉ lưu phần chữ)
+  useEffect(() => {
+    if (!isOpen || historyLoaded || !TOKEN) return;
+    setHistoryLoaded(true);
+    fetchChatHistory(0, 20)
+      .then((res) => {
+        const list = Array.isArray(res) ? res : res?.data ?? [];
+        const history = [...list].reverse().map((m) => ({
+          type: toUiType(m.type),
+          content: m.content,
+        }));
+        setMessages((prev) => [...history, ...prev]);
+      })
+      .catch(() => {});
+  }, [isOpen, historyLoaded, TOKEN]);
 
   useEffect(() => {
     if (!TOKEN) {
-      console.log("User not logged in. Socket connection not established.");
       return;
     }
 
     const client = new Client({
       webSocketFactory: () =>
         new SockJS(import.meta.env.VITE_API_URL.replace("/api/v1", "") + "/ws"),
-      connectHeaders: { Authorization: `Bearer ${TOKEN}` },
-      debug: (str) => console.log(str),
+      connectHeaders: {
+        Authorization: `Bearer ${TOKEN}`,
+        "accept-language": getCurrentLanguage(),
+      },
       reconnectDelay: 5000,
       heartbeatIncoming: 10000,
       heartbeatOutgoing: 10000,
     });
 
-    client.onConnect = (frame) => {
-      console.log("STOMP connected!", frame.headers);
+    // Gửi ngôn ngữ hiện tại mỗi lần (re)connect để bot trả lời đúng ngôn ngữ
+    client.beforeConnect = () => {
+      client.connectHeaders = {
+        ...client.connectHeaders,
+        "accept-language": getCurrentLanguage(),
+      };
+    };
+
+    client.onConnect = () => {
       stompClientRef.current = client;
 
-      client.subscribe("/topic/message", (msg) => {
+      // Kênh riêng của từng người dùng: chỉ nhận câu trả lời của chính mình
+      client.subscribe("/user/queue/message", (msg) => {
         try {
           const response = JSON.parse(msg.body);
-          let botContent = response.content || "Không có nội dung";
-
-          if (response.products && response.products.length > 0) {
-            botContent += `<div class="product-grid mt-4">
-              ${renderProducts(response.products)}
-            </div>`;
-          }
-
-          setMessages((prev) => [...prev, { content: botContent, type: "bot" }]);
-          setIsTyping(false);
-          // XÓA: scrollToBottom() ở đây – để useEffect handle
+          setMessages((prev) => [
+            ...prev,
+            {
+              type: toUiType(response.type),
+              content: response.content || i18n.t("chat:message.noContent"),
+              products: response.products || [],
+            },
+          ]);
         } catch (error) {
           console.error("Error parsing message:", error);
+        } finally {
           setIsTyping(false);
         }
       });
-
-      // XÓA: setMessages empty và scrollToBottom() – không cần nếu messages rỗng ban đầu
     };
 
     client.onStompError = (frame) => {
       console.error("STOMP error:", frame);
       setMessages((prev) => [
         ...prev,
-        { content: "Lỗi kết nối STOMP", type: "system" },
+        { content: i18n.t("chat:message.connectionError"), type: "system" },
       ]);
       setIsTyping(false);
     };
@@ -83,87 +184,43 @@ const ChatWidget = () => {
     return () => client.deactivate();
   }, [TOKEN]);
 
-  const renderProducts = (products) => {
-    return products
-      .map(
-        (product) => `
-      <div class="product-card bg-white border border-gray-200 rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-200">
-        <img src="${
-          product.images && product.images.length > 0
-            ? product.images[0].image
-            : "/images/default.jpg"
-        }" alt="${product.name}" class="w-full h-24 object-cover rounded-lg mb-2" onerror="this.src='/images/default.jpg'"/>
-        <h4 class="font-semibold text-sm text-gray-800 mb-1">${product.name}</h4>
-        <p class="price text-sm font-bold text-blue-600 mb-1">${
-          product.basePrice
-            ? new Intl.NumberFormat("vi-VN").format(product.basePrice) + " VNĐ"
-            : "N/A"
-        }</p>
-        <p class="stock text-xs text-gray-500 mb-2">Tồn kho: ${product.stock || 0}</p>
-        <p class="description text-xs text-gray-700 mb-3">${product.description?.substring(0, 60) + "..." || ""}</p>
-        <button class="product-btn w-full bg-blue-500 text-white px-3 py-2 rounded-lg text-xs font-medium hover:bg-blue-600 transition-colors duration-200 cursor-pointer" data-id="${product.id}">Xem chi tiết</button>
-      </div>`
-      )
-      .join("");
-  };
-
-  useEffect(() => {
-    const handleClick = (e) => {
-      const btn = e.target.closest(".product-btn");
-      if (btn) {
-        const productId = btn.getAttribute("data-id");
-        navigate(`/product/${productId}`);
-      }
-    };
-    document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
-  }, [navigate]);
+  const openProduct = (productId) => navigate(`/product/${productId}`);
 
   const sendMessage = () => {
     const content = inputRef.current.value.trim();
-    if (!content) return;
+    if (!content || isTyping) return;
+
+    if (content.length > MAX_LENGTH) {
+      setMessages((prev) => [
+        ...prev,
+        { content: t("message.maxLength", { max: MAX_LENGTH }), type: "system" },
+      ]);
+      return;
+    }
 
     const client = stompClientRef.current;
     if (client && client.connected) {
       client.publish({
         destination: "/app/message",
+        headers: { "accept-language": getCurrentLanguage() },
         body: JSON.stringify({ content }),
       });
 
       setMessages((prev) => [...prev, { content, type: "user" }]);
       inputRef.current.value = "";
       setIsTyping(true);
-      // XÓA: scrollToBottom() ở đây – để useEffect handle
     } else {
-      alert("Chưa kết nối hoặc tin rỗng!");
+      setMessages((prev) => [
+        ...prev,
+        {
+          content: TOKEN
+            ? t("message.reconnecting")
+            : t("message.loginRequired"),
+          type: "system",
+        },
+      ]);
     }
   };
-
-  const MessageBubble = ({ type, content }) => (
-    <div
-      className={`mb-3 max-w-xs ${
-        type === "user"
-          ? "ml-auto bg-blue-500 text-white rounded-2xl p-3 shadow-lg"
-          : type === "bot"
-          ? "mr-auto bg-gray-100 text-gray-800 rounded-2xl p-3 shadow-sm"
-          : "mx-auto bg-yellow-100 text-yellow-800 rounded-xl p-2 shadow-sm"
-      }`}
-      dangerouslySetInnerHTML={{ __html: content }}
-    />
-  );
-
-  const TypingIndicator = () => (
-    <MessageBubble
-      type="bot"
-      content={`
-        <div class="flex items-center space-x-1">
-          <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0s]"></span>
-          <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0.1s]"></span>
-          <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0.2s]"></span>
-        </div>
-      `}
-    />
-  );
 
   return (
     <div>
@@ -179,10 +236,11 @@ const ChatWidget = () => {
           <div className="flex justify-between items-center p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-gray-200">
             <h3 className="font-bold text-lg text-gray-800 flex items-center">
               <IoChatbubbleEllipsesOutline className="mr-2 text-blue-500" size={20} />
-              Chatbot Assistant
+              {t("widget.title")}
             </h3>
-            <button 
-              onClick={() => setIsOpen(false)} 
+            <button
+              onClick={() => setIsOpen(false)}
+              aria-label={t("common:action.close")}
               className="p-2 rounded-full hover:bg-gray-200 transition-colors duration-200 text-gray-500 hover:text-gray-700"
             >
               ✕
@@ -190,33 +248,40 @@ const ChatWidget = () => {
           </div>
 
           <div className="flex-1 p-4 overflow-y-auto bg-gray-50">
-            <div ref={messagesEndRef} className="pb-2"></div>
+            {messages.length === 0 && !isTyping && (
+              <p className="text-center text-sm text-gray-500 mt-4">
+                {t("widget.welcome")}
+              </p>
+            )}
             {messages.map((msg, idx) => (
-              <MessageBubble key={idx} type={msg.type} content={msg.content} />
+              <MessageBubble key={idx} message={msg} onOpenProduct={openProduct} />
             ))}
             {isTyping && <TypingIndicator />}
+            <div ref={messagesEndRef} className="pb-2"></div>
           </div>
 
           <div className="border-t border-gray-200 p-3 bg-white">
             <div className="flex gap-2">
               <input
                 type="text"
-                placeholder="Nhập tin nhắn của bạn..."
+                placeholder={t("widget.inputPlaceholder")}
+                maxLength={MAX_LENGTH}
                 className="flex-1 border border-gray-300 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500 transition-all"
                 ref={inputRef}
-                autoFocus  // THÊM: Auto focus input để ổn định sau send
+                autoFocus
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
-                    e.preventDefault();  // THÊM: Ngăn submit mặc định nếu wrap form
+                    e.preventDefault();
                     sendMessage();
                   }
                 }}
               />
               <button
-                className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-3 rounded-2xl text-sm font-medium hover:from-blue-600 hover:to-blue-700 transition-all duration-300 shadow-md hover:shadow-lg"
+                className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-3 rounded-2xl text-sm font-medium hover:from-blue-600 hover:to-blue-700 transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={sendMessage}
+                disabled={isTyping}
               >
-                Gửi
+                {t("widget.send")}
               </button>
             </div>
           </div>

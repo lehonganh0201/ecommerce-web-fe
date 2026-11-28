@@ -1,11 +1,13 @@
 /* eslint-disable */
 import React, { useEffect, useState } from "react";
-import { formatDate, formatNumber } from "@/utils/function/validateTime";
+import { formatCurrency, formatDate } from "@/i18n/format";
+import { useTranslation } from "react-i18next";
 import { getOrderStatusInfo } from "@/apis/order";
 import "./OrderedItem.scss";
 import { getProductByVariantId } from "@/apis/variant";
 
 const OrderedItem = ({ item }) => {
+  const { t } = useTranslation("order");
   const statusInfo = getOrderStatusInfo(item?.status);
   const [products, setProducts] = useState({}); 
   const [loading, setLoading] = useState(true);
@@ -36,7 +38,8 @@ const OrderedItem = ({ item }) => {
               setProducts((prev) => ({
                 ...prev,
                 [product.variantId]: {
-                  productName: "Sản phẩm không xác định",
+                  productName: null,
+                  isUnknown: true,
                   imageUrl: "",
                 },
               }));
@@ -65,19 +68,19 @@ const OrderedItem = ({ item }) => {
   const renderPaymentMethod = () => {
     const { method, status: paymentStatus } = item?.payment || {};
     const methodLabels = {
-      COD: "Thanh toán khi nhận hàng",
-      MOMO: "Phương thức thanh toán qua MoMo",
-      "VN_PAY": "Phương thức thanh toán qua VNPAY",
+      COD: t("paymentMethod.cod"),
+      MOMO: t("paymentMethod.momo"),
+      "VN_PAY": t("paymentMethod.vnpay"),
     };
-    const paymentLabel = methodLabels[method] || "Phương thức thanh toán không xác định";
-    const paymentStatusLabel = paymentStatus === "PAID" ? "Đã thanh toán" : "Chưa thanh toán";
+    const paymentLabel = methodLabels[method] || t("paymentMethod.unknown");
+    const paymentStatusLabel = paymentStatus === "PAID" ? t("paymentStatus.paid") : t("paymentStatus.unpaid");
     return `${paymentLabel} - ${paymentStatusLabel}`;
   };
 
   if (loading) {
     return (
       <div className="shadow-lg rounded-lg p-4 mb-4">
-        <p className="text-gray-500">Đang tải thông tin sản phẩm...</p>
+        <p className="text-gray-500">{t("history.loadingProducts")}</p>
       </div>
     );
   }
@@ -92,7 +95,7 @@ const OrderedItem = ({ item }) => {
           </span>
           {item?.expectedDeliveryDate && (
             <p className="text-gray-600 text-sm">
-              Dự kiến giao: {formatDate(item.expectedDeliveryDate)}
+              {t("history.expectedDelivery", { date: formatDate(item.expectedDeliveryDate) })}
             </p>
           )}
         </div>
@@ -101,7 +104,9 @@ const OrderedItem = ({ item }) => {
       {Array.isArray(item?.items) && item?.items.length > 0 ? (
         item.items.map((product, index) => {
           const productDetails = getProductDetails(product?.variantId);
-          const displayName = product?.productName || productDetails.productName;
+          const displayName =
+            product?.productName ||
+            (productDetails.isUnknown ? t("history.unknownProduct") : productDetails.productName);
           const displayImage = product?.imageUrl || productDetails.imageUrl;
 
           return (
@@ -112,30 +117,30 @@ const OrderedItem = ({ item }) => {
                   displayImage ||
                   "https://bode.vn/wp-content/uploads/2024/12/bo-ba-ba-nu-co-tim-khuy-boc-bo-de-2.jpg"
                 }
-                alt={displayName || "Sản phẩm"}
+                alt={displayName || t("history.productAlt")}
               />
 
               <div className="w-full flex justify-between items-center">
                 <div className="flex flex-col gap-2">
                   <h3 className="font-semibold">{displayName}</h3>
                   <p>
-                    Giá đơn vị:{" "}
+                    {t("history.unitPrice")}{" "}
                     <span className="text-[#7d2111]">
-                      {formatNumber(getUnitPrice(product?.totalPrice, product?.quantity))} đ
+                      {formatCurrency(getUnitPrice(product?.totalPrice, product?.quantity))}
                     </span>
                   </p>
                   <p>
-                    Số lượng: <span>{product?.quantity || 0}</span>
+                    {t("history.quantity")} <span>{product?.quantity || 0}</span>
                   </p>
                   <p className="text-sm text-gray-600">
-                    Tổng giá: {formatNumber(product?.totalPrice)} đ
+                    {t("history.itemTotal", { amount: formatCurrency(product?.totalPrice) })}
                   </p>
                 </div>
                 {/* Mã đơn hàng chỉ hiển thị ở item đầu tiên để tránh lặp */}
                 {index === 0 && (
                   <div className="flex flex-col gap-2 method text-right">
                     <p>
-                      Mã đơn hàng:{" "}
+                      {t("history.orderCode")}{" "}
                       <span className="text-[#7d2111] font-semibold">{item?.orderCode}</span>
                     </p>
                     <p className="text-sm">{renderPaymentMethod()}</p>
@@ -146,16 +151,16 @@ const OrderedItem = ({ item }) => {
           );
         })
       ) : (
-        <p className="text-gray-500 italic">Không có sản phẩm trong đơn hàng này</p>
+        <p className="text-gray-500 italic">{t("history.noItems")}</p>
       )}
 
       {/* Footer: Tổng đơn và địa chỉ nếu cần */}
       <div className="w-full flex justify-between items-center pt-4 border-t">
         <p className="text-gray-600">
-          Địa chỉ: {item?.addressInfo || "Không xác định"}
+          {t("history.address", { address: item?.addressInfo || t("history.unknown") })}
         </p>
         <div className="italic font-semibold">
-          Tổng đơn: {formatNumber(item?.totalAmount)} đ
+          {t("history.orderTotal", { amount: formatCurrency(item?.totalAmount) })}
         </div>
       </div>
     </div>

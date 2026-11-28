@@ -1,0 +1,163 @@
+{
+  "page": {
+    "title": "Quản lý sản phẩm"
+  },
+  "error": {
+    "generic": "Lỗi: {{message}}",
+    "withReason": "Lỗi: {{message}} - Nguyên nhân: {{reason}}",
+    "withReasonMultiline": "Lỗi: {{message}} \n Nguyên nhân: {{reason}}"
+  },
+  "toast": {
+    "createSuccess": "Thêm sản phẩm thành công",
+    "updateSuccess": "Cập nhật sản phẩm thành công",
+    "deleteSuccess": "Xóa sản phẩm thành công",
+    "deleteFailed": "Không xóa được sản phẩm",
+    "statusChangeSuccess": "Thay đổi trạng thái thành công!",
+    "statusChangeFailed": "Không đổi được trạng thái sản phẩm",
+    "switchedToAll": "Đã chuyển sang xem tất cả để hiển thị thay đổi",
+    "fetchProductsFailed": "Không tải được danh sách sản phẩm",
+    "fetchCategoriesFailed": "Không thể lấy danh sách danh mục",
+    "fetchProductFailed": "Không lấy được thông tin sản phẩm."
+  },
+  "filters": {
+    "searchPlaceholder": "Tìm kiếm sản phẩm...",
+    "exportExcel": "Xuất thành Excel",
+    "addProduct": "Thêm sản phẩm",
+    "statusLabel": "Trạng thái:",
+    "all": "Tất cả",
+    "visible": "Sản phẩm hiển thị",
+    "hidden": "Sản phẩm không hiển thị"
+  },
+  "status": {
+    "visible": "Hiển thị",
+    "hidden": "Không hiển thị"
+  },
+  "list": {
+    "name": "Tên sản phẩm",
+    "description": "Mô tả",
+    "variants": "Phân loại",
+    "variantCount_other": "{{count}} phân loại",
+    "noVariants": "Không có phân loại",
+    "price": "Giá",
+    "stock": "Kho",
+    "sold": "Đã bán",
+    "outOfStock": "Hết hàng",
+    "visibility": "Trạng thái hiển thị",
+    "actions": "Hành động",
+    "itemName": "sản phẩm",
+    "turnOn": "Bật",
+    "turnOff": "Tắt"
+  },
+  "pagination": {
+    "summary": "Hiển thị từ <b>{{from}}</b> tới <b>{{to}}</b> trong tổng <b>{{total}}</b> {{itemName}}",
+    "perPage": "Giới hạn hiển thị {{itemName}} mỗi trang:"
+  },
+  "form": {
+    "name": "Tên sản phẩm",
+    "category": "Danh mục",
+    "selectCategory": "Chọn danh mục",
+    "description": "Mô tả sản phẩm"
+  },
+  "delete": {
+    "title": "Xác nhận xóa sản phẩm",
+    "message": "Bạn có chắc chắn muốn xóa sản phẩm này ?",
+    "hint": "Sản phẩm, ảnh và toàn bộ phân loại sẽ bị xóa vĩnh viễn. Sản phẩm đã có đơn hàng thì không thể xóa, hãy tắt hiển thị thay vì xóa.",
+    "deleting": "Đang xóa..."
+  },
+  "view": {
+    "title": "Chi tiết sản phẩm \"{{name}}\"",
+    "id": "Mã sản phẩm",
+    "category": "Danh mục",
+    "createdAt": "Ngày tạo",
+    "price": "Giá",
+    "status": "Trạng thái sản phẩm",
+    "description": "Mô tả sản phẩm",
+    "stockLabel": "Tồn kho",
+    "stockValue_other": "{{count}} sản phẩm",
+    "variants": "Phân loại hàng",
+    "noVariants": "Sản phẩm chưa có phân loại nào đang bán.",
+    "colImage": "Ảnh",
+    "colPrice": "Giá",
+    "colStock": "Kho",
+    "noImage": "Không có ảnh",
+    "editProduct": "Sửa sản phẩm"
+  },
+  "editor": {
+    "addTitle": "Thêm sản phẩm mới",
+    "editTitle": "Sửa sản phẩm",
+    "back": "Quay lại",
+    "create": "Lưu & hiển thị",
+    "saveChanges": "Lưu thay đổi",
+    "unsaved": "Có thay đổi chưa lưu",
+    "noChanges": "Chưa có thay đổi",
+    "leaveTitle": "Rời trang khi chưa lưu?",
+    "leaveContent": "Các thay đổi chưa lưu sẽ bị mất.",
+    "leaveOk": "Rời trang",
+    "unmatchedWarning_other": "Có {{count}} phân loại cũ không khớp với nhóm phân loại hiện tại. Khi lưu, chúng sẽ bị gỡ khỏi sản phẩm (phân loại đã có đơn hàng chỉ chuyển sang ngừng bán).",
+    "basicTitle": "Thông tin cơ bản",
+    "namePlaceholder": "VD: Sữa tắm thảo mộc dưỡng ẩm 500ml",
+    "descriptionPlaceholder": "Mô tả công dụng, thành phần, hướng dẫn sử dụng...",
+    "salesTitle": "Thông tin bán hàng",
+    "salesDescription": "Bật phân loại nếu sản phẩm có nhiều lựa chọn, ví dụ mùi hương, màu sắc, kích cỡ.",
+    "images": {
+      "label": "Hình ảnh sản phẩm",
+      "add": "Thêm ảnh ({{count}}/{{max}})",
+      "cover": "Ảnh bìa",
+      "moveLeft": "Chuyển sang trái",
+      "moveRight": "Chuyển sang phải",
+      "remove": "Xóa ảnh",
+      "hint": "Ảnh đầu tiên là ảnh bìa. Kéo thả hoặc bấm để chọn ảnh JPG, PNG, WEBP; ảnh được nén tự động.",
+      "limit": "Chỉ được tối đa {{max}} ảnh",
+      "uploadFailed": "Tải ảnh lên thất bại"
+    },
+    "groups": {
+      "toggle": "Có phân loại hàng",
+      "groupLabel": "Nhóm phân loại {{index}}",
+      "groupPlaceholder": "VD: Mùi hương, Màu sắc, Kích cỡ",
+      "valuesLabel": "Phân loại hàng",
+      "valuePlaceholder1": "Nhập phân loại, VD: Nha đam",
+      "valuePlaceholder2": "Nhập phân loại, VD: 500ml",
+      "valueImage": "Thêm ảnh cho phân loại",
+      "imageHint": "Ảnh của từng phân loại sẽ hiển thị khi khách chọn phân loại đó.",
+      "removeValue": "Xóa phân loại",
+      "removeGroup": "Xóa nhóm phân loại",
+      "addFirst": "Thêm nhóm phân loại",
+      "addSecond": "Thêm nhóm phân loại 2",
+      "disableTitle": "Tắt phân loại hàng?",
+      "disableContent": "Bảng phân loại sẽ được gộp lại thành một dòng giá và kho duy nhất.",
+      "disableOk": "Tắt phân loại"
+    },
+    "table": {
+      "title": "Danh sách phân loại hàng",
+      "summary_other": "Đang bán {{count}}/{{total}} phân loại · Tổng kho {{stock}}",
+      "bulkLabel": "Áp dụng cho tất cả phân loại:",
+      "bulkHint": "Chỉ áp dụng cho các dòng đang bật bán.",
+      "applyAll": "Áp dụng",
+      "unnamedGroup": "Nhóm chưa đặt tên",
+      "price": "Giá",
+      "stock": "Kho hàng",
+      "sku": "SKU phân loại",
+      "skuAuto": "Tự sinh khi lưu",
+      "skuHint": "Bỏ trống để hệ thống tự sinh mã từ tên sản phẩm.",
+      "sell": "Bán",
+      "sellHint": "Tắt nếu không bán tổ hợp này."
+    },
+    "error": {
+      "required": "Không được để trống",
+      "tooLong": "Quá dài",
+      "imagesRequired": "Cần ít nhất 1 ảnh sản phẩm",
+      "imagesUploading": "Đang tải ảnh lên, vui lòng đợi",
+      "groupRequired": "Thêm ít nhất một nhóm phân loại hoặc tắt phân loại hàng",
+      "duplicateGroup": "Tên nhóm phân loại bị trùng",
+      "valueRequired": "Nhập ít nhất một phân loại",
+      "duplicateValue": "Phân loại bị trùng",
+      "noRowEnabled": "Cần bật bán ít nhất một phân loại",
+      "pricePositive": "Giá phải lớn hơn 0",
+      "stockInvalid": "Số lượng không hợp lệ",
+      "skuInvalid": "Chỉ dùng chữ không dấu, số, . - _",
+      "skuDuplicate": "SKU bị trùng",
+      "fixBeforeSave": "Vui lòng kiểm tra lại các trường được đánh dấu đỏ",
+      "saveFailed": "Lưu sản phẩm thất bại"
+    }
+  }
+}

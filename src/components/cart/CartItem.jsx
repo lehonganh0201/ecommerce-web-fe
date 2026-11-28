@@ -2,7 +2,8 @@
 import React from "react";
 import { MdCancel } from "react-icons/md";
 import { FaCaretDown } from "react-icons/fa6";
-import { formatNumber } from "@/utils/function/validateTime";
+import { formatCurrency } from "@/i18n/format";
+import { useTranslation } from "react-i18next";
 
 import "./CartItem.scss";
 import { useNavigate } from "react-router-dom";
@@ -17,6 +18,7 @@ const CartItem = ({
   isLogin,
   updateLocalCart,
 }) => {
+  const { t } = useTranslation("cart");
   const detail = product.detail;
   console.log("product item cart", product);
   const navigate = useNavigate();
@@ -124,7 +126,7 @@ const CartItem = ({
 
   // Fix: Navigate đến search với query tên sản phẩm
   const handleSearchSimilar = () => {
-    const productName = detail?.name || product.name || "sản phẩm";  // Fallback nếu không có name
+    const productName = detail?.name || product.name || "sản phẩm";  // Fallback nếu không có name // i18n-ignore: từ khóa tìm kiếm
     const encodedQuery = encodeURIComponent(productName);  // Encode để URL safe
     navigate(`/search?searchKeyword=${encodedQuery}`);
   };
@@ -156,7 +158,7 @@ const CartItem = ({
             ))}
           <p className="price">
             {/* Gia cua mot san pham */}
-            <span className="sale">{formatNumber(product.price)} đ</span>
+            <span className="sale">{formatCurrency(product.price)}</span>
             {/* <span className="real">{formatNumber(product.price)} đ</span> */}
           </p>
           <div className="quantity">
@@ -170,14 +172,14 @@ const CartItem = ({
             <button onClick={() => handleIncrease(product.variantId)}>+</button>
           </div>
           <p className="price__res">
-            {formatNumber(product.quantity * product.price)} đ
+            {formatCurrency(product.quantity * product.price)}
           </p>
         </div>
       </div>
 
       <div className="card-item__right">
         <p className="price">
-          {formatNumber(product.quantity * product.price)} đ
+          {formatCurrency(product.quantity * product.price)}
         </p>
         <div className="card-item__right-search">
           <MdCancel
@@ -185,7 +187,7 @@ const CartItem = ({
             onClick={() => handleClickDelete(product.variantId)}
           />
           <div className="search" onClick={handleSearchSimilar}>
-            <p>Tìm kiếm sản phẩm tương tự</p>
+            <p>{t("item.searchSimilar")}</p>
             <FaCaretDown className="icon-down" />
           </div>
         </div>

@@ -6,7 +6,8 @@ import { FiPackage } from "react-icons/fi";
 import { FaTruck } from "react-icons/fa";
 import { PiHandCoinsFill } from "react-icons/pi";
 import "./RightSession.scss";
-import { formatNumber } from "@/utils/function/validateTime";
+import { formatCurrency } from "@/i18n/format";
+import { useTranslation } from "react-i18next";
 import { addToCart } from "@/apis/cart";
 import { toast } from "react-toastify";
 import axios from "axios";
@@ -14,12 +15,16 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setOrderList, setQuantityOfCart } from "@/store/orderSlice";
 import { getVariantsByProductId } from "@/apis/variant";
+import { optionLabel } from "@/utils/product/optionLabel";
 
-const RightSession = ({ product }) => {
-  const [infoSelect, setInfoSelect] = useState({
-    type: 0,
-    quantity: "1",
-  });
+const ci = (value) => String(value ?? "").trim().toLowerCase();
+
+const RightSession = ({ product, onPreviewImage }) => {
+  const { t } = useTranslation("product");
+  const [quantity, setQuantity] = useState(1);
+  // selected[i] = giá trị đang chọn của nhóm phân loại thứ i (undefined = chưa chọn)
+  const [selected, setSelected] = useState([]);
+  const [missingSelection, setMissingSelection] = useState(false);
   const [variants, setVariants] = useState([]);
   const [likeProducts, setLikeProducts] = useState(
     JSON.parse(localStorage.getItem("likeProducts")) || []
@@ -31,8 +36,65 @@ const RightSession = ({ product }) => {
       setVariants(res.data || []);
     };
 
+    setSelected([]);
+    setQuantity(1);
+    setMissingSelection(false);
     if (product?.id) fetchVariants();
   }, [product?.id]);
+
+  const options = product?.options || [];
+  const valueOf = (variant, option) =>
+    variant.variantAttributes?.find((attr) => ci(attr.name) === ci(option.name))?.value;
+  const matches = (variant, picks) =>
+    options.every((option, index) => !picks[index] || ci(valueOf(variant, option)) === ci(picks[index]));
+
+  const allSelected = options.every((_, index) => selected[index]);
+  const selectedVariant =
+    options.length === 0 ? variants[0] : allSelected ? variants.find((variant) => matches(variant, selected)) : undefined;
+
+  /** Giá trị còn hàng nếu có ít nhất một variant còn kho khớp với lựa chọn hiện tại + giá trị này. */
+  const isAvailable = (index, value) => {
+    const picks = [...selected];
+    picks[index] = value;
+    return variants.some((variant) => variant.stockQuantity > 0 && matches(variant, picks));
+  };
+
+  const stock = selectedVariant ? selectedVariant.stockQuantity : product?.stock ?? 0;
+  const outOfStock = selectedVariant ? selectedVariant.stockQuantity <= 0 : (product?.stock ?? 0) <= 0;
+
+  const selectValue = (index, value) => {
+    const next = [...selected];
+    next[index] = ci(next[index]) === ci(value.value) ? undefined : value.value;
+    setSelected(next);
+    setMissingSelection(false);
+    setQuantity(1);
+    if (index === 0) onPreviewImage?.(next[0] ? value.image || null : null);
+  };
+
+  const priceText = () => {
+    if (selectedVariant) return formatCurrency(selectedVariant.price);
+    const min = product?.minPrice ?? product?.basePrice;
+    const max = product?.maxPrice ?? min;
+    if (min === undefined || min === null) return "";
+    return Number(min) === Number(max) ? formatCurrency(min) : `${formatCurrency(min)} - ${formatCurrency(max)}`;
+  };
+
+  const variantAttributesForCart = (variant) =>
+    (variant?.variantAttributes || []).map((attr) => ({ type: optionLabel(attr.name), value: attr.value }));
+
+  /** Trả về variant đã chọn, hoặc báo cho người dùng nếu chưa chọn đủ phân loại / hết hàng. */
+  const requireVariant = () => {
+    if (!selectedVariant) {
+      setMissingSelection(true);
+      toast.error(t(options.length > 0 && !allSelected ? "detail.selectVariant" : "detail.variantNotFound"));
+      return null;
+    }
+    if (selectedVariant.stockQuantity <= 0) {
+      toast.error(t("detail.outOfStock"));
+      return null;
+    }
+    return selectedVariant;
+  };
 
   const dispatch = useDispatch();
   const orderListProducts = useSelector((state) => state.order.orderList || []);
@@ -48,47 +110,43 @@ const RightSession = ({ product }) => {
       updatedLikeProducts = likeProducts.filter(
         (item) => item.id !== product.id
       );
-      toast.info("Đã xóa khỏi danh sách yêu thích");
+      toast.info(t("detail.removedFromWishlist"));
     } else {
       updatedLikeProducts = [...likeProducts, product];
-      toast.success("Đã thêm vào danh sách yêu thích");
+      toast.success(t("detail.addedToWishlist"));
     }
     setLikeProducts(updatedLikeProducts);
     localStorage.setItem("likeProducts", JSON.stringify(updatedLikeProducts));
   };
 
-  const handleClickAddToCart = async (e) => {
+  const handleClickAddToCart = async (e, variantOverride) => {
     e?.stopPropagation();
 
+    const selectedVariant = variantOverride || requireVariant();
+    if (!selectedVariant) return false;
     const accessToken = localStorage.getItem("accessToken");
-    const quantityToAdd = Number(infoSelect.quantity) || 1;
-    const selectedVariant =
-      variants.find(
-        (v) => v.id === infoSelect.variantId || v._id === infoSelect.variantId
-      ) || variants[0];
+    const quantityToAdd = Math.min(Number(quantity) || 1, selectedVariant.stockQuantity);
 
     try {
       if (accessToken) {
         const data = {
-          variantId: selectedVariant.id || selectedVariant._id,
+          variantId: selectedVariant.id,
           quantity: quantityToAdd,
         };
 
         await addToCart(data);
         dispatch(setQuantityOfCart(quantityOfCart + quantityToAdd));
-        toast.success("Thêm sản phẩm vào giỏ hàng thành công");
+        toast.success(t("detail.addToCartSuccess"));
       } else {
         const productCart = {
           id: product.id,
           productName: product.name,
-          imageUrl:
-            selectedVariant.imageUrl ||
-            selectedVariant.images?.[0]?.image ||
-            product.images?.[0]?.image,
-          variantId: selectedVariant.id || selectedVariant._id,
+          imageUrl: selectedVariant.image || product.images?.[0]?.image,
+          variantId: selectedVariant.id,
           quantity: quantityToAdd,
-          price: selectedVariant.price || product.basePrice,
-          stock: selectedVariant.stock || selectedVariant.stockQuantity,
+          price: selectedVariant.price,
+          stock: selectedVariant.stockQuantity,
+          attributes: variantAttributesForCart(selectedVariant),
           addedAt: new Date().toISOString(),
         };
 
@@ -98,7 +156,10 @@ const RightSession = ({ product }) => {
         );
 
         if (existingIndex > -1) {
-          localCart[existingIndex].quantity += productCart.quantity;
+          localCart[existingIndex].quantity = Math.min(
+            localCart[existingIndex].quantity + productCart.quantity,
+            selectedVariant.stockQuantity
+          );
         } else {
           localCart.push(productCart);
         }
@@ -111,91 +172,68 @@ const RightSession = ({ product }) => {
         );
         dispatch(setQuantityOfCart(totalQuantity));
 
-        toast.success("Thêm sản phẩm vào giỏ hàng thành công");
+        toast.success(t("detail.addToCartSuccess"));
       }
+      return true;
     } catch (error) {
       console.error("Error adding product to cart:", error);
-      if (axios.isAxiosError(error) && error.response?.status === 401) {
-        toast.error("Phiên đăng nhập hết hạn, vui lòng đăng nhập lại");
+      if (error?.status === 401 || (axios.isAxiosError(error) && error.response?.status === 401)) {
+        toast.error(t("error.sessionExpired"));
         navigate("/auth");
       } else {
-        toast.error("Không thể thêm sản phẩm vào giỏ hàng");
+        toast.error(t("detail.addToCartError"));
       }
+      return false;
     }
   };
 
   const handleClickBuy = async () => {
-    const quantityToAdd = Number(infoSelect.quantity) || 1;
+    const selectedVariant = requireVariant();
+    if (!selectedVariant) return;
 
-    // Tìm variant được chọn hoặc lấy variant đầu tiên
-    const selectedVariant =
-      variants.find(
-        (v) => v.id === infoSelect.variantId || v._id === infoSelect.variantId
-      ) || variants[0];
-
-    if (!selectedVariant) {
-      toast.error("Vui lòng chọn phân loại sản phẩm");
-      return;
-    }
-
-    const variantId = selectedVariant.id || selectedVariant._id;
-
-    if (!variantId) {
-      toast.error("Không tìm thấy biến thể sản phẩm");
-      return;
-    }
-
-    // Tạo product với đầy đủ thông tin giống như trong Cart
     // Chỉ set sản phẩm hiện tại, không merge với giỏ hàng
     const newProduct = {
       ...product,
-      variantId,
-      quantity: quantityToAdd,
+      variantId: selectedVariant.id,
+      quantity: Math.min(Number(quantity) || 1, selectedVariant.stockQuantity),
       productName: product.name,
-      price: selectedVariant.price || infoSelect.price || product.basePrice,
-      imageUrl:
-        selectedVariant.imageUrl ||
-        selectedVariant.images?.[0]?.image ||
-        product.images?.[0]?.image,
-      images: selectedVariant.images || product.images || [],
-      attributes: selectedVariant.attributes || product.attributes || [],
-      stock:
-        selectedVariant.stock ||
-        selectedVariant.stockQuantity ||
-        infoSelect.stock,
+      price: selectedVariant.price,
+      imageUrl: selectedVariant.image || product.images?.[0]?.image,
+      images: product.images || [],
+      attributes: variantAttributesForCart(selectedVariant),
+      stock: selectedVariant.stockQuantity,
     };
 
-    // Chỉ set sản phẩm hiện tại, không merge với giỏ hàng
     dispatch(setOrderList([newProduct]));
-    await handleClickAddToCart();
-    navigate("/order");
+    const added = await handleClickAddToCart(undefined, selectedVariant);
+    if (added) navigate("/order");
   };
 
   const benefits = [
     {
       icon: <ImHeadphones />,
-      title: "Giao hàng toàn quốc",
-      desc: "Thanh toán (COD) khi nhận hàng",
+      title: t("benefit.nationwideTitle"),
+      desc: t("benefit.nationwideDesc"),
     },
     {
       icon: <FiPackage />,
-      title: "Miễn phí giao hàng",
-      desc: "Theo chính sách",
+      title: t("benefit.freeShippingTitle"),
+      desc: t("benefit.byPolicy"),
     },
     {
       icon: <FaTruck />,
-      title: "Đổi trả trong 7 ngày",
-      desc: "Kể từ ngày giao hàng",
+      title: t("benefit.returnTitle"),
+      desc: t("benefit.returnDesc"),
     },
     {
       icon: <PiHandCoinsFill />,
-      title: "Hỗ trợ 24/7",
-      desc: "Theo chính sách",
+      title: t("benefit.supportTitle"),
+      desc: t("benefit.byPolicy"),
     },
   ];
 
   const handleSearchSimilar = () => {
-    const productName = product.name || "sản phẩm";
+    const productName = product.name || "sản phẩm"; // i18n-ignore: từ khóa tìm kiếm
     const encodedQuery = encodeURIComponent(productName);
     navigate(`/search?searchKeyword=${encodedQuery}`);
   };
@@ -218,95 +256,84 @@ const RightSession = ({ product }) => {
         </div>
       </div>
       <div className="right-session__price">
-        <span className={`right-session__price__sale `}>
-          {/* {formatNumber(product.price * (1 - product.discount / 100))} đ */}
-          {infoSelect?.price
-            ? formatNumber(infoSelect?.price)
-            : formatNumber(product?.basePrice)}{" "}
-          đ
-        </span>
-        {/* <span className="right-session__price__real">
-          {formatNumber(product.price)} đ
-        </span> */}
+        <span className={`right-session__price__sale `}>{priceText()}</span>
       </div>
-      <div className="right-session__type">
-        {/* <p>Phân loại</p> */}
-        <div className="right-session__type__buttons">
-          {product?.variants?.map(
-            (type, index) =>
-              type.attributes &&
-              type.attributes.map((attribute, attrIndex) => (
+      {options.map((option, index) => (
+        <div
+          key={option.id ?? option.name}
+          className={`right-session__type ${missingSelection && !selected[index] ? "right-session__type--missing" : ""}`}
+        >
+          <p>{optionLabel(option.name)}</p>
+          <div className="right-session__type__buttons">
+            {option.values.map((value) => {
+              const active = ci(selected[index]) === ci(value.value);
+              const available = isAvailable(index, value.value);
+              return (
                 <button
-                  onClick={() =>
-                    setInfoSelect({
-                      ...infoSelect,
-                      type: attribute.value,
-                      price: type.price,
-                      variantId: type._id,
-                      stock: type.stock,
-                    })
-                  }
-                  key={attrIndex}
-                  className={`${
-                    infoSelect.type === attribute.value ? "active" : ""
-                  }`}
+                  type="button"
+                  key={value.id ?? value.value}
+                  onClick={() => selectValue(index, value)}
+                  disabled={!available && !active}
+                  aria-pressed={active}
+                  title={available ? undefined : t("detail.outOfStock")}
+                  className={`${active ? "active" : ""} ${available ? "" : "unavailable"}`}
                 >
-                  {attribute.value}
+                  {index === 0 && value.image && <img src={value.image} alt="" />}
+                  {value.value}
                 </button>
-              ))
-          )}
+              );
+            })}
+          </div>
         </div>
-      </div>
+      ))}
+      {missingSelection && options.length > 0 && !allSelected && (
+        <p className="right-session__type-error">{t("detail.selectVariant")}</p>
+      )}
       <div className="right-session__quantity-group">
-        <p>Tồn kho: {infoSelect?.stock ?? variants[0]?.stockQuantity}</p>
-        <p>Số lượng</p>
+        <p>{outOfStock ? t("detail.outOfStock") : t("detail.stock", { stock })}</p>
+        <p>{t("detail.quantity")}</p>
         <div className="right-session__quantity-group__quantity">
           <div className="right-session__quantity-group__quantity-buttons">
             <button
-              onClick={() =>
-                setInfoSelect({
-                  ...infoSelect,
-                  quantity:
-                    Number(infoSelect.quantity) > 1
-                      ? Number(infoSelect.quantity) - 1
-                      : 1,
-                })
-              }
+              type="button"
+              disabled={Number(quantity) <= 1}
+              onClick={() => setQuantity((value) => Math.max(1, Number(value) - 1))}
             >
               -
             </button>
             <input
               name="quantity"
-              value={infoSelect.quantity}
-              onChange={(e) =>
-                setInfoSelect({ ...infoSelect, quantity: e.target.value })
-              }
+              inputMode="numeric"
+              value={quantity}
+              onChange={(e) => {
+                const digits = e.target.value.replace(/\D/g, "");
+                setQuantity(digits === "" ? "" : Math.max(1, Math.min(Number(digits), Math.max(stock, 1))));
+              }}
+              onBlur={() => setQuantity((value) => (Number(value) >= 1 ? value : 1))}
             />
             <button
-              onClick={() =>
-                setInfoSelect({
-                  ...infoSelect,
-                  quantity: Number(infoSelect.quantity) + 1,
-                })
-              }
+              type="button"
+              disabled={Number(quantity) >= stock}
+              onClick={() => setQuantity((value) => Math.min(Number(value) + 1, Math.max(stock, 1)))}
             >
               +
             </button>
           </div>
           <div className="search" onClick={handleSearchSimilar}>
-            <p>Tìm kiếm sản phẩm tương tự</p>
+            <p>{t("detail.searchSimilar")}</p>
           </div>
         </div>
       </div>
       <div className="right-session__button">
         <button
           className="right-session__button-add"
+          disabled={outOfStock}
           onClick={(e) => handleClickAddToCart(e)}
         >
-          Thêm vào giỏ hàng
+          {t("detail.addToCart")}
         </button>
-        <button className="right-session__button-buy" onClick={handleClickBuy}>
-          Mua ngay
+        <button className="right-session__button-buy" disabled={outOfStock} onClick={handleClickBuy}>
+          {t("detail.buyNow")}
         </button>
       </div>
       <div className="right-session__benefits">

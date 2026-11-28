@@ -1,6 +1,7 @@
 /* eslint-disable*/
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate, axiosPublic } from "@/utils/axios/axiosInstance";
+import { t } from "@/i18n/format";
 
 export const addToCart = async (data) => {
   try {
@@ -29,7 +30,7 @@ export const getProductsInCart = async () => {
     return response.data;
   } catch (error) {
     console.log(error);
-    throw new Error("Lấy danh sách sản phẩm trong giỏ hàng không thành công");
+    throw new Error(t("shopApi:cart.fetchFailed"));
   }
 };
 
@@ -42,7 +43,7 @@ export const deleteAllProductsInCart = async () => {
     return response.data;
   } catch (error) {
     console.log(error);
-    throw new Error("Xoá tất cả sản phẩm trong giỏ hàng không thành công");
+    throw new Error(t("shopApi:cart.clearFailed"));
   }
 };
 
@@ -55,7 +56,7 @@ export const deleteProductInCart = async (variantId) => {
     return response.data;
   } catch (error) {
     console.log(error);
-    throw new Error("Xoá sản phẩm trong giỏ hàng không thành công");
+    throw new Error(t("shopApi:cart.removeFailed"));
   }
 };
 
@@ -69,6 +70,6 @@ export const updateProductInCart = async (data) => {
     return response.data;
   } catch (error) {
     console.log(error);
-    throw new Error("Cập nhật sản phẩm trong giỏ hàng không thành công");
+    throw new Error(t("shopApi:cart.updateFailed"));
   }
 };

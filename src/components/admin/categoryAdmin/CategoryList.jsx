@@ -1,6 +1,7 @@
 import React from "react";
 import ProductPagination from "../productAdmin/ProductPagination";
 import CategoryListItem from "./CategoryListItem";
+import { useTranslation } from "react-i18next";
 
 const CategoryList = ({
   categories,
@@ -18,6 +19,7 @@ const CategoryList = ({
   hasNext,
   hasPrevious,
 }) => {
+  const { t } = useTranslation("adminCategory");
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = categories;
@@ -32,15 +34,15 @@ const CategoryList = ({
                 onClick={() => onSort("name")}
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700"
               >
-                Tên danh mục{" "}
+                {t("list.name")}{" "}
                 {sortConfig.key === "name" &&
                   (sortConfig.direction === "asc" ? "↑" : "↓")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Mô tả
+                {t("form.description")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Thao tác
+                {t("list.actions")}
               </th>
             </tr>
           </thead>
@@ -69,7 +71,7 @@ const CategoryList = ({
         indexOfLastItem={indexOfLastItem}
         hasNext={hasNext}
         hasPrevious={hasPrevious}
-        itemName="danh mục"
+        itemName={t("list.itemName")}
       />
     </div>
   );

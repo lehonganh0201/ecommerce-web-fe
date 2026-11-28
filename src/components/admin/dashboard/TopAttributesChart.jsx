@@ -2,8 +2,11 @@
 import React from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { Settings, Tag } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "@/i18n/format";
 
 const TopAttributesChart = ({ topAttributes }) => {
+  const { t } = useTranslation("dashboard");
   const { totalVariantsWithAttributes = 0, topAttributes: attributes = [], topN = 5 } = topAttributes || {};
 
   // Data cho BarChart (sử dụng variantCount cho bar height, % trong tooltip)
@@ -17,12 +20,12 @@ const TopAttributesChart = ({ topAttributes }) => {
 
   return (
     <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Top thuộc tính sản phẩm</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-4">{t("attributes.title")}</h3>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Settings className="h-5 w-5 text-gray-400" />
           <span className="text-sm text-gray-500">
-            Tổng variants có attributes: {totalVariantsWithAttributes.toLocaleString()} | Top {topN}
+            {t("attributes.summary", { total: formatNumber(totalVariantsWithAttributes), topN })}
           </span>
         </div>
       </div>
@@ -44,7 +47,7 @@ const TopAttributesChart = ({ topAttributes }) => {
       </ResponsiveContainer>
 
       {chartData.length === 0 && (
-        <p className="text-center text-gray-500 mt-4">Không có dữ liệu thuộc tính</p>
+        <p className="text-center text-gray-500 mt-4">{t("attributes.noData")}</p>
       )}
     </div>
   );

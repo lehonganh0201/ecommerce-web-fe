@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { toast } from "react-toastify";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 import { FaRegEye, FaEyeSlash } from "react-icons/fa";
 import { registerValidationSchema } from "@/utils/validation/authValidation";
@@ -13,6 +14,7 @@ import { register } from "@/apis/auth";
 import { useNavigate } from "react-router-dom";
 
 const RegisterForm = ({ setIsLogin }) => {
+  const { t } = useTranslation("auth");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const initiateValues = {
@@ -43,20 +45,20 @@ const RegisterForm = ({ setIsLogin }) => {
 
     try {
       await register(data);
-      toast.success("Đăng ký thành công. Mời bạn xác nhận OTP!");
+      toast.success(t("register.success"));
       navigate("/verifyOTP", { state: { email: data.email } });
       setIsLogin(true);
     } catch (error) {
       if (axios.isAxiosError(error) && error.response) {
         switch (error.response.status) {
           case 500:
-            toast.error("Lỗi hệ thống");
+            toast.error(t("error.system"));
             break;
           case 400:
-            toast.error("Email hoặc tên đăng nhập đã tồn tại");
+            toast.error(t("error.accountExists"));
             break;
           default:
-            toast.error("Đã xảy ra lỗi, vui lòng kiểm tra lại kết nối!");
+            toast.error(t("error.checkConnection"));
         }
       }
       console.log(error);
@@ -65,7 +67,7 @@ const RegisterForm = ({ setIsLogin }) => {
 
   return (
     <div data-aos="fade-right" className={`register `}>
-      <h1>Đăng ký</h1>
+      <h1>{t("register.title")}</h1>
       <div className="register-form">
         <Formik
           initialValues={initiateValues}
@@ -76,7 +78,7 @@ const RegisterForm = ({ setIsLogin }) => {
             <Form onSubmit={handleSubmit}>
               <div className="register-form_item">
                 <label className="register-form_title" htmlFor="firstName">
-                  Họ
+                  {t("form.firstName")}
                 </label>
                 <Field
                   className="register-form_input"
@@ -91,7 +93,7 @@ const RegisterForm = ({ setIsLogin }) => {
               </div>
               <div className="register-form_item">
                 <label className="register-form_title" htmlFor="lastName">
-                  Tên
+                  {t("form.lastName")}
                 </label>
                 <Field
                   className="register-form_input"
@@ -121,7 +123,7 @@ const RegisterForm = ({ setIsLogin }) => {
               </div>
               <div className="register-form_item">
                 <label className="register-form_title" htmlFor="phoneNumber">
-                  Số điện thoại
+                  {t("form.phoneNumber")}
                 </label>
                 <Field
                   className="register-form_input"
@@ -136,15 +138,15 @@ const RegisterForm = ({ setIsLogin }) => {
               </div>
               <div className="register-form_item">
                 <label className="register-form_title" htmlFor="email">
-                  Giới tính
+                  {t("form.gender")}
                 </label>
                 <Field
                   as="select"
                   className="register-form_input"
                   name="isMale"
                 >
-                  <option value={true}>Nam</option>
-                  <option value={false}>Nữ</option>
+                  <option value={true}>{t("form.male")}</option>
+                  <option value={false}>{t("form.female")}</option>
                 </Field>
                 <ErrorMessage
                   name="isMale"
@@ -154,7 +156,7 @@ const RegisterForm = ({ setIsLogin }) => {
               </div>
               <div className="register-form_item">
                 <label className="register-form_title" htmlFor="dateOfBirth">
-                  Ngày sinh
+                  {t("form.dateOfBirth")}
                 </label>
                 <Field
                   className="register-form_input"
@@ -169,7 +171,7 @@ const RegisterForm = ({ setIsLogin }) => {
               </div>
               <div className="register-form_item">
                 <label className="register-form_title" htmlFor="userName">
-                  Tên đăng nhập
+                  {t("form.username")}
                 </label>
                 <Field
                   className="register-form_input"
@@ -184,7 +186,7 @@ const RegisterForm = ({ setIsLogin }) => {
               </div>
               <div className="register-form_item password">
                 <label className="register-form_title" htmlFor="password">
-                  Mật khẩu
+                  {t("form.password")}
                 </label>
                 <Field
                   className="register-form_input"
@@ -213,7 +215,7 @@ const RegisterForm = ({ setIsLogin }) => {
                   className="register-form_title"
                   htmlFor="confirmPassword"
                 >
-                  Xác nhận lại mật khẩu
+                  {t("form.confirmPassword")}
                 </label>
                 <Field
                   className="register-form_input"
@@ -238,16 +240,16 @@ const RegisterForm = ({ setIsLogin }) => {
                 )}
               </div>
 
-              <button type="submit">Đăng ký</button>
+              <button type="submit">{t("register.title")}</button>
               <p>
-                Bạn đã có tài khoản?{" "}
-                <span onClick={() => setIsLogin(true)}>Đăng nhập</span>
+                {t("register.haveAccount")}{" "}
+                <span onClick={() => setIsLogin(true)}>{t("login.title")}</span>
               </p>
-              <p>Hoặc</p>
+              <p>{t("login.or")}</p>
               <div className="login-gg">
                 <button>
                   <FcGoogle />
-                  <p>Đăng nhập bằng Google</p>
+                  <p>{t("login.withGoogle")}</p>
                 </button>
               </div>
             </Form>

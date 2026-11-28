@@ -9,7 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import "./LeftSession.scss";
 
-const LeftSession = ({ product }) => {
+const LeftSession = ({ product, previewImage, onClearPreview }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const swiperRef = useRef(null);
@@ -45,6 +45,7 @@ const LeftSession = ({ product }) => {
           product?.images?.map((image, index) => (
             <div
               onClick={() => {
+                onClearPreview?.();
                 setIndexImage(index);
                 swiperRef.current?.slideTo(index);
               }}
@@ -58,6 +59,11 @@ const LeftSession = ({ product }) => {
           ))}
       </div>
       <div className="swiper-images">
+        {previewImage && (
+          <div className="swiper-images__preview">
+            <img src={previewImage} alt={product?.name || ""} />
+          </div>
+        )}
         <button
           onClick={() => {
             if (swiperRef.current) {

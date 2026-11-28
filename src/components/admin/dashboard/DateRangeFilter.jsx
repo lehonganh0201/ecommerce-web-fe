@@ -2,18 +2,20 @@
 import React, { useState } from "react";
 import { Calendar, RefreshCw } from "lucide-react";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 const DateRangeFilter = ({ dateRange, onDateRangeChange, onRefresh }) => {
+  const { t } = useTranslation("dashboard");
   const [localDateRange, setLocalDateRange] = useState(dateRange);
 
   const handleApply = () => {
     onDateRangeChange(localDateRange);
-    toast.success("Áp dụng bộ lọc thời gian thành công!");
+    toast.success(t("dateFilter.applySuccess"));
   };
 
   const handleRefresh = () => {
     onRefresh();
-    toast.success("Làm mới dữ liệu thành công!");
+    toast.success(t("dateFilter.refreshSuccess"));
   };
 
   return (
@@ -22,7 +24,7 @@ const DateRangeFilter = ({ dateRange, onDateRangeChange, onRefresh }) => {
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4 text-gray-400" />
-            <label className="text-sm font-medium text-gray-700">Từ ngày:</label>
+            <label className="text-sm font-medium text-gray-700">{t("dateFilter.from")}</label>
             <input
               type="datetime-local"
               value={localDateRange.fromDate.slice(0, 16)} // Format for input
@@ -31,7 +33,7 @@ const DateRangeFilter = ({ dateRange, onDateRangeChange, onRefresh }) => {
             />
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-gray-700">Đến ngày:</label>
+            <label className="text-sm font-medium text-gray-700">{t("dateFilter.to")}</label>
             <input
               type="datetime-local"
               value={localDateRange.toDate.slice(0, 16)}
@@ -43,7 +45,7 @@ const DateRangeFilter = ({ dateRange, onDateRangeChange, onRefresh }) => {
             onClick={handleApply}
             className="px-4 py-1 bg-orange-500 text-white rounded-md hover:bg-orange-600 text-sm font-medium"
           >
-            Áp dụng
+            {t("dateFilter.apply")}
           </button>
         </div>
         <button
@@ -51,7 +53,7 @@ const DateRangeFilter = ({ dateRange, onDateRangeChange, onRefresh }) => {
           className="flex items-center gap-2 px-4 py-1 border border-gray-300 rounded-md hover:bg-gray-50 text-sm font-medium text-gray-700"
         >
           <RefreshCw className="h-4 w-4" />
-          Làm mới
+          {t("dateFilter.refresh")}
         </button>
       </div>
     </div>

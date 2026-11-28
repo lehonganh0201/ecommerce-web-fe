@@ -4,54 +4,39 @@ import {
   BarChart2,
   DollarSign,
   Menu,
+  Newspaper,
   Package,
   ShoppingBag,
   TrendingUp,
   Users,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
+import i18n from "@/i18n";
+
+// label là getter: luôn trả về bản dịch theo ngôn ngữ hiện tại
+const sidebarItem = (key, icon, color, href) => ({
+  icon,
+  color,
+  href,
+  get name() {
+    return i18n.t(`adminLayout:sidebar.${key}`);
+  },
+});
 
 const SIDEBAR_ITEMS = [
-  {
-    name: "Thống kê",
-    icon: BarChart2,
-    color: "#6366f1",
-    href: "/admin",
-  },
-  {
-    name: "Quản lý tài khoản",
-    icon: Users,
-    color: "#3B82F6",
-    href: "/admin/accounts",
-  },
-  {
-    name: "Quản lý danh mục",
-    icon: TrendingUp,
-    color: "#8B5CF6",
-    href: "/admin/categories",
-  },
-  {
-    name: "Quản lý sản phẩm",
-    icon: ShoppingBag,
-    color: "#EC4899",
-    href: "/admin/products",
-  },
-  {
-    name: "Quản lý kho",
-    icon: Package,
-    color: "#F59E0B",
-    href: "/admin/inventory",
-  },
-  {
-    name: "Quản lý đơn hàng",
-    icon: DollarSign,
-    color: "#10b981",
-    href: "/admin/orders",
-  },
+  sidebarItem("dashboard", BarChart2, "#6366f1", "/admin"),
+  sidebarItem("accounts", Users, "#3B82F6", "/admin/accounts"),
+  sidebarItem("categories", TrendingUp, "#8B5CF6", "/admin/categories"),
+  sidebarItem("products", ShoppingBag, "#EC4899", "/admin/products"),
+  sidebarItem("inventory", Package, "#F59E0B", "/admin/inventory"),
+  sidebarItem("orders", DollarSign, "#10b981", "/admin/orders"),
+  sidebarItem("posts", Newspaper, "#0ea5e9", "/admin/posts"),
 ];
 
 const SidebarAdmin = () => {
+  useTranslation("adminLayout"); // re-render khi đổi ngôn ngữ
   const location = useLocation();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
@@ -85,7 +70,7 @@ const SidebarAdmin = () => {
             <Link key={item.href} to={item.href}>
               <motion.div
                 className={`flex items-center p-4 text-sm font-medium rounded-lg bg-[#FFB056] transition-colors mb-2 ${
-                  location.pathname === item.href ? "bg-[#FFC107] " : ""
+                  (location.pathname === item.href || (item.href === "/admin/posts" && location.pathname.startsWith("/admin/posts/"))) ? "bg-[#FFC107] " : ""
                 }`}
               >
                 <item.icon

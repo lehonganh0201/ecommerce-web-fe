@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const ImageOrderGallery = ({ items }) => {
+  const { t } = useTranslation("adminOrder");
   console.log("items in ImageOrderGallery:", items[0]);
 
 const [selectedItem, setSelectedItem] = useState(null); 
@@ -40,12 +42,12 @@ console.log("selectedItem:", selectedItem?.imagePrd[0]?.image);
               />
             ) : (
               <div className="w-full h-full bg-gray-400 flex items-center justify-center text-white text-sm">
-                Không có ảnh
+                {t("gallery.noImage")}
               </div>
             )}
             <div className="absolute inset-0 bg-opacity-0 group-hover:bg-[#0000009e] group-hover:bg-opacity-20 transition-all duration-200 flex items-center justify-center">
               <div className="text-white opacity-0 group-hover:opacity-200">
-                Chi tiết sản phẩm
+                {t("gallery.productDetail")}
               </div>
             </div>
           </div>
@@ -78,35 +80,35 @@ console.log("selectedItem:", selectedItem?.imagePrd[0]?.image);
                       />
                     ) : (
                       <div className="w-full h-full bg-gray-400 flex items-center justify-center text-white text-sm">
-                        Không có ảnh
+                        {t("gallery.noImage")}
                       </div>
                     )}
                   </div>
                 </div>
                 <div className="w-full md:w-1/2 space-y-2">
                   <div>
-                    <span className="text-sm text-gray-500">Tên sản phẩm:</span>
+                    <span className="text-sm text-gray-500">{t("gallery.productName")}</span>
                     <div className="font-semibold">
                       {selectedItem.productName}
                     </div>
                   </div>
                   <div>
-                    <span className="text-sm text-gray-500">Tồn kho:</span>
+                    <span className="text-sm text-gray-500">{t("gallery.stock")}</span>
                     <div>{selectedItem.stock}</div>
                   </div>
                   <div>
-                    <span className="text-sm text-gray-500">Đơn giá:</span>
+                    <span className="text-sm text-gray-500">{t("gallery.unitPrice")}</span>
                     <div>{selectedItem.price}</div>
                   </div>
                   <div>
-                    <span className="text-sm text-gray-500">Số lượng đặt:</span>
+                    <span className="text-sm text-gray-500">{t("gallery.quantity")}</span>
                     <div>{selectedItem.quantity}</div>
                   </div>
                   {selectedItem.attributes &&
                     selectedItem.attributes.length > 0 && (
                       <div>
                         <span className="text-sm text-gray-500">
-                          Thuộc tính:
+                          {t("gallery.attributes")}
                         </span>
                         <ul>
                           {selectedItem.attributes.map((attr, idx) => (
@@ -120,7 +122,7 @@ console.log("selectedItem:", selectedItem?.imagePrd[0]?.image);
                     )}
                   {selectedItem?.description && (
                     <div>
-                      <span className="text-sm text-gray-500">Mô tả:</span>
+                      <span className="text-sm text-gray-500">{t("gallery.description")}</span>
                       <div className="text-sm text-gray-700">
                         {selectedItem?.description}
                       </div>

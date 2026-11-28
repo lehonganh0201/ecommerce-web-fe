@@ -1,8 +1,10 @@
 // src/components/admin/userAdmin/DeleteUserModal.jsx
 import React from "react";
 import { X, Trash2 } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
 
 const DeleteUserModal = ({ isOpen, onClose, onConfirm, user }) => {
+  const { t } = useTranslation("adminUser");
   if (!isOpen) return null;
 
   return (
@@ -13,10 +15,15 @@ const DeleteUserModal = ({ isOpen, onClose, onConfirm, user }) => {
             <Trash2 className="h-6 w-6 text-red-600" />
           </div>
           <div className="mt-3 text-center sm:mt-5">
-            <h3 className="text-lg leading-6 font-medium text-gray-900">Xóa người dùng</h3>
+            <h3 className="text-lg leading-6 font-medium text-gray-900">{t("delete.title")}</h3>
             <div className="mt-2">
               <p className="text-sm text-gray-500">
-                Bạn có chắc chắn muốn xóa người dùng <span className="font-medium">{user.username}</span>? Hành động này không thể hoàn tác.
+                <Trans
+                  t={t}
+                  i18nKey="delete.message"
+                  values={{ username: user.username }}
+                  components={{ b: <span className="font-medium" /> }}
+                />
               </p>
             </div>
           </div>
@@ -26,13 +33,13 @@ const DeleteUserModal = ({ isOpen, onClose, onConfirm, user }) => {
             onClick={onClose}
             className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
           >
-            Hủy
+            {t("common:action.cancel")}
           </button>
           <button
             onClick={() => onConfirm(user.id)}
             className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
           >
-            Xóa
+            {t("common:action.delete")}
           </button>
         </div>
       </div>

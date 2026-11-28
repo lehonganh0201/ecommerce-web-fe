@@ -1,0 +1,60 @@
+{
+  "breadcrumb": {
+    "home": "Trang chủ",
+    "news": "Tin tức"
+  },
+  "readingTime_other": "{{count}} phút đọc",
+  "card": {
+    "readMore": "Đọc tiếp"
+  },
+  "list": {
+    "categoryHeading": "Danh mục: {{name}}",
+    "tagHeading": "Thẻ: #{{tag}}",
+    "metaDescription": "Tin tức thời trang, xu hướng, gợi ý phối đồ và tư vấn mua sắm.",
+    "loadError": "Không tải được danh sách bài viết. Vui lòng thử lại sau.",
+    "empty": "Chưa có bài viết nào.",
+    "emptyFiltered": "Chưa có bài viết nào trong mục này."
+  },
+  "detail": {
+    "notFoundTitle": "Không tìm thấy bài viết",
+    "loadErrorTitle": "Không tải được bài viết",
+    "notFoundMessage": "Bài viết không tồn tại hoặc đã bị gỡ.",
+    "loadErrorMessage": "Đã có lỗi xảy ra, vui lòng thử lại sau.",
+    "otherPosts": "Xem các bài viết khác",
+    "byAuthor": "Bởi {{name}}",
+    "views_other": "{{views}} lượt xem",
+    "related": "Bài viết liên quan",
+    "products": "Sản phẩm trong bài"
+  },
+  "search": {
+    "inputLabel": "Tìm kiếm bài viết",
+    "placeholder": "Tìm kiếm tin...",
+    "resultTotal_other": "{{count}} kết quả",
+    "viewAll": "Xem tất cả kết quả",
+    "pageTitle": "Tìm kiếm \"{{term}}\"",
+    "searching": "Đang tìm kiếm...",
+    "resultCount_other": "Có {{count}} kết quả tìm kiếm phù hợp ",
+    "forTerm": "với \"{{term}}\"",
+    "noResultAlt": "Không tìm thấy kết quả",
+    "noResultTitle": "Không tìm thấy kết quả nào",
+    "noResultMessage": "Không tìm thấy kết quả nào cho từ khóa \"{{term}}\". Vui lòng thử với từ khóa khác.",
+    "viewAllPosts": "Xem tất cả bài viết"
+  },
+  "share": {
+    "copySuccess": "Đã sao chép liên kết",
+    "copyError": "Không sao chép được liên kết",
+    "label": "Chia sẻ:",
+    "to": "Chia sẻ lên {{name}}",
+    "copyLink": "Sao chép liên kết",
+    "share": "Chia sẻ"
+  },
+  "sidebar": {
+    "featured": "Bài viết nổi bật",
+    "popularTags": "Từ khóa phổ biến",
+    "categories": "Danh mục",
+    "latest": "Bài viết mới nhất"
+  },
+  "toc": {
+    "title": "Mục lục"
+  }
+}

@@ -1,12 +1,19 @@
 import { refreshToken } from "@/apis/auth";
 import axios from "axios";
 import { get, set } from "lodash";
+import { getCurrentLanguage } from "@/i18n";
 
 const createAxiosInstance = (baseURL) => {
-  return axios.create({
+  const instance = axios.create({
     baseURL,
     withCredentials: true,
   });
+  // Backend chọn ngôn ngữ thông báo theo header này (vi/en), theo lựa chọn trên giao diện
+  instance.interceptors.request.use((request) => {
+    set(request, "headers.Accept-Language", getCurrentLanguage());
+    return request;
+  });
+  return instance;
 };
 
 // Instance không token (dùng cho login, public...)

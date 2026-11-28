@@ -2,8 +2,10 @@
 import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { getAllRoles } from "@/apis/role";
+import { useTranslation } from "react-i18next";
 
 const UserFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => {
+  const { t } = useTranslation("adminUser");
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -67,7 +69,7 @@ const UserFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => 
       <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white p-6 border-b flex justify-between items-center">
           <h2 className="text-xl font-semibold text-gray-900">
-            {formType === "edit" ? "Sửa người dùng" : "Thêm người dùng"}
+            {formType === "edit" ? t("form.editTitle") : t("form.addTitle")}
           </h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
             <X className="h-6 w-6" />
@@ -75,7 +77,7 @@ const UserFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => 
         </div>
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.email")}</label>
             <input
               type="email"
               value={formData.email}
@@ -85,7 +87,7 @@ const UserFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => 
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Số điện thoại</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.phone")}</label>
             <input
               type="tel"
               value={formData.phoneNumber}
@@ -94,7 +96,7 @@ const UserFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => 
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Ngày sinh</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.dateOfBirth")}</label>
             <input
               type="date"
               value={formData.dateOfBirth}
@@ -103,18 +105,18 @@ const UserFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => 
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Giới tính</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.gender")}</label>
             <select
               value={formData.isMale ? "male" : "female"}
               onChange={(e) => setFormData({ ...formData, isMale: e.target.value === "male" })}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
             >
-              <option value="male">Nam</option>
-              <option value="female">Nữ</option>
+              <option value="male">{t("gender.male")}</option>
+              <option value="female">{t("gender.female")}</option>
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Vai trò</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.role")}</label>
             <select
               value={formData.roleId}
               onChange={(e) => setFormData({ ...formData, roleId: e.target.value })}
@@ -122,17 +124,17 @@ const UserFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => 
               required
               disabled={loadingRoles}
             >
-              <option value="">Chọn vai trò</option>
+              <option value="">{t("form.selectRole")}</option>
               {roles.map((role) => (
                 <option key={role.id} value={role.id}>
                   {role.name}
                 </option>
               ))}
             </select>
-            {loadingRoles && <p className="text-sm text-gray-500 mt-1">Đang tải roles...</p>}
+            {loadingRoles && <p className="text-sm text-gray-500 mt-1">{t("form.loadingRoles")}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Kích hoạt</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.enabled")}</label>
             <input
               type="checkbox"
               checked={formData.enabled}
@@ -141,7 +143,7 @@ const UserFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => 
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Avatar</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.avatar")}</label>
             <input
               type="file"
               accept="image/*"
@@ -155,13 +157,13 @@ const UserFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => 
               onClick={onClose}
               className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
             >
-              Hủy
+              {t("common:action.cancel")}
             </button>
             <button
               type="submit"
               className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600"
             >
-              Lưu
+              {t("common:action.save")}
             </button>
           </div>
         </form>

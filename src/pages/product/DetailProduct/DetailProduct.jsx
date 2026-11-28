@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 import InformationDetail from "@/components/product/detailProduct/informationDetail/InformationDetail";
 import Layout from "@/components/commons/layout/Layout";
 import TitleRouter from "@/components/product/titleRouter/TitleRouter";
@@ -11,10 +13,13 @@ import "./DetailProduct.scss";
 import AddComment from "@/components/product/comment/addComments/AddComment";
 
 const DetailProduct = () => {
+  const { t } = useTranslation("product");
   const productId = useParams().id;
   const [product, setProduct] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [isShowAddComment, setIsShowAddComment] = useState(false);
+  // Ảnh của phân loại đang chọn (nhóm 1), hiển thị đè lên ảnh chính.
+  const [previewImage, setPreviewImage] = useState(null);
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -24,19 +29,20 @@ const DetailProduct = () => {
           const response = await getProductById(productId);
 
           setProduct(response.data);
+          setPreviewImage(null);
 
           setIsLoading(false);
         } catch (error) {
           if (axios.isAxiosError(error) && error.response) {
             switch (error.response.status) {
               case 500:
-                toast.error("Lỗi hệ thống");
+                toast.error(t("error.system"));
                 break;
               case 404:
-                toast.error("Sản phẩm không tồn tại");
+                toast.error(t("error.notFound"));
                 break;
               default:
-                toast.error("Đã xảy ra lỗi, vui lòng kiểm tra lại kết nối!");
+                toast.error(t("error.connection"));
             }
           }
         }
@@ -53,8 +59,12 @@ const DetailProduct = () => {
           <Layout>
             <TitleRouter title={product.name} />
             <div data-aos="fade-up" className="detail-product_info">
-              <LeftSession product={product} />
-              <RightSession product={product} />
+              <LeftSession
+                product={product}
+                previewImage={previewImage}
+                onClearPreview={() => setPreviewImage(null)}
+              />
+              <RightSession product={product} onPreviewImage={setPreviewImage} />
             </div>
             <InformationDetail
               product={product}

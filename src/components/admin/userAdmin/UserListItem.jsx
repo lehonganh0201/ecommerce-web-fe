@@ -2,8 +2,11 @@
 import React from "react";
 import { Eye, Edit, Trash2, Lock, Unlock, Key, UserCog } from "lucide-react";
 import AssignRoleModal from "./AssignRoleModal";
+import { useTranslation } from "react-i18next";
+import { formatCurrency } from "@/i18n/format";
 
 const UserListItem = ({ user, onView, onEdit, onDelete, onToggleLock, onChangePassword, onRefreshUsers }) => {
+  const { t } = useTranslation("adminUser");
   const [showAssignModal, setShowAssignModal] = React.useState(false);
 
   return (
@@ -32,7 +35,7 @@ const UserListItem = ({ user, onView, onEdit, onDelete, onToggleLock, onChangePa
                 : "bg-red-100 text-red-800"
             }`}
           >
-            {user.enabled ? "Có" : "Không"}
+            {user.enabled ? t("common:action.yes") : t("common:action.no")}
           </span>
         </td>
         <td className="px-4 py-4 whitespace-nowrap text-center text-sm">
@@ -43,32 +46,32 @@ const UserListItem = ({ user, onView, onEdit, onDelete, onToggleLock, onChangePa
                 : "bg-green-100 text-green-800"
             }`}
           >
-            {user.locked ? "Khóa" : "Mở"}
+            {user.locked ? t("item.locked") : t("item.unlocked")}
           </span>
         </td>
         <td className="px-4 py-4 whitespace-nowrap text-right text-sm text-gray-500">
-          {user.balance?.toLocaleString("vi-VN")} VNĐ
+          {formatCurrency(user.balance)}
         </td>
         <td className="px-4 py-4 whitespace-nowrap text-center text-sm font-medium">
           <div className="flex items-center justify-center gap-2">
             <button
               onClick={() => onView(user)}
               className="text-blue-600 hover:text-blue-900 p-1"
-              title="Xem chi tiết"
+              title={t("common:action.viewDetail")}
             >
               <Eye className="h-4 w-4" />
             </button>
             <button
               onClick={() => onEdit(user)}
               className="text-orange-600 hover:text-orange-900 p-1"
-              title="Sửa"
+              title={t("common:action.edit")}
             >
               <Edit className="h-4 w-4" />
             </button>
             <button
               onClick={() => setShowAssignModal(true)}
               className="text-indigo-600 hover:text-indigo-900 p-1"
-              title="Gán Role"
+              title={t("item.assignRole")}
             >
               <UserCog className="h-4 w-4" />
             </button>
@@ -79,21 +82,21 @@ const UserListItem = ({ user, onView, onEdit, onDelete, onToggleLock, onChangePa
                   ? "text-green-600 hover:text-green-900"
                   : "text-red-600 hover:text-red-900"
               }`}
-              title={user.locked ? "Mở khóa" : "Khóa"}
+              title={user.locked ? t("item.unlock") : t("item.lock")}
             >
               {user.locked ? <Unlock className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
             </button>
             <button
               onClick={() => onChangePassword(user)}
               className="text-purple-600 hover:text-purple-900 p-1"
-              title="Đổi mật khẩu"
+              title={t("item.changePassword")}
             >
               <Key className="h-4 w-4" />
             </button>
             <button
               onClick={() => onDelete(user)}
               className="text-red-600 hover:text-red-900 p-1"
-              title="Xóa"
+              title={t("common:action.delete")}
             >
               <Trash2 className="h-4 w-4" />
             </button>

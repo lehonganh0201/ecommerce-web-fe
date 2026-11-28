@@ -1,0 +1,115 @@
+{
+  "page": {
+    "title": "Warehouse management"
+  },
+  "error": {
+    "withReason": "Error: {{message}} - Reason: {{reason}}",
+    "withReasonMultiline": "Error: {{message}} \n Reason: {{reason}}"
+  },
+  "toast": {
+    "createSuccess": "Warehouse added successfully",
+    "updateSuccess": "Warehouse updated successfully",
+    "deleteSuccess": "Warehouse deleted successfully",
+    "invalidCapacity": "Capacity must be a valid number"
+  },
+  "filters": {
+    "searchPlaceholder": "Search warehouses (name, address)...",
+    "exportExcel": "Export Excel",
+    "addWarehouse": "Add warehouse",
+    "showAdvanced": "Show advanced filters",
+    "hideAdvanced": "Hide advanced filters",
+    "city": "City",
+    "cityPlaceholder": "Enter city",
+    "district": "District",
+    "districtPlaceholder": "Enter district",
+    "ward": "Ward",
+    "wardPlaceholder": "Enter ward",
+    "availableLabel": "Availability:",
+    "available": "Available ({{total}})",
+    "unavailable": "Unavailable ({{total}})",
+    "all": "All ({{total}})"
+  },
+  "list": {
+    "id": "ID",
+    "name": "Warehouse name",
+    "address": "Address",
+    "maxCapacity": "Max capacity",
+    "available": "Available",
+    "status": "Status",
+    "actions": "Actions",
+    "itemName": "warehouses",
+    "viewOrders": "View orders"
+  },
+  "pagination": {
+    "next": "Next",
+    "first": "First",
+    "last": "Last",
+    "summary": "Showing <b>{{from}}</b> to <b>{{to}}</b> of <b>{{total}}</b> {{itemName}}",
+    "pageOf": "Page <num>{{page}}</num> / {{total}}",
+    "perPageBefore": "Show",
+    "perPageAfter": "{{itemName}} per page"
+  },
+  "form": {
+    "addTitle": "Add warehouse",
+    "editTitle": "Edit warehouse",
+    "name": "Warehouse name",
+    "phone": "Phone number",
+    "street": "Street",
+    "city": "City",
+    "selectCity": "Select city",
+    "district": "District",
+    "selectDistrict": "Select district",
+    "ward": "Ward",
+    "selectWard": "Select ward",
+    "maxCapacity": "Max capacity",
+    "status": "Status",
+    "manager": "Manager",
+    "selectManager": "Select manager",
+    "description": "Description"
+  },
+  "status": {
+    "OPEN": "Open",
+    "CLOSED": "Closed",
+    "UNDER_MAINTENANCE": "Under maintenance"
+  },
+  "delete": {
+    "title": "Delete warehouse",
+    "message": "Are you sure you want to delete warehouse <b>{{name}}</b>? This action cannot be undone."
+  },
+  "view": {
+    "title": "Warehouse details",
+    "name": "Warehouse name",
+    "phone": "Phone number",
+    "fullAddress": "Full address",
+    "maxCapacity": "Max capacity",
+    "currentCapacity": "Current capacity",
+    "status": "Status",
+    "available": "Available",
+    "description": "Description",
+    "viewOrders": "View orders"
+  },
+  "orders": {
+    "title": "Orders in warehouse",
+    "loading": "Loading orders...",
+    "code": "Order code",
+    "customer": "Customer",
+    "total": "Total",
+    "status": "Status",
+    "createdAt": "Created at",
+    "empty": "No orders."
+  },
+  "excel": {
+    "noData": "No data to export!",
+    "sheetName": "Warehouses",
+    "fileName": "warehouses",
+    "id": "ID",
+    "name": "Warehouse name",
+    "phone": "Phone number",
+    "fullAddress": "Full address",
+    "maxCapacity": "Max capacity",
+    "currentCapacity": "Current capacity",
+    "status": "Status",
+    "available": "Available",
+    "description": "Description"
+  }
+}

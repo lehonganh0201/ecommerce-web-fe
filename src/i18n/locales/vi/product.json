@@ -1,0 +1,156 @@
+{
+  "collection": {
+    "seeMore": "Xem thêm",
+    "viewAll": "XEM TẤT CẢ",
+    "accessory": {
+      "whatsOn": "CÓ GÌ?",
+      "saleTitle": "SALE TỚI 50%",
+      "saleDesc": "Sản phẩm phụ kiện",
+      "clearanceTitle": "SẢ HÀNG LỚN",
+      "clearanceDesc": "Hơn 200 loại giày dép",
+      "bogoTitle": "MUA 1 TẶNG 1",
+      "bogoDesc": "Sản phẩm trong BST Spring 2024",
+      "giftTitle": "TẶNG PHỤ KIỆN",
+      "giftDesc": "Khi mua váy thuộc BST",
+      "title": "PHỤ KIỆN",
+      "male": "Phụ kiện nam",
+      "female": "Phụ kiện nữ",
+      "sock": "Tất/vớ"
+    },
+    "female": {
+      "paragraph1": "Khám phá bộ sưu tập hơn 20 sản phẩm váy hoa với thiết kế thanh thoát và nữ tính. Những họa tiết hoa tươi sáng và chất liệu mềm mại mang đến sự quyến rũ và thoải mái cho mọi dịp. Tỏa sáng với vẻ đẹp tự nhiên và phong cách thanh lịch!",
+      "paragraph2": "Từ những buổi dạo phố nhẹ nhàng đến các bữa tiệc sang trọng, mỗi chiếc váy đều được thiết kế tỉ mỉ, chú trọng đến từng chi tiết nhỏ. Họa tiết hoa rực rỡ không chỉ làm nổi bật phong cách cá nhân mà còn mang đến cảm giác tươi mới, tràn đầy sức sống. Chất liệu mềm mại, nhẹ nhàng ôm sát cơ thể, giúp bạn tự tin tỏa sáng và di chuyển một cách thoải mái.",
+      "paragraph3": "Hãy để bộ sưu tập váy hoa này trở thành người bạn đồng hành lý tưởng trong hành trình khám phá vẻ đẹp tự nhiên của bạn. Tỏa sáng và thể hiện nét quyến rũ riêng biệt của mình với những thiết kế thanh lịch, đầy nữ tính!",
+      "sleepwear": "Đồ ngủ"
+    },
+    "male": {
+      "title": "BỘ SƯU TẬP NAM"
+    }
+  },
+  "comment": {
+    "title": "ĐÁNH GIÁ CỦA KHÁCH HÀNG",
+    "customer": "Khách hàng"
+  },
+  "review": {
+    "addTitle": "Thêm đánh giá",
+    "chooseImage": "Chọn ảnh",
+    "contentPlaceholder": "Nhập nội dung đánh giá",
+    "invalidImage": "Vui lòng chọn file ảnh hợp lệ",
+    "ratingRequired": "Vui lòng chọn số sao đánh giá từ 1 đến 5",
+    "contentRequired": "Vui lòng nhập nội dung đánh giá",
+    "submitSuccess": "Đánh giá đã được gửi thành công!",
+    "submitError": "Có lỗi xảy ra khi gửi đánh giá. Vui lòng thử lại!"
+  },
+  "error": {
+    "system": "Lỗi hệ thống",
+    "notFound": "Sản phẩm không tồn tại",
+    "connection": "Đã xảy ra lỗi, vui lòng kiểm tra lại kết nối!",
+    "loginRequired": "Bạn cần đăng nhập để thực hiện thao tác này",
+    "sessionExpired": "Phiên đăng nhập hết hạn, vui lòng đăng nhập lại"
+  },
+  "detail": {
+    "tabInfo": "Thông tin sản phẩm",
+    "tabPolicy": "Chính sách đổi trả",
+    "tabReviews": "Đánh giá sản phẩm",
+    "productCode": "Mã sản phẩm",
+    "noReviews": "Chưa có đánh giá nào",
+    "writeReview": "Viết đánh giá",
+    "reviewCount_other": "Đánh giá",
+    "reviewImageAlt": "Ảnh đánh giá",
+    "removedFromWishlist": "Đã xóa khỏi danh sách yêu thích",
+    "addedToWishlist": "Đã thêm vào danh sách yêu thích",
+    "addToCartSuccess": "Thêm sản phẩm vào giỏ hàng thành công",
+    "addToCartError": "Không thể thêm sản phẩm vào giỏ hàng",
+    "selectVariant": "Vui lòng chọn phân loại sản phẩm",
+    "variantNotFound": "Không tìm thấy biến thể sản phẩm",
+    "stock": "Tồn kho: {{stock}}",
+    "quantity": "Số lượng",
+    "searchSimilar": "Tìm kiếm sản phẩm tương tự",
+    "addToCart": "Thêm vào giỏ hàng",
+    "buyNow": "Mua ngay",
+    "outOfStock": "Hết hàng"
+  },
+  "policy": {
+    "returnTitle": "Đổi trả",
+    "returnText": "Quý khách có thể đổi hoặc trả sản phẩm trong vòng 14 ngày kể từ ngày nhận hàng. Sản phẩm phải còn nguyên tem, nhãn mác, chưa qua sử dụng và còn đầy đủ bao bì.",
+    "warrantyTitle": "Bảo hành",
+    "warrantyText": "Sản phẩm được bảo hành 12 tháng đối với các lỗi kỹ thuật từ nhà sản xuất. Các lỗi do người dùng gây ra sẽ không được bảo hành.",
+    "shippingTitle": "Vận chuyển",
+    "shippingText": "Hỗ trợ giao hàng trên toàn quốc. Miễn phí vận chuyển cho đơn hàng trên {{amount}}. Thời gian giao hàng dự kiến từ 2-5 ngày làm việc tùy khu vực.",
+    "supportTitle": "Hỗ trợ khách hàng",
+    "supportText": "Quý khách vui lòng liên hệ hotline: 1900 1234 hoặc email: support@shop.com.vn để được hỗ trợ nhanh nhất.",
+    "promotionTitle": "Khuyến mãi & quà tặng",
+    "promotionText": "Các chương trình khuyến mãi và quà tặng đi kèm sản phẩm chỉ áp dụng trong thời gian diễn ra chương trình. Không áp dụng đồng thời với các chương trình giảm giá khác.",
+    "noteTitle": "Lưu ý quan trọng",
+    "noteText": "Sản phẩm giảm giá sâu, hàng outlet, hoặc sản phẩm đã qua khuyến mãi đặc biệt có thể không được đổi trả. Vui lòng đọc kỹ điều kiện trước khi mua."
+  },
+  "categoryTile": {
+    "womenTops": "Áo nữ",
+    "dresses": "Váy",
+    "menTops": "Áo nam",
+    "shirts": "Sơ mi",
+    "pants": "Quần",
+    "jackets": "Áo khoác",
+    "footwear": "Giày dép",
+    "accessories": "Phụ kiện"
+  },
+  "benefit": {
+    "nationwideTitle": "Giao hàng toàn quốc",
+    "nationwideDesc": "Thanh toán (COD) khi nhận hàng",
+    "freeShippingTitle": "Miễn phí giao hàng",
+    "byPolicy": "Theo chính sách",
+    "returnTitle": "Đổi trả trong 7 ngày",
+    "returnDesc": "Kể từ ngày giao hàng",
+    "supportTitle": "Hỗ trợ 24/7"
+  },
+  "discounted": {
+    "title": "Ưu đãi đặc biệt"
+  },
+  "item": {
+    "sold_other": "Đã bán: {{count}}"
+  },
+  "filter": {
+    "categories": "Danh mục sản phẩm",
+    "priceRange": "Chọn mức giá",
+    "priceUnder": "Giá dưới {{amount}}",
+    "priceBetween": "{{min}} - {{max}}",
+    "priceOver": "Giá trên {{amount}}"
+  },
+  "list": {
+    "allProducts": "Tất cả sản phẩm",
+    "sortBy": "Sắp xếp theo",
+    "sortDefault": "Mặc định",
+    "sortPriceAsc": "Giá tăng dần",
+    "sortPriceDesc": "Giá giảm dần",
+    "sortNewest": "Hàng mới nhất",
+    "sortOldest": "Hàng cũ nhất",
+    "empty": "Không có sản phẩm nào phù hợp.",
+    "unknownCategory": "Không xác định"
+  },
+  "suggested": {
+    "title": "SẢN PHẨM GỢI Ý",
+    "new": "Hàng mới về",
+    "bestPrice": "Giá tốt",
+    "top": "Tìm kiếm nhiều nhất"
+  },
+  "breadcrumb": {
+    "home": "Trang chủ"
+  },
+  "voucher": {
+    "title": "DÀNH RIÊNG CHO BẠN"
+  },
+  "search": {
+    "similarProducts": "Sản phẩm tương tự",
+    "resultCount_other": "Có {{count}} kết quả tìm kiếm",
+    "titleKeyword": "Tìm kiếm: \"{{keyword}}\""
+  },
+  "wishlist": {
+    "title": "Yêu thích",
+    "empty": "Chưa có sản phẩm yêu thích nào, hãy thêm vào nhé!"
+  },
+  "option": {
+    "color": "Màu sắc",
+    "size": "Kích cỡ",
+    "material": "Chất liệu"
+  }
+}

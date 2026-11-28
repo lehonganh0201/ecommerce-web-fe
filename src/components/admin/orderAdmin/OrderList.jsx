@@ -1,5 +1,6 @@
 import ProductPagination from "../productAdmin/ProductPagination";
 import OrderListItem from "./OrderListItem";
+import { useTranslation } from "react-i18next";
 
 const OrderList = ({
   orders,
@@ -16,6 +17,7 @@ const OrderList = ({
   onSort,
   onNavigate,
 }) => {
+  const { t } = useTranslation("adminOrder");
   console.log('check',orders,
   currentPage,
   ordersPerPage,
@@ -39,32 +41,32 @@ const OrderList = ({
                 onClick={() => onSort("id")}
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700"
               >
-                Mã đơn hàng{" "}
+                {t("list.orderCode")}{" "}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Số lượng sản phẩm
+                {t("list.itemCount")}
               </th>
               <th
                 onClick={() => onSort("createdAt")}
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700"
               >
-                Thời gian đặt hàng{" "}
+                {t("list.orderedAt")}{" "}
               </th>
               <th
                 onClick={() => onSort("totalAmount")}
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700"
               >
-                Tổng tiền{" "}
+                {t("list.total")}{" "}
               </th>
 
               <th
                 onClick={() => onSort("status")}
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700"
               >
-                Trạng thái{" "}
+                {t("list.status")}{" "}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Hành động
+                {t("list.actions")}
               </th>
             </tr>
           </thead>
@@ -94,7 +96,7 @@ const OrderList = ({
         indexOfLastItem={indexOfLastItem}
         hasNext={hasNext}
         hasPrevious={hasPrevious}
-        itemName="đơn hàng"
+        itemName={t("list.itemName")}
       />
     </div>
   );

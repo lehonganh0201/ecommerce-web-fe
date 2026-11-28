@@ -1,5 +1,6 @@
 /* eslint-disable*/
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import "./Female.scss";
 import Line from "@/components/commons/line/Line";
@@ -12,6 +13,7 @@ import { getAllProducts } from "@/apis/product";
 import { useNavigate } from "react-router-dom";
 
 const Female = () => {
+  const { t } = useTranslation("product");
   const [listProduct, setListProduct] = useState([]);
   const navigate = useNavigate();
 
@@ -88,34 +90,17 @@ const Female = () => {
         />
         <div data-aos="fade-right" className="advertisement__text">
           <h1>ENCHANTING DRESS 2024</h1>
-          <p>
-            Khám phá bộ sưu tập hơn 20 sản phẩm váy hoa với thiết kế thanh thoát
-            và nữ tính. Những họa tiết hoa tươi sáng và chất liệu mềm mại mang
-            đến sự quyến rũ và thoải mái cho mọi dịp. Tỏa sáng với vẻ đẹp tự
-            nhiên và phong cách thanh lịch!
-          </p>
-          <p>
-            Từ những buổi dạo phố nhẹ nhàng đến các bữa tiệc sang trọng, mỗi
-            chiếc váy đều được thiết kế tỉ mỉ, chú trọng đến từng chi tiết nhỏ.
-            Họa tiết hoa rực rỡ không chỉ làm nổi bật phong cách cá nhân mà còn
-            mang đến cảm giác tươi mới, tràn đầy sức sống. Chất liệu mềm mại,
-            nhẹ nhàng ôm sát cơ thể, giúp bạn tự tin tỏa sáng và di chuyển một
-            cách thoải mái.
-          </p>
-          <p>
-            Hãy để bộ sưu tập váy hoa này trở thành người bạn đồng hành lý tưởng
-            trong hành trình khám phá vẻ đẹp tự nhiên của bạn. Tỏa sáng và thể
-            hiện nét quyến rũ riêng biệt của mình với những thiết kế thanh lịch,
-            đầy nữ tính!
-          </p>
+          <p>{t("collection.female.paragraph1")}</p>
+          <p>{t("collection.female.paragraph2")}</p>
+          <p>{t("collection.female.paragraph3")}</p>
 
           <button>
-            Xem thêm <FaArrowRight />
+            {t("collection.seeMore")} <FaArrowRight />
           </button>
         </div>
       </div>
       <div data-aos="fade-up" className="female__list">
-        <Line title="Đồ ngủ" />
+        <Line title={t("collection.female.sleepwear")} />
         <div data-aos="fade-up" className="female_container">
           <div className="female_product">
             <div className="female_swiper">
@@ -157,7 +142,7 @@ const Female = () => {
             </div>
             <div className="female_product__button">
               <button onClick={() => navigate("/productsByCategory/2973")}>
-                XEM TẤT CẢ <FaArrowRight />
+                {t("collection.viewAll")} <FaArrowRight />
               </button>
             </div>
           </div>

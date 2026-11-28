@@ -1,0 +1,23 @@
+{
+  "order": {
+    "createFailed": "Đặt hàng không thành công",
+    "fetchFailed": "Lấy đơn hàng không thành công",
+    "fetchConfirmedFailed": "Lấy đơn hàng đã xác nhận không thành công",
+    "fetchByReferenceFailed": "Lấy đơn hàng theo mã tham chiếu không thành công",
+    "updateStatusFailed": "Cập nhật trạng thái không thành công"
+  },
+  "cart": {
+    "fetchFailed": "Lấy danh sách sản phẩm trong giỏ hàng không thành công",
+    "clearFailed": "Xoá tất cả sản phẩm trong giỏ hàng không thành công",
+    "removeFailed": "Xoá sản phẩm trong giỏ hàng không thành công",
+    "updateFailed": "Cập nhật sản phẩm trong giỏ hàng không thành công"
+  },
+  "review": {
+    "fetchFailed": "Lấy danh sách đánh giá không thành công",
+    "fetchAverageFailed": "Lấy đánh giá trung bình không thành công",
+    "createFailed": "Tạo đánh giá không thành công"
+  },
+  "shipping": {
+    "routeFailed": "Lấy route không thành công"
+  }
+}

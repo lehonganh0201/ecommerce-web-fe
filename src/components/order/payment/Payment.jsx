@@ -3,8 +3,10 @@ import { useSearchParams } from "react-router-dom";
 import { useEffect } from "react";
 import { getConfirmedOrder } from "@/api/orderAPI/order";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export default function Payment() {
+  const { t } = useTranslation("order");
   const [searchParams] = useSearchParams();
   const message = searchParams.get("message");
   const vnp_TransactionStatus = searchParams.get("vnp_TransactionStatus");
@@ -25,7 +27,7 @@ export default function Payment() {
   return (
     <div className="w-[500px] h-[300px] shadow-2xl rounded-lg p-3 flex flex-col items-center justify-center">
       <h2 className="text-[20px] text-amber-800 mb-[20px]">
-        Kết quả thanh toán
+        {t("payment.resultTitle")}
       </h2>
       {message === "Successful." || vnp_TransactionStatus === "00" ? (
         <img
@@ -49,8 +51,8 @@ export default function Payment() {
           }
         >
           {message === "Successful." || vnp_TransactionStatus === "00"
-            ? "Thanh toán thành công"
-            : "Thanh toán thất bại"}
+            ? t("payment.success")
+            : t("payment.failed")}
         </span>
       </p>
     </div>

@@ -1,0 +1,99 @@
+{
+  "address": {
+    "addTitle": "Add shipping address",
+    "updateTitle": "Update shipping address",
+    "phone": "Phone number",
+    "province": "Province/City",
+    "selectProvince": "Select province/city",
+    "district": "District",
+    "selectDistrict": "Select district",
+    "ward": "Ward/Commune",
+    "selectWard": "Select ward/commune",
+    "houseNumber": "House number",
+    "houseNumberPlaceholder": "Enter house number (e.g. 123/45)",
+    "street": "Street",
+    "streetPlaceholder": "Enter street name",
+    "note": "Note",
+    "notePlaceholder": "Add a note (optional)",
+    "isDefault": "Default address",
+    "save": "Save address",
+    "requiredFields": "Please fill in all required address fields (phone number, province/city, ward/commune, street).",
+    "loadError": "Failed to load address details",
+    "updateSuccess": "Address updated",
+    "updateError": "Failed to update address",
+    "deleteSuccess": "Address deleted",
+    "deleteError": "Failed to delete address: {{message}}",
+    "unknownError": "Unknown error",
+    "confirmDelete": "Are you sure you want to delete this address?",
+    "deleting": "Deleting...",
+    "agree": "OK",
+    "defaultTag": "Default",
+    "empty": "No addresses yet",
+    "addNew": "Add new address"
+  },
+  "checkout": {
+    "shippingAddress": "Shipping address",
+    "paymentMethod": "Payment method",
+    "loadProductsError": "Failed to load product details",
+    "noProductsToOrder": "There are no products to order!",
+    "selectAddress": "Please select a shipping address!",
+    "orderSuccess": "Order placed successfully!",
+    "orderFailed": "Failed to place order!",
+    "orderTitle_one": "Order ({{count}} item)",
+    "orderTitle_other": "Order ({{count}} items)",
+    "empty": "There are no products in this order.",
+    "subtotal": "Subtotal:",
+    "shippingFee": "Shipping fee:",
+    "total": "Total:",
+    "backToCart": "Back to cart",
+    "placeOrder": "Place order"
+  },
+  "paymentMethod": {
+    "cod": "Cash on delivery",
+    "eWallet": "E-wallet",
+    "momo": "Pay with MoMo",
+    "vnpay": "Pay with VNPAY",
+    "unknown": "Unknown payment method"
+  },
+  "paymentStatus": {
+    "paid": "Paid",
+    "unpaid": "Unpaid"
+  },
+  "payment": {
+    "resultTitle": "Payment result",
+    "success": "Payment successful",
+    "failed": "Payment failed"
+  },
+  "history": {
+    "unknownProduct": "Unknown product",
+    "loadingProducts": "Loading product details...",
+    "expectedDelivery": "Expected delivery: {{date}}",
+    "productAlt": "Product",
+    "unitPrice": "Unit price:",
+    "quantity": "Quantity:",
+    "itemTotal": "Total: {{amount}}",
+    "orderCode": "Order code:",
+    "noItems": "No products in this order",
+    "address": "Address: {{address}}",
+    "unknown": "Unknown",
+    "orderTotal": "Order total: {{amount}}"
+  },
+  "status": {
+    "pending": "Awaiting confirmation",
+    "processing": "Processing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "pendingAssignment": "Awaiting assignment",
+    "cancelled": "Cancelled",
+    "unknown": "Unknown"
+  },
+  "statusDescription": {
+    "pending": "The order has just been placed and is awaiting confirmation or initial processing (e.g. awaiting payment or information check). This is the initial status.",
+    "processing": "The order is being processed internally, such as checking stock, preparing packaging or confirming payment. Not ready to ship yet.",
+    "shipped": "The order has been packed and shipped and is on its way to the customer. A tracking code may be included.",
+    "delivered": "The order has been delivered to the customer. The process is complete; reviews or refunds can follow if needed.",
+    "pendingAssignment": "The order is awaiting assignment, typically in the delivery system (e.g. waiting for a driver, warehouse or staff member). This is an intermediate status between processing and delivery.",
+    "cancelled": "The order was cancelled, possibly at the customer's request, due to being out of stock, a payment error or another reason. It will not be processed further.",
+    "unknown": "Invalid order status."
+  }
+}

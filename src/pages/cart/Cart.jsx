@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 
-import { formatNumber } from "@/utils/function/validateTime";
+import { formatCurrency } from "@/i18n/format";
+import { useTranslation } from "react-i18next";
 import "./Cart.scss";
 import TitleRouter from "@/components/product/titleRouter/TitleRouter";
 import Layout from "@/components/commons/layout/Layout";
@@ -15,6 +16,7 @@ import { getProductByVariantId } from "@/apis/variant";
 import { getProductById } from "@/apis/product";
 
 const Cart = () => {
+  const { t } = useTranslation("cart");
   const [listProducts, setListProducts] = useState([]);
   const [selectedProducts, setSelectedProducts] = useState([]);
   const [totalPrice, setTotalPrice] = useState(0);
@@ -128,12 +130,12 @@ const Cart = () => {
 
   const handleClickBuy = () => {
     if (selectedProducts.length === 0) {
-      toast.error("Vui lòng chọn sản phẩm để thanh toán!");
+      toast.error(t("toast.selectProducts"));
       return;
     }
 
     if (!isLogin) {
-      toast.error("Bạn cần đăng nhập để thanh toán");
+      toast.error(t("toast.loginToCheckout"));
       // Lưu selected products vào localStorage để restore sau khi login
       localStorage.setItem(
         "selectedProductsForCheckout",
@@ -155,10 +157,10 @@ const Cart = () => {
     <div>
       <Layout>
         <div className="card-page">
-          <TitleRouter title="Giỏ hàng" />
+          <TitleRouter title={t("title")} />
           <div className="card">
             <div className="card-container">
-              <h1>Giỏ hàng của bạn</h1>
+              <h1>{t("heading")}</h1>
 
               {/* Hiển thị thông báo nếu chưa đăng nhập */}
               {!isLogin && listProducts.length > 0 && (
@@ -173,7 +175,7 @@ const Cart = () => {
                   }}
                 >
                   <p>
-                    Bạn đang xem giỏ hàng tạm thời.
+                    {t("guest.notice")}
                     <span
                       onClick={() => navigate("/auth")}
                       style={{
@@ -182,9 +184,9 @@ const Cart = () => {
                         marginLeft: "5px",
                       }}
                     >
-                      Đăng nhập
+                      {t("common:action.login")}
                     </span>{" "}
-                    để lưu giỏ hàng và thanh toán.
+                    {t("guest.noticeSuffix")}
                   </p>
                 </div>
               )}
@@ -213,7 +215,7 @@ const Cart = () => {
                       color: "#666",
                     }}
                   >
-                    <p>Giỏ hàng của bạn đang trống</p>
+                    <p>{t("empty")}</p>
                     <button
                       onClick={() => navigate("/")}
                       style={{
@@ -226,7 +228,7 @@ const Cart = () => {
                         cursor: "pointer",
                       }}
                     >
-                      Tiếp tục mua sắm
+                      {t("continueShopping")}
                     </button>
                   </div>
                 )}
@@ -235,14 +237,14 @@ const Cart = () => {
               {listProducts.length > 0 && (
                 <div className="card-container__total">
                   <p>
-                    Tổng tiền: <span>{formatNumber(totalPrice)} đ</span>
+                    {t("total")} <span>{formatCurrency(totalPrice)}</span>
                   </p>
                   <div className="card-container__total-buttons">
                     <button className="btn1" onClick={() => navigate("/")}>
-                      Tiếp tục mua hàng
+                      {t("continueBuying")}
                     </button>
                     <button className="btn2" onClick={handleClickBuy}>
-                      {isLogin ? "Thanh toán ngay" : "Đăng nhập để thanh toán"}
+                      {isLogin ? t("checkoutNow") : t("loginToCheckout")}
                     </button>
                   </div>
                 </div>

@@ -7,8 +7,10 @@ import ProductItem from "../../discountedProduct/productItem/ProductItem";
 import { Pagination } from "antd";
 import { getProducts } from "@/apis/product";
 import { useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const ProductsContainer = ({ price }) => {
+  const { t } = useTranslation("product");
   const { id } = useParams();
   const [pageSize, setPageSize] = useState(12);
   const [currentPage, setCurrentPage] = useState(1);
@@ -32,19 +34,19 @@ const ProductsContainer = ({ price }) => {
         setSortedBy("name");
         setSortDirection("desc");
         break;
-      case "Giá tăng dần":
+      case "priceAsc":
         setSortedBy("basePrice");
         setSortDirection("asc");
         break;
-      case "Giá giảm dần":
+      case "priceDesc":
         setSortedBy("basePrice");
         setSortDirection("desc");
         break;
-      case "Hàng mới nhất":
+      case "newest":
         setSortedBy("createdAt");
         setSortDirection("desc");
         break;
-      case "Hàng cũ nhất":
+      case "oldest":
         setSortedBy("createdAt");
         setSortDirection("asc");
         break;
@@ -88,23 +90,23 @@ const ProductsContainer = ({ price }) => {
   return (
     <div className="productsContainer">
       <div className="productsContainer__header">
-        <h1>Tất cả sản phẩm</h1>
+        <h1>{t("list.allProducts")}</h1>
         <div className="productsContainer__header-search">
-          <p>Sắp xếp theo</p>
+          <p>{t("list.sortBy")}</p>
           <select onChange={handleSortChange}>
-            <option value="Mặc định">Mặc định</option>
+            <option value="default">{t("list.sortDefault")}</option>
             <option value="A - Z">A - Z</option>
             <option value="Z - A">Z - A</option>
-            <option value="Giá tăng dần">Giá tăng dần</option>
-            <option value="Giá giảm dần">Giá giảm dần</option>
-            <option value="Hàng mới nhất">Hàng mới nhất</option>
-            <option value="Hàng cũ nhất">Hàng cũ nhất</option>
+            <option value="priceAsc">{t("list.sortPriceAsc")}</option>
+            <option value="priceDesc">{t("list.sortPriceDesc")}</option>
+            <option value="newest">{t("list.sortNewest")}</option>
+            <option value="oldest">{t("list.sortOldest")}</option>
           </select>
         </div>
       </div>
       <div className="productsContainer__list">
         {products?.length === 0 ? (
-          <p>Không có sản phẩm nào phù hợp.</p>
+          <p>{t("list.empty")}</p>
         ) : (
           products.map((product, index) => (
             <ProductItem key={product.id || index} product={product} />

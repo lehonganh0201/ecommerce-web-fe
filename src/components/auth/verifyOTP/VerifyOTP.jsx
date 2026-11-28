@@ -3,11 +3,13 @@ import axios from "axios";
 import React, { useState, useRef, useEffect } from "react";
 import { FaUserLock } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
+import { Trans, useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { verifyOTP } from "@/apis/auth";
 import { formatTime } from "@/utils/function/validateTime";
 
 const VerifyOTP = () => {
+  const { t } = useTranslation("auth");
   const location = useLocation();
   const { email } = location.state || {};
   const [otp, setOtp] = useState(new Array(6).fill(""));
@@ -57,25 +59,25 @@ const VerifyOTP = () => {
     try {
       const response = await verifyOTP(data);
       if (response && response.status === 200) {
-        toast.success("Xác thực OTP thành công!");
+        toast.success(t("otp.success"));
         navigate("/auth");
       } else {
-        toast.error("Đã xảy ra lỗi xác thực.");
+        toast.error(t("otp.verifyError"));
       }
     } catch (error) {
       if (axios.isAxiosError(error) && error.response) {
         switch (error.response.status) {
           case 500:
-            toast.error("Lỗi hệ thống");
+            toast.error(t("error.system"));
             break;
           case 400:
-            toast.error("OTP không hợp lệ");
+            toast.error(t("otp.invalid"));
             break;
           case 404:
-            toast.error("OTP không hợp lệ.");
+            toast.error(t("otp.invalid"));
             break;
           default:
-            toast.error("Đã xảy ra lỗi, vui lòng kiểm tra lại kết nối!");
+            toast.error(t("error.checkConnection"));
         }
       }
       console.log(error);
@@ -99,15 +101,18 @@ const VerifyOTP = () => {
 
         {/* Title */}
         <h2 className="text-xl font-bold text-[#ff6347] mb-2">
-          XÁC THỰC OTP
+          {t("otp.title")}
         </h2>
         <p className="text-sm text-gray-600 mb-6">
-          Vui lòng nhập mã số chúng tôi đã gửi cho bạn qua{" "}
-          <span className="font-medium">{email}</span>. Mã xác thực có giá trị
-          trong{" "}
-          <span className="font-semibold text-red-500">
-            {formatTime(timeLeft)}
-          </span>
+          <Trans
+            t={t}
+            i18nKey="otp.description"
+            values={{ email, time: formatTime(timeLeft) }}
+            components={{
+              email: <span className="font-medium" />,
+              time: <span className="font-semibold text-red-500" />,
+            }}
+          />
         </p>
 
         {/* OTP Input */}
@@ -133,26 +138,26 @@ const VerifyOTP = () => {
           className="w-full bg-[#ff6347] text-white py-2 rounded-lg font-semibold shadow-md 
                                hover:bg-[#8c5c3f] hover:shadow-lg transition cursor-pointer"
         >
-          Tiếp tục
+          {t("otp.continue")}
         </button>
 
         {/* Resend OTP */}
         <p className="text-sm text-gray-600 mt-4">
           {timeLeft > 0 ? (
             <>
-              Chưa nhận được mã?{" "}
+              {t("otp.notReceived")}{" "}
               <span className="text-gray-400">
-                Gửi lại sau {formatTime(timeLeft)}
+                {t("otp.resendIn", { time: formatTime(timeLeft) })}
               </span>
             </>
           ) : (
             <>
-              Chưa nhận được mã?{" "}
+              {t("otp.notReceived")}{" "}
               <span
                 onClick={handleResend}
                 className="text-[#ff6347] cursor-pointer hover:underline"
               >
-                Gửi lại
+                {t("otp.resend")}
               </span>
             </>
           )}

@@ -1,0 +1,69 @@
+{
+  "language": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "action": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "create": "Tạo mới",
+    "update": "Cập nhật",
+    "close": "Đóng",
+    "confirm": "Xác nhận",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "reset": "Đặt lại",
+    "view": "Xem",
+    "viewDetail": "Xem chi tiết",
+    "viewAll": "Xem tất cả",
+    "back": "Quay lại",
+    "next": "Tiếp",
+    "previous": "Trước",
+    "submit": "Gửi",
+    "upload": "Tải lên",
+    "download": "Tải xuống",
+    "exportExcel": "Xuất Excel",
+    "logout": "Đăng xuất",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "retry": "Thử lại",
+    "yes": "Có",
+    "no": "Không"
+  },
+  "status": {
+    "loading": "Đang tải...",
+    "saving": "Đang lưu...",
+    "processing": "Đang xử lý...",
+    "noData": "Không có dữ liệu",
+    "all": "Tất cả",
+    "active": "Hoạt động",
+    "inactive": "Ngừng hoạt động"
+  },
+  "message": {
+    "genericError": "Đã có lỗi xảy ra, vui lòng thử lại",
+    "loadError": "Không tải được dữ liệu",
+    "saveSuccess": "Lưu thành công",
+    "deleteSuccess": "Xóa thành công",
+    "updateSuccess": "Cập nhật thành công",
+    "createSuccess": "Tạo mới thành công",
+    "logoutSuccess": "Đăng xuất thành công",
+    "logoutError": "Đăng xuất thất bại, vui lòng thử lại",
+    "confirmDelete": "Bạn có chắc chắn muốn xóa?",
+    "required": "Trường này không được để trống"
+  },
+  "pagination": {
+    "page": "Trang {{page}}",
+    "pageOf": "Trang {{page}} / {{total}}",
+    "showing": "Hiển thị {{from}}–{{to}} trên {{total}}",
+    "total": "Tổng: {{count}}"
+  },
+  "unit": {
+    "currency": "VNĐ",
+    "items_one": "{{count}} sản phẩm",
+    "items_other": "{{count}} sản phẩm"
+  }
+}

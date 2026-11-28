@@ -1,3 +1,5 @@
+import { formatNumber as formatLocaleNumber, formatDate as formatLocaleDate } from "@/i18n/format";
+
 // Hàm format phút:giây
 export const formatTime = (seconds) => {
   const m = Math.floor(seconds / 60);
@@ -10,16 +12,10 @@ export const formatNumber = (number) => {
     number = Math.floor(number);
   }
 
-  return number.toLocaleString("de-DE");
+  return formatLocaleNumber(number);
 };
 
 export const formatDate = (dateString) => {
-  const date = new Date(dateString);
-
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0"); // getMonth() trả về 0-11
-  const year = date.getFullYear();
-
-  const formattedDate = `${day}/${month}/${year}`;
-  return formattedDate;
+  // Định dạng theo ngôn ngữ hiện tại (DD/MM/YYYY hoặc MM/DD/YYYY)
+  return formatLocaleDate(dateString);
 }

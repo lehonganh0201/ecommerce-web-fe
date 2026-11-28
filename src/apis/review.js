@@ -1,5 +1,6 @@
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate, axiosPublic } from "@/utils/axios/axiosInstance";
+import { t } from "@/i18n/format";
 
 export const getReviewsByProductId = async (data) => {
   try {
@@ -18,7 +19,7 @@ export const getReviewsByProductId = async (data) => {
     return response.data;
   } catch (error) {
     console.log("review error", error);
-    throw new Error("Lấy danh sách đánh giá không thành công");
+    throw new Error(t("shopApi:review.fetchFailed"));
   }
 };
 
@@ -32,7 +33,7 @@ export const getAvgRatingByProductId = async (productId) => {
     return response.data;
   } catch (error) {
     console.log(error);
-    throw new Error("Lấy đánh giá trung bình không thành công");
+    throw new Error(t("shopApi:review.fetchAverageFailed"));
   }
 };
 
@@ -50,6 +51,6 @@ export const createReview = async (formData) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi tạo đánh giá:", error);
-    throw new Error("Tạo đánh giá không thành công");
+    throw new Error(t("shopApi:review.createFailed"));
   }
 };

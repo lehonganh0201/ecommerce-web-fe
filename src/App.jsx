@@ -4,11 +4,16 @@ import "aos/dist/aos.css";
 import { Toaster } from "react-hot-toast";
 import { ToastContainer } from "react-toastify";
 import { useRoutes } from "react-router-dom";
+import { ConfigProvider } from "antd";
+import antdViVN from "antd/locale/vi_VN";
+import antdEnUS from "antd/locale/en_US";
+import { useTranslation } from "react-i18next";
 import Home from "./pages/home/Home";
 import Auth from "./pages/auth/Auth";
 import VerifyOTP from "./components/auth/verifyOTP/VerifyOTP";
 import CategoryAdminPage from "./pages/admin/CategoryAdminPage";
 import ProductAdminPage from "./pages/admin/ProductAdminPage";
+import ProductEditorPage from "./pages/admin/ProductEditorPage";
 import ContactPage from "./pages/contact/ContactPage";
 import BlogList from "./components/blog/BlogList";
 import BlogDetail from "./components/blog/BlogDetail";
@@ -28,8 +33,12 @@ import OrderAdminPage from "./pages/admin/OrderAdminPage";
 import UserAdminPage from "./pages/admin/UserAdminPage";
 import WarehouseAdminPage from "./pages/admin/WarehouseAdminPage";
 import DashboardAdminPage from "./pages/admin/DashboardAdminPage";
+import PostAdminPage from "./pages/admin/PostAdminPage";
+import PostEditorPage from "./pages/admin/PostEditorPage";
 
 function App() {
+  // Re-render toàn app khi đổi ngôn ngữ (antd locale, các nhãn lấy từ getter)
+  const { i18n } = useTranslation();
   useEffect(() => {
     Aos.init({
       duration: 1000, // Thời gian hiệu ứng (ms)
@@ -122,6 +131,22 @@ function App() {
       ),
     },
     {
+      path: "/admin/products/new",
+      element: (
+        <ProtectedRoute requiredRole="ROLE_ADMIN">
+          <ProductEditorPage />
+        </ProtectedRoute>
+      ),
+    },
+    {
+      path: "/admin/products/:id/edit",
+      element: (
+        <ProtectedRoute requiredRole="ROLE_ADMIN">
+          <ProductEditorPage />
+        </ProtectedRoute>
+      ),
+    },
+    {
       path: "/admin/categories",
       element: (
         <ProtectedRoute requiredRole="ROLE_ADMIN">
@@ -153,9 +178,33 @@ function App() {
         </ProtectedRoute>
       ),
     },
+    {
+      path: "/admin/posts",
+      element: (
+        <ProtectedRoute requiredRole="ROLE_ADMIN">
+          <PostAdminPage />
+        </ProtectedRoute>
+      ),
+    },
+    {
+      path: "/admin/posts/new",
+      element: (
+        <ProtectedRoute requiredRole="ROLE_ADMIN">
+          <PostEditorPage />
+        </ProtectedRoute>
+      ),
+    },
+    {
+      path: "/admin/posts/:id/edit",
+      element: (
+        <ProtectedRoute requiredRole="ROLE_ADMIN">
+          <PostEditorPage />
+        </ProtectedRoute>
+      ),
+    },
   ]);
   return (
-    <>
+    <ConfigProvider locale={i18n.resolvedLanguage === "en" ? antdEnUS : antdViVN}>
       <ToastContainer />
       <Toaster
         position="top-center"
@@ -167,7 +216,7 @@ function App() {
       />
       {routes}
       <ChatWidget />
-    </>
+    </ConfigProvider>
   );
 }
 

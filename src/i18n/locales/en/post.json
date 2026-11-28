@@ -1,0 +1,326 @@
+{
+  "status": {
+    "DRAFT": "Draft",
+    "SCHEDULED": "Scheduled",
+    "PUBLISHED": "Published",
+    "ARCHIVED": "Archived"
+  },
+  "excel": {
+    "noData": "No data to export!",
+    "title": "Title",
+    "slug": "Slug",
+    "category": "Category",
+    "tags": "Tags",
+    "status": "Status",
+    "publishedAt": "Published at",
+    "views": "Views",
+    "readingTime": "Reading time (min)",
+    "featured": "Featured",
+    "author": "Author",
+    "lastModified": "Last updated",
+    "sheetName": "Posts",
+    "fileName": "posts.xlsx"
+  },
+  "taxonomy": {
+    "title": "Post categories & tags",
+    "tabCategories": "Categories",
+    "tabTags": "Tags",
+    "column": {
+      "name": "Name",
+      "slug": "Slug",
+      "postCount": "Posts",
+      "tagName": "Tag name"
+    },
+    "category": {
+      "loadError": "Couldn't load categories",
+      "nameRequired": "Please enter a category name",
+      "saveSuccess": "Category saved",
+      "saveError": "Failed to save category",
+      "deleteSuccess": "Category deleted",
+      "deleteError": "Couldn't delete category",
+      "namePlaceholder": "Category name",
+      "slugPlaceholder": "Slug (leave blank to auto-generate)",
+      "descriptionPlaceholder": "Description",
+      "add": "Add category",
+      "deleteConfirm": "Delete this category?",
+      "deleteHasPosts": "This category still has posts and can't be deleted."
+    },
+    "tag": {
+      "loadError": "Couldn't load tags",
+      "renameSuccess": "Tag renamed",
+      "renameError": "Couldn't rename tag",
+      "deleteSuccess": "Tag deleted",
+      "deleteError": "Couldn't delete tag",
+      "hint": "Tags are created automatically when you add them to a post.",
+      "searchPlaceholder": "Search tags...",
+      "deleteConfirm": "Delete this tag?",
+      "deleteDescription": "The tag will be removed from all posts."
+    }
+  },
+  "productPicker": {
+    "maxReached": "Up to {{max}} products",
+    "searchPlaceholder": "Search products to attach...",
+    "notFound": "No products found"
+  },
+  "seo": {
+    "previewTitle": "Post title",
+    "previewDescription": "A short description of the post shown in search results.",
+    "slugLabel": "Slug",
+    "slugPlaceholder": "auto-generated-from-title",
+    "slugChecking": "Checking...",
+    "slugAvailable": "Slug is available",
+    "slugTaken": "Already in use, will be saved as",
+    "metaTitleLabel": "SEO title",
+    "metaTitlePlaceholder": "Leave blank to use the post title",
+    "metaDescriptionLabel": "SEO description",
+    "metaDescriptionPlaceholder": "Leave blank to use the summary",
+    "googlePreview": "Google preview",
+    "slugFallback": "your-slug"
+  },
+  "thumbnail": {
+    "uploadError": "Failed to upload thumbnail",
+    "alt": "Thumbnail",
+    "remove": "Remove thumbnail",
+    "auto": "Auto: first image in the post",
+    "empty": "No image yet. If left blank, the first image in the post will be used.",
+    "library": "Library",
+    "libraryTitle": "Choose thumbnail"
+  },
+  "attachment": {
+    "defaultName": "Attachment",
+    "dragHandle": "Hold and drag to move",
+    "remove": "Remove file from post"
+  },
+  "figure": {
+    "alignLeft": "Align left (text wraps on the right)",
+    "alignCenter": "Center",
+    "alignRight": "Align right (text wraps on the left)",
+    "dragHandle": "Hold and drag to move the image",
+    "width": "Width {{width}}",
+    "altToggle": "Image description (alt) - helps SEO and visually impaired readers",
+    "remove": "Delete image",
+    "resize": "Drag to resize",
+    "altPlaceholder": "Describe the image (alt)...",
+    "captionPlaceholder": "Add a caption (optional)..."
+  },
+  "media": {
+    "title": "Image library",
+    "loadError": "Couldn't load the image library",
+    "uploadSuccess": "Image uploaded",
+    "uploadError": "Image upload failed",
+    "deleteSuccess": "Image deleted",
+    "deleteError": "Couldn't delete image",
+    "searchPlaceholder": "Search by file name...",
+    "upload": "Upload new image",
+    "empty": "No images yet",
+    "deleteConfirm": "Delete this image?",
+    "deleteDescription": "Only images not used by any post can be deleted.",
+    "loadMore": "Load more"
+  },
+  "editor": {
+    "placeholder": "Start writing your post... (you can paste or drag and drop images and files here)",
+    "upload": {
+      "imageProgress": "Uploading image \"{{name}}\"... {{percent}}%",
+      "fileProgress": "Uploading file \"{{name}}\"... {{percent}}%",
+      "success": "Uploaded \"{{name}}\"",
+      "error": "Failed to upload \"{{name}}\""
+    },
+    "toolbar": {
+      "undo": "Undo (Ctrl+Z)",
+      "redo": "Redo (Ctrl+Y)",
+      "bold": "Bold (Ctrl+B)",
+      "italic": "Italic (Ctrl+I)",
+      "underline": "Underline (Ctrl+U)",
+      "strike": "Strikethrough",
+      "defaultColor": "Default color",
+      "textColor": "Text color",
+      "removeHighlight": "Remove highlight",
+      "highlight": "Highlight",
+      "clearFormat": "Clear formatting",
+      "alignLeft": "Align left",
+      "alignCenter": "Center",
+      "alignRight": "Align right",
+      "alignJustify": "Justify",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "blockquote": "Quote",
+      "codeBlock": "Code block",
+      "horizontalRule": "Horizontal line",
+      "link": "Insert / edit link",
+      "uploadImage": "Upload image",
+      "imageLibrary": "Choose image from library",
+      "fileLinkSelection": "Upload a file and link it to the selected text",
+      "attachFile": "Attach file (PDF, Word, Excel...)",
+      "youtube": "Insert YouTube video",
+      "table": "Insert table"
+    },
+    "block": {
+      "paragraph": "Paragraph",
+      "heading2": "Large heading",
+      "heading3": "Medium heading",
+      "heading4": "Small heading"
+    },
+    "table": {
+      "menu": "Table actions",
+      "addRowAfter": "Add row below",
+      "addColumnAfter": "Add column to the right",
+      "deleteRow": "Delete row",
+      "deleteColumn": "Delete column",
+      "toggleHeaderRow": "Toggle header row",
+      "mergeOrSplit": "Merge / split cells",
+      "deleteTable": "Delete table"
+    },
+    "stats": {
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words",
+      "characters_one": "{{count}} character",
+      "characters_other": "{{count}} characters",
+      "readingTime_one": "{{count}} min read",
+      "readingTime_other": "{{count}} min read"
+    },
+    "link": {
+      "title": "Link",
+      "apply": "Apply",
+      "placeholder": "https://... or /product/12 (leave blank to remove the link)",
+      "newTab": "Open in new tab"
+    },
+    "youtube": {
+      "invalid": "Invalid YouTube link",
+      "title": "Insert YouTube video",
+      "insert": "Insert"
+    }
+  },
+  "admin": {
+    "title": "Post management",
+    "tab": {
+      "trash": "Trash"
+    },
+    "loadError": "Couldn't load posts",
+    "action": {
+      "publish": "Publish now",
+      "archive": "Unpublish (archive)",
+      "draft": "Move to drafts",
+      "trash": "Move to trash",
+      "restore": "Restore",
+      "viewOnSite": "View on site",
+      "notPublished": "Not published yet"
+    },
+    "toast": {
+      "published": "Post published",
+      "archived": "Post unpublished",
+      "drafted": "Moved to drafts",
+      "trashed": "Moved to trash",
+      "restored": "Post restored",
+      "deletedForever": "Permanently deleted"
+    },
+    "column": {
+      "post": "Post",
+      "category": "Category",
+      "tags": "Tags",
+      "status": "Status",
+      "publishedAt": "Published",
+      "views": "Views",
+      "lastModified": "Updated"
+    },
+    "deleteForever": {
+      "title": "Permanently delete this post?",
+      "description": "This action cannot be undone.",
+      "ok": "Delete permanently"
+    },
+    "taxonomyButton": "Categories & tags",
+    "newPost": "New post",
+    "filter": {
+      "searchPlaceholder": "Search by title, summary, slug...",
+      "category": "Category",
+      "featured": "Featured",
+      "featuredOnly": "Featured posts",
+      "regularOnly": "Regular posts",
+      "dateFormat": "MM/DD/YYYY",
+      "fromDate": "From",
+      "toDate": "To"
+    },
+    "total_one": "{{count}} post",
+    "total_other": "{{count}} posts",
+    "emptyTrash": "Trash is empty",
+    "empty": "No posts yet"
+  },
+  "editorPage": {
+    "backup": {
+      "title": "Restore unsaved content?",
+      "content": "There is content written at {{time}} that hasn't been saved to the server.",
+      "ok": "Restore",
+      "cancel": "Discard"
+    },
+    "loadError": "Couldn't load the post",
+    "saveError": "Failed to save the post",
+    "validation": {
+      "titleRequired": "Please enter a post title",
+      "contentRequired": "The post needs content before it can be published",
+      "uploading": "Images/files are still uploading, please wait a moment"
+    },
+    "toast": {
+      "published": "Post published",
+      "scheduled": "Scheduled to publish at {{time}}",
+      "draftSaved": "Draft saved",
+      "archived": "Post unpublished",
+      "saved": "Changes saved"
+    },
+    "conflict": {
+      "title": "This post was updated elsewhere",
+      "content": "Someone (or another tab) just saved this post. Do you want to overwrite it with your current content or reload the latest version?",
+      "ok": "Overwrite with my content",
+      "cancel": "Reload latest version"
+    },
+    "leave": {
+      "title": "Leave without saving?",
+      "content": "Unsaved changes are kept temporarily in this browser and can be restored when you reopen the post.",
+      "ok": "Leave",
+      "cancel": "Stay"
+    },
+    "trash": {
+      "title": "Move this post to trash?",
+      "content": "The post will be hidden from the website and can be restored from Trash."
+    },
+    "action": {
+      "updateSchedule": "Update schedule",
+      "schedule": "Schedule",
+      "publish": "Publish",
+      "saveDraft": "Save draft"
+    },
+    "saveStatus": {
+      "uploading": "Uploading files...",
+      "dirty": "Unsaved changes",
+      "savedAt": "Saved at {{time}}",
+      "timeFormat": "MM/DD HH:mm",
+      "new": "New post"
+    },
+    "back": "Posts",
+    "scheduledAt": "Publishes at {{time}}",
+    "settings": "Settings",
+    "preview": "Preview",
+    "titlePlaceholder": "Post title",
+    "card": {
+      "publish": "Publishing",
+      "thumbnail": "Thumbnail",
+      "taxonomy": "Categories & tags",
+      "summary": "Summary",
+      "seo": "SEO",
+      "products": "Products in this post"
+    },
+    "publish": {
+      "timeLabel": "Publish time",
+      "dateTimeFormat": "MM/DD/YYYY HH:mm",
+      "timePlaceholder": "Publish immediately when you click Publish",
+      "timeHint": "Pick a future time to schedule automatic publishing.",
+      "featured": "Featured post"
+    },
+    "taxonomy": {
+      "manage": "Manage",
+      "categoryPlaceholder": "Select a category",
+      "tagsPlaceholder": "Type a tag and press Enter"
+    },
+    "summaryPlaceholder": "Leave blank to use the beginning of the post",
+    "slugRedirectHint": "Changing the slug of a published post: the old link still redirects to the new one.",
+    "previewTitle": "Post preview"
+  }
+}

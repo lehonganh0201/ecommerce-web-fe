@@ -1,6 +1,8 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const StatusBadge = ({ status, customColors }) => {
+  const { t } = useTranslation("adminProduct");
   const getDefaultStatusColor = (status) => {
     switch (status) {
       case true:
@@ -17,9 +19,9 @@ const StatusBadge = ({ status, customColors }) => {
   const getStatusText = (status) => {
     switch (status) {
       case true:
-        return "Hiển thị";
+        return t("status.visible");
       case false:
-        return "Không hiển thị";
+        return t("status.hidden");
       default:
         return "Unknown";
     }

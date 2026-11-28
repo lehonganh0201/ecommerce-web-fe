@@ -10,6 +10,7 @@ import { FaPencilAlt } from "react-icons/fa";
 import { ImBin } from "react-icons/im";
 import "./LeftOrder.scss";
 import { getAddresses } from "@/apis/user";
+import { useTranslation } from "react-i18next";
 
 const LeftOrder = ({
   setIsShowAddAddress,
@@ -21,6 +22,7 @@ const LeftOrder = ({
   orderInformation,
   setOrderInformation,
 }) => {
+  const { t } = useTranslation("order");
   const [addresses, setAddresses] = useState([]);
   const [addressOrder, setAddressOrder] = useState([]);
   const fullName = localStorage.getItem("fullName");
@@ -66,7 +68,7 @@ const LeftOrder = ({
 
   return (
     <div className="leftOrder">
-      <h1>Địa chỉ nhận hàng</h1>
+      <h1>{t("checkout.shippingAddress")}</h1>
       <div className="leftOrder__address">
         {addresses?.length > 0 ? (
           addresses?.map((address, index) => (
@@ -88,7 +90,7 @@ const LeftOrder = ({
                     {renderFullAddress(address)}
                   </p>
                   {address.isDefault && (
-                    <span className="text-green-600 font-semibold"> (Mặc định)</span>
+                    <span className="text-green-600 font-semibold"> ({t("address.defaultTag")})</span>
                   )}
                 </div>
                 <div className="items-center gap-2 hidden group-hover:flex">
@@ -116,7 +118,7 @@ const LeftOrder = ({
           ))
         ) : (
           <div className="">
-            <p>Chưa có địa chỉ nào</p>
+            <p>{t("address.empty")}</p>
           </div>
         )}
         <div
@@ -124,10 +126,10 @@ const LeftOrder = ({
           onClick={() => setIsShowAddAddress(true)}
         >
           <MdAddCircleOutline className="leftOrder__address-addAddress-icon" />
-          <p>Thêm địa chỉ mới</p>
+          <p>{t("address.addNew")}</p>
         </div>
       </div>
-      <h1>Phương thức thanh toán</h1>
+      <h1>{t("checkout.paymentMethod")}</h1>
       <div className="leftOrder__payment">
         <div className="leftOrder__payment-item">
           <input
@@ -144,7 +146,7 @@ const LeftOrder = ({
           <div className="leftOrder__payment-item-info">
             <img src={cod} />
             <div className="leftOrder__payment-item-info-detail">
-              <p className="title">Thanh toán khi nhận hàng</p>
+              <p className="title">{t("paymentMethod.cod")}</p>
               <div className="detailt-item">
                 <p>
                   {addressOrder?.description && `${addressOrder?.description},`}{" "}
@@ -169,7 +171,7 @@ const LeftOrder = ({
           <div className="leftOrder__payment-item-info">
             <img src={vnpay} />
             <div className="leftOrder__payment-item-info-detail">
-              <p className="title">Ví điện tử</p>
+              <p className="title">{t("paymentMethod.eWallet")}</p>
               <div className="detailt-item">
                 <p>VN PAY</p>
                 <img src={vnpayIcon} />
@@ -192,7 +194,7 @@ const LeftOrder = ({
           <div className="leftOrder__payment-item-info">
             <img src={momo} />
             <div className="leftOrder__payment-item-info-detail">
-              <p className="title">Ví điện tử</p>
+              <p className="title">{t("paymentMethod.eWallet")}</p>
               <div className="detailt-item">
                 <p>Momo</p>
                 <img src={momoIcon} />

@@ -1,0 +1,159 @@
+{
+  "collection": {
+    "seeMore": "See more",
+    "viewAll": "VIEW ALL",
+    "accessory": {
+      "whatsOn": "WHAT'S ON?",
+      "saleTitle": "UP TO 50% OFF",
+      "saleDesc": "Accessories",
+      "clearanceTitle": "BIG CLEARANCE",
+      "clearanceDesc": "Over 200 footwear styles",
+      "bogoTitle": "BUY 1 GET 1",
+      "bogoDesc": "Items in the Spring 2024 collection",
+      "giftTitle": "FREE ACCESSORY",
+      "giftDesc": "With any dress from the collection",
+      "title": "ACCESSORIES",
+      "male": "Men's accessories",
+      "female": "Women's accessories",
+      "sock": "Socks"
+    },
+    "female": {
+      "paragraph1": "Discover a collection of over 20 floral dresses with graceful, feminine designs. Bright floral prints and soft fabrics bring charm and comfort for every occasion. Shine with natural beauty and elegant style!",
+      "paragraph2": "From casual strolls to elegant parties, every dress is carefully crafted with attention to the smallest detail. Vibrant floral prints not only highlight your personal style but also feel fresh and full of life. Soft, lightweight fabrics hug the body gently, so you can shine with confidence and move with ease.",
+      "paragraph3": "Let this floral dress collection be your ideal companion as you discover your natural beauty. Shine and express your unique charm with elegant, feminine designs!",
+      "sleepwear": "Sleepwear"
+    },
+    "male": {
+      "title": "MEN'S COLLECTION"
+    }
+  },
+  "comment": {
+    "title": "CUSTOMER REVIEWS",
+    "customer": "Customer"
+  },
+  "review": {
+    "addTitle": "Add a review",
+    "chooseImage": "Choose image",
+    "contentPlaceholder": "Write your review",
+    "invalidImage": "Please choose a valid image file",
+    "ratingRequired": "Please select a rating from 1 to 5 stars",
+    "contentRequired": "Please enter your review",
+    "submitSuccess": "Your review has been submitted!",
+    "submitError": "Something went wrong while submitting your review. Please try again!"
+  },
+  "error": {
+    "system": "System error",
+    "notFound": "Product not found",
+    "connection": "Something went wrong, please check your connection!",
+    "loginRequired": "You need to log in to do this",
+    "sessionExpired": "Your session has expired, please log in again"
+  },
+  "detail": {
+    "tabInfo": "Product information",
+    "tabPolicy": "Return policy",
+    "tabReviews": "Product reviews",
+    "productCode": "Product code",
+    "noReviews": "No reviews yet",
+    "writeReview": "Write a review",
+    "reviewCount_one": "review",
+    "reviewCount_other": "reviews",
+    "reviewImageAlt": "Review image",
+    "removedFromWishlist": "Removed from your wishlist",
+    "addedToWishlist": "Added to your wishlist",
+    "addToCartSuccess": "Product added to cart",
+    "addToCartError": "Couldn't add the product to your cart",
+    "selectVariant": "Please select a product option",
+    "variantNotFound": "Product variant not found",
+    "stock": "In stock: {{stock}}",
+    "quantity": "Quantity",
+    "searchSimilar": "Find similar products",
+    "addToCart": "Add to cart",
+    "buyNow": "Buy now",
+    "outOfStock": "Out of stock"
+  },
+  "policy": {
+    "returnTitle": "Returns",
+    "returnText": "You can exchange or return products within 14 days of delivery. Items must be unused, with all tags, labels and original packaging intact.",
+    "warrantyTitle": "Warranty",
+    "warrantyText": "Products carry a 12-month warranty against manufacturing defects. Damage caused by the user is not covered.",
+    "shippingTitle": "Shipping",
+    "shippingText": "We deliver nationwide. Free shipping on orders over {{amount}}. Estimated delivery is 2-5 business days depending on your area.",
+    "supportTitle": "Customer support",
+    "supportText": "Please contact our hotline 1900 1234 or email support@shop.com.vn for the fastest support.",
+    "promotionTitle": "Promotions & gifts",
+    "promotionText": "Promotions and free gifts only apply while the campaign is running and cannot be combined with other discounts.",
+    "noteTitle": "Important note",
+    "noteText": "Heavily discounted, outlet or special-promotion items may not be eligible for return. Please read the conditions carefully before buying."
+  },
+  "categoryTile": {
+    "womenTops": "Women's tops",
+    "dresses": "Dresses",
+    "menTops": "Men's tops",
+    "shirts": "Shirts",
+    "pants": "Pants",
+    "jackets": "Jackets",
+    "footwear": "Footwear",
+    "accessories": "Accessories"
+  },
+  "benefit": {
+    "nationwideTitle": "Nationwide delivery",
+    "nationwideDesc": "Cash on delivery (COD)",
+    "freeShippingTitle": "Free shipping",
+    "byPolicy": "Terms apply",
+    "returnTitle": "7-day returns",
+    "returnDesc": "From the delivery date",
+    "supportTitle": "24/7 support"
+  },
+  "discounted": {
+    "title": "Special offers"
+  },
+  "item": {
+    "sold_one": "Sold: {{count}}",
+    "sold_other": "Sold: {{count}}"
+  },
+  "filter": {
+    "categories": "Product categories",
+    "priceRange": "Price range",
+    "priceUnder": "Under {{amount}}",
+    "priceBetween": "{{min}} - {{max}}",
+    "priceOver": "Over {{amount}}"
+  },
+  "list": {
+    "allProducts": "All products",
+    "sortBy": "Sort by",
+    "sortDefault": "Default",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "sortNewest": "Newest",
+    "sortOldest": "Oldest",
+    "empty": "No matching products.",
+    "unknownCategory": "Unknown"
+  },
+  "suggested": {
+    "title": "RECOMMENDED PRODUCTS",
+    "new": "New arrivals",
+    "bestPrice": "Best prices",
+    "top": "Most searched"
+  },
+  "breadcrumb": {
+    "home": "Home"
+  },
+  "voucher": {
+    "title": "JUST FOR YOU"
+  },
+  "search": {
+    "similarProducts": "Similar products",
+    "resultCount_one": "{{count}} result found",
+    "resultCount_other": "{{count}} results found",
+    "titleKeyword": "Search: \"{{keyword}}\""
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "empty": "Your wishlist is empty. Start adding some favorites!"
+  },
+  "option": {
+    "color": "Colour",
+    "size": "Size",
+    "material": "Material"
+  }
+}

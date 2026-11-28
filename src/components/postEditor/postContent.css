@@ -1,0 +1,359 @@
+/*
+ * Kiểu hiển thị nội dung bài viết, dùng CHUNG cho editor (admin) và trang đọc bài (blog)
+ * để bài soạn thế nào thì hiển thị đúng như vậy.
+ * Tailwind preflight đã reset heading/list nên cần khai báo lại ở đây.
+ */
+.post-content {
+  color: #374151;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-wrap: break-word;
+}
+
+.post-content::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.post-content > * + * {
+  margin-top: 0.9em;
+}
+
+.post-content p {
+  min-height: 1em;
+}
+
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  color: #111827;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+  scroll-margin-top: 96px;
+}
+
+.post-content h2 { font-size: 1.6rem; }
+.post-content h3 { font-size: 1.3rem; }
+.post-content h4 { font-size: 1.1rem; }
+
+.post-content a {
+  color: #ea580c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.post-content ul,
+.post-content ol {
+  padding-left: 1.5em;
+}
+
+.post-content ul { list-style: disc; }
+.post-content ol { list-style: decimal; }
+.post-content li > p { margin: 0; }
+.post-content li + li { margin-top: 0.25em; }
+
+.post-content blockquote {
+  border-left: 4px solid #fb923c;
+  background: #fff7ed;
+  padding: 0.75em 1em;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+  color: #4b5563;
+}
+
+.post-content code {
+  background: #f3f4f6;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+
+.post-content pre {
+  background: #1f2937;
+  color: #f9fafb;
+  border-radius: 0.5rem;
+  padding: 1em;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+
+.post-content pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.post-content hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 2em 0;
+  clear: both;
+}
+
+.post-content mark {
+  border-radius: 3px;
+  padding: 0 0.15em;
+}
+
+/* ---------- Bảng ---------- */
+.post-content table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  overflow: hidden;
+  clear: both;
+}
+
+.post-content th,
+.post-content td {
+  border: 1px solid #d1d5db;
+  padding: 0.45em 0.6em;
+  vertical-align: top;
+  position: relative;
+}
+
+.post-content th {
+  background: #f9fafb;
+  font-weight: 600;
+  text-align: left;
+}
+
+.post-content td > p,
+.post-content th > p {
+  margin: 0;
+}
+
+/* ---------- Ảnh: căn trái/phải (chữ bao quanh), giữa ---------- */
+.post-content figure {
+  margin: 0.5em auto 1em;
+  max-width: 100%;
+}
+
+.post-content figure[data-align="left"] {
+  float: left;
+  margin: 0.35em 1.5em 0.75em 0;
+}
+
+.post-content figure[data-align="right"] {
+  float: right;
+  margin: 0.35em 0 0.75em 1.5em;
+}
+
+.post-content figure[data-align="center"] {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-content figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.post-content figcaption {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.4em;
+  font-style: italic;
+}
+
+/* Ảnh chèn trực tiếp (không có figure) */
+.post-content > img,
+.post-content p img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+/* ---------- Video YouTube ---------- */
+.post-content div[data-youtube-video] {
+  clear: both;
+}
+
+.post-content div[data-youtube-video] iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+/* ---------- Tệp đính kèm ---------- */
+.post-content div[data-type="file-attachment"] {
+  clear: both;
+}
+
+.post-content div[data-type="file-attachment"] > a,
+.post-content .file-attachment-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #9a3412;
+  text-decoration: none;
+  font-weight: 500;
+  max-width: 520px;
+}
+
+.post-content div[data-type="file-attachment"] > a::before {
+  content: "📎";
+  font-size: 1.25rem;
+}
+
+.post-content .file-attachment-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-content .file-attachment-size {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #c2410c;
+}
+
+/* Trên điện thoại: bỏ float để ảnh không bị bóp nhỏ */
+@media (max-width: 640px) {
+  .post-content figure[data-align="left"],
+  .post-content figure[data-align="right"] {
+    float: none;
+    width: 100% !important;
+    margin: 0.5em 0 1em;
+  }
+}
+
+/* =================== Chỉ dùng trong editor =================== */
+.post-editor .ProseMirror {
+  outline: none;
+  min-height: 480px;
+  padding: 1.5rem 2rem 4rem;
+}
+
+.post-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.post-editor .ProseMirror-selectednode > .file-attachment-card,
+.post-editor .ProseMirror-selectednode > div[data-youtube-video] {
+  outline: 3px solid #fb923c;
+  outline-offset: 2px;
+}
+
+.post-editor .tableWrapper {
+  overflow-x: auto;
+}
+
+.post-editor .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(251, 146, 60, 0.15);
+  pointer-events: none;
+}
+
+.post-editor .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #fb923c;
+  pointer-events: none;
+}
+
+.post-editor.resize-cursor {
+  cursor: col-resize;
+}
+
+.post-editor figure.post-figure {
+  position: relative;
+}
+
+.post-editor figure.post-figure.is-selected img {
+  outline: 3px solid #fb923c;
+  outline-offset: 2px;
+}
+
+.post-editor .figure-resize-handle {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fb923c;
+  border: 2px solid #fff;
+  cursor: nwse-resize;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.post-editor .figure-toolbar {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #111827;
+  color: #fff;
+  border-radius: 0.5rem;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.post-editor .figure-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 0.375rem;
+  font-size: 12px;
+}
+
+.post-editor .figure-toolbar button:hover,
+.post-editor .figure-toolbar button.is-active {
+  background: #374151;
+}
+
+.post-editor .figure-toolbar .divider {
+  width: 1px;
+  height: 18px;
+  background: #4b5563;
+  margin: 0 4px;
+}
+
+.post-editor .figure-drag-handle {
+  cursor: grab;
+}
+
+.post-editor .figure-caption-input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4em;
+  border: 1px dashed #d1d5db;
+  border-radius: 0.375rem;
+  padding: 0.25em 0.5em;
+  text-align: center;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: #4b5563;
+  background: #fff;
+}

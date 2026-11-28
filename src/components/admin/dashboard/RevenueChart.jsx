@@ -2,8 +2,11 @@
 import React from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, CartesianGrid } from "recharts";
 import { DollarSign, TrendingUp } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { formatCurrency, formatNumber } from "@/i18n/format";
 
 const RevenueChart = ({ revenueByTime }) => {
+  const { t } = useTranslation("dashboard");
   const { totalRevenue = 0, monthlyRevenues = [], currentMonthKpi = {} } = revenueByTime || {};
 
   // Parse BigDecimal thành number
@@ -20,17 +23,17 @@ const RevenueChart = ({ revenueByTime }) => {
   }));
 
   const customTooltipFormatter = (value, name, props) => {
-    if (props.dataKey === 'revenue' || name === 'Doanh thu') {
-      return [`${value.toLocaleString("vi-VN")} VNĐ`, "Doanh thu"];
-    } else if (props.dataKey === 'orderCount' || name === 'Số đơn') {
-      return [`${value.toLocaleString("vi-VN")}`, "Số đơn"];
+    if (props.dataKey === 'revenue' || name === t("table.revenue")) {
+      return [formatCurrency(value), t("table.revenue")];
+    } else if (props.dataKey === 'orderCount' || name === t("table.orders")) {
+      return [formatNumber(value), t("table.orders")];
     }
     return [value, name];
   };
 
   return (
     <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Doanh thu theo thời gian</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-4">{t("revenue.title")}</h3>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <DollarSign className="h-5 w-5 text-gray-400" />
@@ -42,12 +45,12 @@ const RevenueChart = ({ revenueByTime }) => {
       <div className="mb-6 p-4 bg-blue-50 rounded-lg">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <p className="text-sm text-gray-600">Tổng doanh thu</p>
-            <p className="text-xl font-bold text-gray-900">{totalRev.toLocaleString("vi-VN")} VNĐ</p>
+            <p className="text-sm text-gray-600">{t("revenue.total")}</p>
+            <p className="text-xl font-bold text-gray-900">{formatCurrency(totalRev)}</p>
           </div>
           <div>
-            <p className="text-sm text-gray-600">Tháng hiện tại ({currentPeriod})</p>
-            <p className="text-xl font-bold text-green-600">{currentRev.toLocaleString("vi-VN")} VNĐ ({currentOrders} đơn)</p>
+            <p className="text-sm text-gray-600">{t("revenue.currentMonth", { period: currentPeriod })}</p>
+            <p className="text-xl font-bold text-green-600">{t("revenue.currentValue", { amount: formatCurrency(currentRev), count: currentOrders })}</p>
           </div>
         </div>
       </div>
@@ -60,7 +63,7 @@ const RevenueChart = ({ revenueByTime }) => {
           
           <YAxis 
             yAxisId="left" 
-            tickFormatter={(value) => `${value.toLocaleString("vi-VN")} VNĐ`}
+            tickFormatter={(value) => formatCurrency(value)}
             stroke="#0088FE"
           />
           
@@ -68,21 +71,21 @@ const RevenueChart = ({ revenueByTime }) => {
             yAxisId="right" 
             orientation="right" 
             stroke="#FF8042"
-            tickFormatter={(value) => value.toLocaleString("vi-VN")}
+            tickFormatter={(value) => formatNumber(value)}
           />
           
           <Tooltip 
             formatter={customTooltipFormatter}
-            labelFormatter={(label) => `Tháng: ${label}`}
+            labelFormatter={(label) => t("revenue.monthLabel", { label })}
           />
           <Legend />
-          <Line type="monotone" dataKey="revenue" stroke="#0088FE" name="Doanh thu" yAxisId="left" />
-          <Line type="monotone" dataKey="orderCount" stroke="#FF8042" name="Số đơn" yAxisId="right" />
+          <Line type="monotone" dataKey="revenue" stroke="#0088FE" name={t("table.revenue")} yAxisId="left" />
+          <Line type="monotone" dataKey="orderCount" stroke="#FF8042" name={t("table.orders")} yAxisId="right" />
         </LineChart>
       </ResponsiveContainer>
 
       {chartData.length === 0 && (
-        <p className="text-center text-gray-500 mt-4">Không có dữ liệu doanh thu</p>
+        <p className="text-center text-gray-500 mt-4">{t("revenue.noData")}</p>
       )}
     </div>
   );

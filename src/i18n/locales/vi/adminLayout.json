@@ -1,0 +1,11 @@
+{
+  "sidebar": {
+    "dashboard": "Thống kê",
+    "accounts": "Quản lý tài khoản",
+    "categories": "Quản lý danh mục",
+    "products": "Quản lý sản phẩm",
+    "inventory": "Quản lý kho",
+    "orders": "Quản lý đơn hàng",
+    "posts": "Quản lý bài viết"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "accounts": "Accounts",
+    "categories": "Categories",
+    "products": "Products",
+    "inventory": "Inventory",
+    "orders": "Orders",
+    "posts": "Posts"
+  }
+}

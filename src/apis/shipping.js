@@ -1,5 +1,6 @@
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate } from "@/utils/axios/axiosInstance";
+import { t } from "@/i18n/format";
 
 export const getOrderRoute = async (orderId, originLat, originLng, vehicle = "car") => {
   try {
@@ -15,6 +16,6 @@ export const getOrderRoute = async (orderId, originLat, originLng, vehicle = "ca
     return response.data;
   } catch (error) {
     console.error("Lỗi ở lấy route đơn hàng:", error);
-    throw new Error("Lấy route không thành công");
+    throw new Error(t("shopApi:shipping.routeFailed"));
   }
 };

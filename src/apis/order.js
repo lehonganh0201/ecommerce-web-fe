@@ -1,5 +1,6 @@
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate } from "@/utils/axios/axiosInstance";
+import { t } from "@/i18n/format";
 
 export const createdOrder = async (data) => {
   try {
@@ -11,7 +12,7 @@ export const createdOrder = async (data) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi ở đặt hàng:", error);
-    throw new Error("Đặt hàng không thành công");
+    throw new Error(t("shopApi:order.createFailed"));
   }
 };
 
@@ -35,7 +36,7 @@ export const getOrderByOrderType = async (orderType, paginationParams = {}) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi ở lấy đơn hàng:", error);
-    throw new Error("Lấy đơn hàng không thành công");
+    throw new Error(t("shopApi:order.fetchFailed"));
   }
 };
 
@@ -49,7 +50,7 @@ export const getConfirmedOrder = async (params) => {
     return response.data;
   } catch (error) {
     console.log("Error fetching confirmed orders:", error);
-    throw new Error("Lấy đơn hàng đã xác nhận không thành công");
+    throw new Error(t("shopApi:order.fetchConfirmedFailed"));
   }
 };
 
@@ -62,7 +63,7 @@ export const getReferenceOrder = async (reference) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi ở lấy đơn hàng theo mã tham chiếu:", error);
-    throw new Error("Lấy đơn hàng theo mã tham chiếu không thành công");
+    throw new Error(t("shopApi:order.fetchByReferenceFailed"));
   }
 };
 
@@ -97,7 +98,7 @@ export const getOrders = async (data) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi ở lấy đơn hàng:", error);
-    throw new Error("Lấy đơn hàng không thành công");
+    throw new Error(t("shopApi:order.fetchFailed"));
   }
 };
 
@@ -110,53 +111,35 @@ export const updateStatus = async (data) => {
     });
   } catch (error) {
     console.error("Lỗi ở cập nhật trạng thái:", error);
-    throw new Error("Cập nhật trạng thái không thành công");
+    throw new Error(t("shopApi:order.updateStatusFailed"));
   }
 };
 
+// Nhãn/mô tả trạng thái dịch qua getter để luôn theo ngôn ngữ hiện tại
+const orderStatus = (key, color, filterKey) => ({
+  get label() {
+    return t(`order:status.${key}`);
+  },
+  get description() {
+    return t(`order:statusDescription.${key}`);
+  },
+  color,
+  filterKey,
+});
+
 export const ORDER_STATUS_MAP = {
-  PENDING: {
-    label: "Chờ xác nhận",
-    description: "Đơn hàng mới được đặt, đang chờ xác nhận hoặc xử lý ban đầu (ví dụ: chờ thanh toán hoặc kiểm tra thông tin). Đây là trạng thái khởi đầu.",
-    color: "bg-yellow-500 text-white", // Màu vàng cho chờ đợi
-    filterKey: "PENDING", // Dùng cho filter UI
-  },
-  PROCESSING: {
-    label: "Đang xử lý",
-    description: "Đơn hàng đang được xử lý nội bộ, như kiểm tra kho hàng, chuẩn bị đóng gói, hoặc xác nhận thanh toán. Chưa sẵn sàng giao.",
-    color: "bg-blue-500 text-white", // Màu xanh dương cho xử lý
-    filterKey: "PROCESSING",
-  },
-  SHIPPED: {
-    label: "Đã gửi hàng",
-    description: "Đơn hàng đã được đóng gói và gửi đi (shipped), đang trên đường vận chuyển đến khách hàng. Có thể kèm theo mã theo dõi.",
-    color: "bg-green-500 text-white", // Màu xanh lá cho đang giao
-    filterKey: "SHIPPED",
-  },
-  DELIVERED: {
-    label: "Đã giao",
-    description: "Đơn hàng đã được giao thành công đến tay khách hàng. Quy trình hoàn tất, có thể chuyển sang theo dõi đánh giá hoặc hoàn tiền nếu cần.",
-    color: "bg-green-700 text-white", // Màu xanh đậm cho hoàn tất
-    filterKey: "SHIPPED", // Group vào "Đã giao hàng" trong filter
-  },
-  PENDING_ASSIGNMENT: {
-    label: "Chờ phân công",
-    description: "Đơn hàng đang chờ phân công (assignment), thường dùng trong hệ thống giao hàng (ví dụ: chờ gán tài xế, kho hàng hoặc nhân viên xử lý). Đây là trạng thái trung gian giữa xử lý và giao.",
-    color: "bg-orange-500 text-white", // Màu cam cho chờ phân công
-    filterKey: "PENDING", // Group vào "Đang giao hàng" hoặc riêng nếu cần
-  },
-  CANCELLED: {
-    label: "Đã hủy",
-    description: "Đơn hàng bị hủy, có thể do khách hàng yêu cầu, hết hàng, lỗi thanh toán hoặc lý do khác. Không tiếp tục xử lý.",
-    color: "bg-red-500 text-white", // Màu đỏ cho hủy
-    filterKey: "CANCELED",
-  },
+  PENDING: orderStatus("pending", "bg-yellow-500 text-white", "PENDING"), // Màu vàng cho chờ đợi; filterKey dùng cho filter UI
+  PROCESSING: orderStatus("processing", "bg-blue-500 text-white", "PROCESSING"), // Màu xanh dương cho xử lý
+  SHIPPED: orderStatus("shipped", "bg-green-500 text-white", "SHIPPED"), // Màu xanh lá cho đang giao
+  DELIVERED: orderStatus("delivered", "bg-green-700 text-white", "SHIPPED"), // Màu xanh đậm cho hoàn tất; group vào "Đã giao hàng" trong filter
+  PENDING_ASSIGNMENT: orderStatus("pendingAssignment", "bg-orange-500 text-white", "PENDING"), // Màu cam cho chờ phân công
+  CANCELLED: orderStatus("cancelled", "bg-red-500 text-white", "CANCELED"), // Màu đỏ cho hủy
 };
 
 export const getOrderStatusInfo = (status) => {
   return ORDER_STATUS_MAP[status] || {
-    label: "Không xác định",
-    description: "Trạng thái đơn hàng không hợp lệ.",
+    label: t("order:status.unknown"),
+    description: t("order:statusDescription.unknown"),
     color: "bg-gray-500 text-white",
   };
 };

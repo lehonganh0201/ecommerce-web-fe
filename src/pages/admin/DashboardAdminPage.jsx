@@ -1,6 +1,7 @@
 // src/pages/admin/DashboardAdminPage.jsx
 import React, { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 import LayoutAdmin from "./LayoutAdmin";
 import HeaderAdmin from "@/components/admin/HeaderAdmin";
 import { motion } from "framer-motion";
@@ -20,6 +21,7 @@ import AverageCartStatsCard from "@/components/admin/dashboard/AverageCartStatsC
 import ConversionRateCard from "@/components/admin/dashboard/ConversionRateCard";
 import OrdersByRegionChart from "@/components/admin/dashboard/OrdersByRegionChart";
 import RatingStatsChart from "@/components/admin/dashboard/RatingStatsChart";
+import PostStatsSection from "@/components/admin/dashboard/PostStatsSection";
 import {
     getUsersByRole,
     getDemographics,
@@ -38,6 +40,7 @@ import {
 } from "@/apis/stats";
 
 const DashboardAdminPage = () => {
+    const { t } = useTranslation("dashboard");
     const [statsData, setStatsData] = useState({
         usersByRole: null,
         demographics: null,
@@ -114,7 +117,7 @@ const DashboardAdminPage = () => {
                 // topAttributes: topAttributesRes.data,
             });
         } catch (err) {
-            toast.error(`Lỗi khi tải dữ liệu dashboard: ${err.message}`);
+            toast.error(t("page.loadError", { message: err.message }));
             console.error(err);
         } finally {
             setLoading(false);
@@ -136,7 +139,7 @@ const DashboardAdminPage = () => {
                     <HeaderAdmin title={"Dashboard"} />
                     <main className="max-w-7xl mx-auto py-6 px-4 lg:px-8">
                         <div className="flex justify-center items-center h-64">
-                            <div className="text-lg text-gray-500">Đang tải dữ liệu...</div>
+                            <div className="text-lg text-gray-500">{t("page.loading")}</div>
                         </div>
                     </main>
                 </div>
@@ -163,7 +166,7 @@ const DashboardAdminPage = () => {
 
                         {/* SECTION 1: OVERVIEW - StatsCards RIÊNG full-width (không chen grid khác) */}
                         <section className="mb-8">
-                            <h2 className="text-xl font-semibold text-gray-900 mb-4">Tổng quan</h2>
+                            <h2 className="text-xl font-semibold text-gray-900 mb-4">{t("page.overview")}</h2>
                             <div className="w-full">  {/* FIX: Force full width cho StatsCards */}
                                 <StatsCards statsData={statsData} />
                             </div>
@@ -171,7 +174,7 @@ const DashboardAdminPage = () => {
 
                         {/* SECTION 2: FINANCIAL CARDS - Inventory & AverageCart (2 col riêng, không chen StatsCards) */}
                         <section className="mb-8">
-                            <h2 className="text-xl font-semibold text-gray-900 mb-4">Kho hàng & Giỏ hàng</h2>
+                            <h2 className="text-xl font-semibold text-gray-900 mb-4">{t("page.inventoryCart")}</h2>
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">  {/* 2 col cân bằng */}
                                 <InventoryStatsCard inventoryStats={statsData.inventoryStats} />
                                 <AverageCartStatsCard averageCartStats={statsData.averageCartStats} />
@@ -180,7 +183,7 @@ const DashboardAdminPage = () => {
 
                         {/* SECTION 3: FINANCIAL CHARTS - Revenue & Conversion (2 col) */}
                         <section className="mb-8">
-                            <h2 className="text-xl font-semibold text-gray-900 mb-4">Tài chính & Chuyển đổi</h2>
+                            <h2 className="text-xl font-semibold text-gray-900 mb-4">{t("page.financeConversion")}</h2>
                             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                                 <RevenueChart revenueByTime={statsData.revenueByTime} />
                                 <ConversionRateCard conversionRate={statsData.conversionRate} />
@@ -189,7 +192,7 @@ const DashboardAdminPage = () => {
 
                         {/* SECTION 4: USER - 3 charts (3 col) */}
                         <section className="mb-8">
-                            <h2 className="text-xl font-semibold text-gray-900 mb-4">Người dùng</h2>
+                            <h2 className="text-xl font-semibold text-gray-900 mb-4">{t("page.users")}</h2>
                             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
                                 <UserDemographicsChart demographics={statsData.demographics} />
                                 <RoleStatsChart usersByRole={statsData.usersByRole} />
@@ -199,7 +202,7 @@ const DashboardAdminPage = () => {
 
                         {/* SECTION 5: PRODUCT - 3 charts (3 col) */}
                         <section className="mb-8">
-                            <h2 className="text-xl font-semibold text-gray-900 mb-4">Sản phẩm</h2>
+                            <h2 className="text-xl font-semibold text-gray-900 mb-4">{t("page.products")}</h2>
                             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                                 <ProductCategoryChart productsByCategory={statsData.productsByCategory} />
                                 {/* <TopAttributesChart topAttributes={statsData.topAttributes} /> */}
@@ -209,7 +212,7 @@ const DashboardAdminPage = () => {
 
                         {/* SECTION 6: SALES & INSIGHTS - 3 charts (3 col) */}
                         <section className="mb-8">
-                            <h2 className="text-xl font-semibold text-gray-900 mb-4">Bán hàng & Đánh giá</h2>
+                            <h2 className="text-xl font-semibold text-gray-900 mb-4">{t("page.salesRatings")}</h2>
                             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
                                 <PaymentMethodChart paymentByMethod={statsData.paymentByMethod} />
                                 <OrdersByRegionChart ordersByRegion={statsData.ordersByRegion} />
@@ -217,9 +220,15 @@ const DashboardAdminPage = () => {
                             </div>
                         </section>
 
+                        {/* SECTION: BÀI VIẾT - tự tải dữ liệu riêng để lỗi không ảnh hưởng các phần khác */}
+                        <section className="mb-8">
+                            <h2 className="text-xl font-semibold text-gray-900 mb-4">{t("page.posts")}</h2>
+                            <PostStatsSection dateRange={dateRange} />
+                        </section>
+
                         {/* SECTION 7: DETAILED - BestSellerTable (full width) */}
                         <section className="mb-8">
-                            <h2 className="text-xl font-semibold text-gray-900 mb-4">Sản phẩm bán chạy chi tiết</h2>
+                            <h2 className="text-xl font-semibold text-gray-900 mb-4">{t("page.bestSellerDetail")}</h2>
                             <div className="grid grid-cols-1 gap-6">
                                 <BestSellerTable bestSellingVariants={statsData.bestSellingVariants} />
                             </div>

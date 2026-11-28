@@ -1,6 +1,7 @@
 // src/apis/warehouse.js
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate } from "@/utils/axios/axiosInstance";
+import { t } from "@/i18n/format";
 
 export const getAllWarehouses = async (params = {}) => {
   try {
@@ -12,7 +13,7 @@ export const getAllWarehouses = async (params = {}) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi lấy danh sách kho:", error);
-    throw new Error("Lấy danh sách kho không thành công");
+    throw new Error(t("api:warehouse.fetchListFailed"));
   }
 };
 
@@ -25,7 +26,7 @@ export const getWarehouseById = async (warehouseId) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi lấy thông tin kho:", error);
-    throw new Error("Lấy thông tin kho không thành công");
+    throw new Error(t("api:warehouse.fetchFailed"));
   }
 };
 
@@ -39,7 +40,7 @@ export const getOrdersInWarehouse = async (warehouseId, params = {}) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi lấy đơn hàng trong kho:", error);
-    throw new Error("Lấy đơn hàng trong kho không thành công");
+    throw new Error(t("api:warehouse.fetchOrdersFailed"));
   }
 };
 
@@ -53,7 +54,7 @@ export const createWarehouse = async (warehouseData) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi tạo kho:", error);
-    throw new Error("Tạo kho không thành công");
+    throw new Error(t("api:warehouse.createFailed"));
   }
 };
 
@@ -67,7 +68,7 @@ export const updateWarehouse = async (warehouseId, warehouseData) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi cập nhật kho:", error);
-    throw new Error("Cập nhật kho không thành công");
+    throw new Error(t("api:warehouse.updateFailed"));
   }
 };
 
@@ -80,6 +81,6 @@ export const deleteWarehouse = async (warehouseId) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi xóa kho:", error);
-    throw new Error("Xóa kho không thành công");
+    throw new Error(t("api:warehouse.deleteFailed"));
   }
 };

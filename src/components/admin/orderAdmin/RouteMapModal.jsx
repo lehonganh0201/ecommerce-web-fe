@@ -6,6 +6,7 @@ import L from "leaflet";
 import { X } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { getOrderRoute } from "@/apis/shipping";
+import { useTranslation } from "react-i18next";
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -15,6 +16,7 @@ L.Icon.Default.mergeOptions({
 });
 
 const RouteMapModal = ({ isOpen, onClose, order, originLat, originLng, vehicle = "car" }) => {
+  const { t } = useTranslation("adminOrder");
   const [routeData, setRouteData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -45,7 +47,7 @@ const RouteMapModal = ({ isOpen, onClose, order, originLat, originLng, vehicle =
 
   const startWatchingPosition = () => {
     if (!navigator.geolocation) {
-      toast.error("Trình duyệt không hỗ trợ GPS!");
+      toast.error(t("gps.notSupported"));
       return;
     }
 
@@ -64,21 +66,21 @@ const RouteMapModal = ({ isOpen, onClose, order, originLat, originLng, vehicle =
         }
       },
       (err) => {
-        let message = "Lỗi theo dõi GPS: ";
+        let reason;
         switch (err.code) {
           case err.PERMISSION_DENIED:
-            message += "User từ chối quyền truy cập vị trí";
+            reason = t("gps.permissionDenied");
             break;
           case err.POSITION_UNAVAILABLE:
-            message += "Vị trí không khả dụng (GPS tắt?)";
+            reason = t("gps.unavailable");
             break;
           case err.TIMEOUT:
-            message += "Timeout lấy vị trí";
+            reason = t("gps.timeout");
             break;
           default:
-            message += err.message;
+            reason = err.message;
         }
-        toast.error(message);
+        toast.error(t("gps.trackError", { reason }));
       },
       {
         enableHighAccuracy: true,
@@ -88,7 +90,7 @@ const RouteMapModal = ({ isOpen, onClose, order, originLat, originLng, vehicle =
     );
 
     setWatchId(id);
-    toast.success("Bắt đầu theo dõi vị trí realtime!");
+    toast.success(t("gps.trackingStarted"));
   };
 
   const fetchRoute = async (lat = originLat, lng = originLng) => {
@@ -99,7 +101,7 @@ const RouteMapModal = ({ isOpen, onClose, order, originLat, originLng, vehicle =
       setRouteData(data.data);
     } catch (err) {
       setError(err.message);
-      toast.error(`Lỗi gọi Route API: ${err.message}`);
+      toast.error(t("route.apiError", { message: err.message }));
     } finally {
       setLoading(false);
     }
@@ -168,7 +170,7 @@ const RouteMapModal = ({ isOpen, onClose, order, originLat, originLng, vehicle =
     if (loading) {
       return (
         <div className="flex items-center justify-center h-96 bg-gray-100">
-          <div className="text-lg">Đang tải route...</div>
+          <div className="text-lg">{t("route.loading")}</div>
         </div>
       );
     }
@@ -176,7 +178,7 @@ const RouteMapModal = ({ isOpen, onClose, order, originLat, originLng, vehicle =
     if (error || !routeData?.paths?.length) {
       return (
         <div className="flex items-center justify-center h-96 bg-red-50 border border-red-200">
-          <div className="text-red-600">Lỗi: {error || "Không có đường đi"}</div>
+          <div className="text-red-600">{t("route.error", { message: error || t("route.noRoute") })}</div>
         </div>
       );
     }
@@ -203,22 +205,22 @@ const RouteMapModal = ({ isOpen, onClose, order, originLat, originLng, vehicle =
             <Polyline positions={latLngs} color="#1E90FF" weight={5} />
           )}
           <Marker position={currentPosition}>
-            <Popup>🚀 Vị trí shipper hiện tại</Popup>
+            <Popup>{t("route.shipperPosition")}</Popup>
           </Marker>
           {latLngs.length > 0 && (
             <Marker position={latLngs[latLngs.length - 1]}>
-              <Popup>📦 Địa chỉ giao hàng</Popup>
+              <Popup>{t("route.deliveryAddress")}</Popup>
             </Marker>
           )}
         </MapContainer>
         <div className="mt-4 p-4 bg-blue-50 rounded-lg">
-          <h4 className="font-bold mb-2">📍 Hướng dẫn:</h4>
-          <p>Khoảng cách ước tính: {Math.round(path.distance)}m</p>
-          <p>Thời gian ước tính: {Math.round(path.time / 60000)} phút</p>
+          <h4 className="font-bold mb-2">{t("route.guide")}</h4>
+          <p>{t("route.distance", { distance: Math.round(path.distance) })}</p>
+          <p>{t("route.duration", { minutes: Math.round(path.time / 60000) })}</p>
           <ol className="mt-2 list-decimal pl-4 space-y-1 text-sm">
             {path.instructions?.map((inst, idx) => (
               <li key={idx}>
-                {inst.text} ({Math.round(inst.distance)}m, {inst.street_name}, {inst.time ? `${Math.round(inst.time / 60000)} phút` : "n/a"})
+                {inst.text} ({Math.round(inst.distance)}m, {inst.street_name}, {inst.time ? t("route.minutes", { minutes: Math.round(inst.time / 60000) }) : "n/a"})
               </li>
             ))}
           </ol>
@@ -231,7 +233,7 @@ const RouteMapModal = ({ isOpen, onClose, order, originLat, originLng, vehicle =
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center p-4 border-b">
-          <h2 className="text-xl font-bold">Theo dõi giao hàng realtime - Order {order.orderCode}</h2>
+          <h2 className="text-xl font-bold">{t("route.title", { code: order.orderCode })}</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
             <X className="h-5 w-5" />
           </button>

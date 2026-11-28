@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Layout from "../../components/commons/layout/Layout";
 import { FaChevronRight } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { IoStorefront } from "react-icons/io5";
 import { HiMiniUserGroup } from "react-icons/hi2";
@@ -10,6 +11,7 @@ import { locationData } from "../../components/martket-system/dataLocation";
 import FilterLocation from "../../components/martket-system/FilterLocation";
 import MapContainer from "../../components/martket-system/MapContainer";
 const MarketSystemPage = () => {
+    const { t } = useTranslation("pages");
     const [selectedProvince, setSelectedProvince] = useState("");
     const [selectedDistrict, setSelectedDistrict] = useState("");
     const [districts, setDistricts] = useState([]);
@@ -110,14 +112,13 @@ const MarketSystemPage = () => {
                                 onClick={() => navigate("/")}
                                 className="cursor-pointer hover:text-amber-600 duration-200"
                             >
-                                Trang chủ
+                                {t("layout:menu.home")}
                             </span>
                             <FaChevronRight
                                 size={12}
                                 className="inline-block"
                             />
-                            <p className="font-bold text-amber-600">
-                                Hệ thống cửa hàng
+                            <p className="font-bold text-amber-600">$1{t("layout:menu.storeSystem")}
                             </p>
                         </div>
                         {/*  */}
@@ -131,8 +132,8 @@ const MarketSystemPage = () => {
                                         />
                                     </div>
                                     <div className="flex flex-col font-normal">
-                                        <span>Hệ thống 8 cửa hàng</span>
-                                        <span>Trên toàn quốc</span>
+                                        <span>{t("marketSystem.storeCount", { count: 8 })}</span>
+                                        <span>{t("marketSystem.nationwide")}</span>
                                     </div>
                                 </div>
                                 <div className="flex gap-3 items-center">
@@ -143,8 +144,8 @@ const MarketSystemPage = () => {
                                         />
                                     </div>
                                     <div className="flex flex-col font-normal">
-                                        <span>Hơn 100 nhân viên</span>
-                                        <span>Để phục vụ quý khách</span>
+                                        <span>{t("marketSystem.staffCount", { count: 100 })}</span>
+                                        <span>{t("marketSystem.serveYou")}</span>
                                     </div>
                                 </div>
                                 <div className="flex gap-3 items-center">
@@ -152,8 +153,8 @@ const MarketSystemPage = () => {
                                         <FaClock size={30} color="#ffffff" />
                                     </div>
                                     <div className="flex flex-col font-normal">
-                                        <span>Mở cửa 8-22h</span>
-                                        <span>cả CN & Lễ tết</span>
+                                        <span>{t("marketSystem.openingHours")}</span>
+                                        <span>{t("marketSystem.holidays")}</span>
                                     </div>
                                 </div>
                             </div>

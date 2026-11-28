@@ -2,8 +2,11 @@
 import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { getUsers, getProvinces, getDistricts, getWards } from "@/apis/user";
+import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }) => {
+  const { t } = useTranslation("adminWarehouse");
   const [formData, setFormData] = useState({
     name: "",
     phoneNumber: "",
@@ -200,7 +203,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.maxCapacity || isNaN(parseInt(formData.maxCapacity))) {
-      toast.error("Dung lượng phải là số hợp lệ");
+      toast.error(t("toast.invalidCapacity"));
       return;
     }
     const fullAddress = `${formData.street || ""}, ${formData.wardName || ""}, ${formData.districtName || ""}, ${formData.cityName || ""}`;
@@ -235,7 +238,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
       <div className="bg-white rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white p-6 border-b flex justify-between items-center">
           <h2 className="text-xl font-semibold text-gray-900">
-            {formType === "edit" ? "Sửa kho" : "Thêm kho"}
+            {formType === "edit" ? t("form.editTitle") : t("form.addTitle")}
           </h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
             <X className="h-6 w-6" />
@@ -243,7 +246,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
         </div>
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tên kho</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.name")}</label>
             <input
               type="text"
               value={formData.name}
@@ -253,7 +256,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Số điện thoại</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.phone")}</label>
             <input
               type="tel"
               value={formData.phoneNumber}
@@ -263,7 +266,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Đường</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.street")}</label>
             <input
               type="text"
               value={formData.street}
@@ -272,14 +275,14 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Thành phố</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.city")}</label>
             <select
               value={formData.cityCode || ""}  
               onChange={handleCityChange}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
               required
             >
-              <option value="">Chọn thành phố</option>
+              <option value="">{t("form.selectCity")}</option>
               {provinces.map((province) => (
                 <option key={province.code} value={province.code.toString()}>
                   {province.name}
@@ -288,7 +291,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Quận/Huyện</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.district")}</label>
             <select
               value={formData.districtCode || ""}
               onChange={handleDistrictChange}
@@ -296,7 +299,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 disabled:bg-gray-100"
               required
             >
-              <option value="">Chọn quận/huyện</option>
+              <option value="">{t("form.selectDistrict")}</option>
               {districts.map((district) => (
                 <option key={district.code} value={district.code.toString()}>
                   {district.name}
@@ -305,7 +308,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Phường/Xã</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.ward")}</label>
             <select
               value={formData.wardCode || ""}
               onChange={handleWardChange}
@@ -313,7 +316,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 disabled:bg-gray-100"
               required
             >
-              <option value="">Chọn phường/xã</option>
+              <option value="">{t("form.selectWard")}</option>
               {wards.map((ward) => (
                 <option key={ward.code} value={ward.code.toString()}>
                   {ward.name}
@@ -322,7 +325,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Dung lượng tối đa</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.maxCapacity")}</label>
             <input
               type="number"
               value={formData.maxCapacity}
@@ -334,27 +337,27 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.status")}</label>
             <select
               value={formData.status}
               onChange={(e) => setFormData({ ...formData, status: e.target.value })}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
               required
             >
-              <option value="OPEN">Mở</option>
-              <option value="CLOSED">Đóng</option>
-              <option value="UNDER_MAINTENANCE">Bảo trì</option>
+              <option value="OPEN">{t("status.OPEN")}</option>
+              <option value="CLOSED">{t("status.CLOSED")}</option>
+              <option value="UNDER_MAINTENANCE">{t("status.UNDER_MAINTENANCE")}</option>
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Quản lý</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.manager")}</label>
             <select
               value={formData.managerId}
               onChange={(e) => setFormData({ ...formData, managerId: e.target.value })}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
               required
             >
-              <option value="">Chọn quản lý</option>
+              <option value="">{t("form.selectManager")}</option>
               {managers.map((manager) => (
                 <option key={manager.id} value={manager.id}>
                   {manager.username} ({manager.email})
@@ -363,7 +366,7 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Mô tả</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("form.description")}</label>
             <textarea
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -377,13 +380,13 @@ const WarehouseFormModal = ({ isOpen, onClose, onSubmit, initialData, formType }
               onClick={onClose}
               className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
             >
-              Hủy
+              {t("common:action.cancel")}
             </button>
             <button
               type="submit"
               className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600"
             >
-              Lưu
+              {t("common:action.save")}
             </button>
           </div>
         </form>

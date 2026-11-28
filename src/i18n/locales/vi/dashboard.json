@@ -1,0 +1,198 @@
+{
+  "page": {
+    "loadError": "Lỗi khi tải dữ liệu dashboard: {{message}}",
+    "loading": "Đang tải dữ liệu...",
+    "overview": "Tổng quan",
+    "inventoryCart": "Kho hàng & Giỏ hàng",
+    "financeConversion": "Tài chính & Chuyển đổi",
+    "users": "Người dùng",
+    "products": "Sản phẩm",
+    "salesRatings": "Bán hàng & Đánh giá",
+    "posts": "Bài viết",
+    "bestSellerDetail": "Sản phẩm bán chạy chi tiết"
+  },
+  "apiError": {
+    "fetchFailed": "Lấy {{name}} không thành công",
+    "postStats": "Lấy thống kê bài viết không thành công"
+  },
+  "dateFilter": {
+    "applySuccess": "Áp dụng bộ lọc thời gian thành công!",
+    "refreshSuccess": "Làm mới dữ liệu thành công!",
+    "from": "Từ ngày:",
+    "to": "Đến ngày:",
+    "apply": "Áp dụng",
+    "refresh": "Làm mới"
+  },
+  "chart": {
+    "users_other": "{{count}} người",
+    "quantity": "Số lượng",
+    "dayMonthFormat": "DD/MM"
+  },
+  "table": {
+    "productName": "Tên sản phẩm",
+    "totalQuantity": "Tổng số lượng",
+    "totalValue": "Tổng giá trị",
+    "quantitySold": "Số lượng bán",
+    "revenue": "Doanh thu",
+    "percentage": "Tỷ lệ %",
+    "carts": "Số giỏ",
+    "orders": "Số đơn",
+    "stockQuantity": "Số lượng stock"
+  },
+  "summary": {
+    "totalUsers": "Tổng người dùng",
+    "totalOrders": "Tổng đơn hàng"
+  },
+  "retention": {
+    "title": "Giữ chân người dùng (Retention)",
+    "newUsers": "Người dùng mới",
+    "activeUsers": "Người dùng active",
+    "lockedUsers": "Người dùng locked",
+    "periodTotal": "Thời gian: {{period}} | Tổng: {{total}}",
+    "rate": "Tỷ lệ giữ chân",
+    "noData": "Không có dữ liệu retention"
+  },
+  "cart": {
+    "title": "Thống kê giỏ hàng trung bình",
+    "topVariants_other": "Top {{count}} variants phổ biến",
+    "avgPerCart": "Giá trung bình/giỏ",
+    "totalValue": "Tổng giá trị giỏ",
+    "totalCarts": "Tổng giỏ hàng",
+    "topVariantsInCart": "Top variants trong giỏ",
+    "noData": "Không có dữ liệu variants"
+  },
+  "bestSeller": {
+    "title": "Sản phẩm bán chạy nhất",
+    "topRevenue_other": "Tổng doanh thu top {{count}}",
+    "revenueShare": "Tỷ lệ % doanh thu",
+    "noData": "Không có dữ liệu bán chạy"
+  },
+  "conversion": {
+    "title": "Tỷ lệ chuyển đổi đơn hàng",
+    "convertedCarts": "Giỏ chuyển đổi thành công",
+    "successOrders": "Tổng đơn thành công",
+    "rate": "Tỷ lệ chuyển đổi",
+    "perUser": "Chi tiết theo user",
+    "noData": "Không có dữ liệu chuyển đổi"
+  },
+  "inventory": {
+    "title": "Thống kê kho hàng",
+    "summary": "Ngưỡng low stock: {{threshold}} | Tổng variants: {{total}}",
+    "outOfStockRate": "Tỷ lệ hết hàng",
+    "totalStock": "Tổng số lượng stock: {{total}}",
+    "lowStockTitle": "Sản phẩm low stock (dưới {{threshold}})",
+    "noData": "Không có sản phẩm low stock"
+  },
+  "region": {
+    "title": "Đơn hàng theo khu vực",
+    "summary": "Level: {{level}} | Tổng đơn: {{total}}",
+    "shareBy": "Tỷ lệ đơn hàng theo {{level}}",
+    "tooltipValue_other": "{{percent}}% ({{count}} đơn)",
+    "tooltipName": "Khu vực: {{name}}",
+    "details": "Chi tiết {{level}}",
+    "byCategory": "Phân loại theo category",
+    "none": "Không có",
+    "noData": "Không có dữ liệu khu vực"
+  },
+  "payment": {
+    "title": "Phương thức thanh toán",
+    "summary": "Tỷ lệ thành công theo phương thức (Tổng thành công: {{amount}})",
+    "successRate": "Tỷ lệ thành công (%)",
+    "tooltipValue": "{{percent}}% ({{success}} thành công / {{total}} tổng)",
+    "tooltipName": "Phương thức: {{name}}",
+    "details": "Chi tiết phương thức",
+    "method": "Phương thức",
+    "totalPayments": "Tổng thanh toán",
+    "success": "Thành công",
+    "successAmount": "Số tiền thành công",
+    "noData": "Không có dữ liệu thanh toán"
+  },
+  "posts": {
+    "loadError": "Không tải được thống kê bài viết.",
+    "totalPosts": "Tổng bài viết",
+    "totalPostsNote": "{{draft}} nháp · {{archived}} lưu trữ · {{trashed}} trong thùng rác",
+    "published": "Đang hiển thị",
+    "publishedNote_other": "{{value}} bài đăng trong kỳ",
+    "scheduled": "Đang hẹn giờ",
+    "scheduledNote": "Sẽ tự đăng khi tới giờ",
+    "viewsInRange": "Lượt xem trong kỳ",
+    "totalViewsNote_other": "Tổng cộng {{value}} lượt xem",
+    "viewsByDayTitle": "Lượt xem bài viết theo ngày",
+    "viewsUpdateNote": "Lượt xem được cập nhật mỗi 5 phút",
+    "noViews": "Chưa có lượt xem trong khoảng thời gian này",
+    "viewsUnit": "lượt xem",
+    "byCategoryTitle": "Số bài theo danh mục",
+    "noPosts": "Chưa có bài viết",
+    "postsUnit": "bài viết",
+    "topPostsTitle": "Bài viết được xem nhiều nhất trong kỳ",
+    "colPost": "Bài viết",
+    "colViews": "Lượt xem"
+  },
+  "category": {
+    "title": "Sản phẩm theo danh mục",
+    "summary": "Tổng sản phẩm active: {{products}} | Variants: {{variants}}",
+    "top5": "Top 5 danh mục (tỷ lệ % sản phẩm)",
+    "tooltipValue": "{{percent}}% ({{products}} sản phẩm, {{variants}} variants)",
+    "tooltipName": "Danh mục: {{name}}",
+    "all": "Tất cả danh mục",
+    "colCategory": "Danh mục",
+    "colProducts": "Sản phẩm",
+    "noData": "Không có dữ liệu danh mục"
+  },
+  "images": {
+    "title": "Thống kê hình ảnh sản phẩm",
+    "average": "Trung bình: {{value}} ảnh/sản phẩm",
+    "min": "Tối thiểu",
+    "avg": "Trung bình",
+    "max": "Tối đa",
+    "uploadsOverTime": "Uploads theo thời gian",
+    "count_other": "{{count}} ảnh",
+    "uploads": "Số lượng uploads",
+    "perProduct": "Chi tiết theo sản phẩm",
+    "colProductId": "ID Sản phẩm",
+    "colImageCount": "Số ảnh",
+    "noData": "Không có dữ liệu hình ảnh"
+  },
+  "rating": {
+    "title": "Thống kê đánh giá",
+    "summary": "Level: {{level}} | Tổng đánh giá: {{total}}",
+    "average": "Đánh giá trung bình",
+    "highRate": "Tỷ lệ đánh giá cao (≥4 sao)",
+    "tooltipValue_other": "{{avg}} / 5 ({{count}} đánh giá, {{high}}% cao)",
+    "tooltipProduct": "Sản phẩm: {{name}}",
+    "noData": "Không có dữ liệu đánh giá"
+  },
+  "revenue": {
+    "title": "Doanh thu theo thời gian",
+    "total": "Tổng doanh thu",
+    "currentMonth": "Tháng hiện tại ({{period}})",
+    "currentValue_other": "{{amount}} ({{count}} đơn)",
+    "monthLabel": "Tháng: {{label}}",
+    "noData": "Không có dữ liệu doanh thu"
+  },
+  "role": {
+    "title": "Thống kê người dùng theo vai trò",
+    "summary": "Tỷ lệ phân bổ roles (Tổng: {{total}})",
+    "tooltipValue_other": "{{percent}}% ({{count}} users)",
+    "tooltipName": "Vai trò: {{name}}",
+    "noData": "Không có dữ liệu roles"
+  },
+  "attributes": {
+    "title": "Top thuộc tính sản phẩm",
+    "summary": "Tổng variants có attributes: {{total}} | Top {{topN}}",
+    "noData": "Không có dữ liệu thuộc tính"
+  },
+  "demographics": {
+    "title": "Nhân khẩu học người dùng",
+    "male": "Nam",
+    "female": "Nữ",
+    "other": "Khác",
+    "total_other": "Tổng: {{value}} người dùng",
+    "byGender": "Phân bổ theo giới tính",
+    "gender": "Giới tính",
+    "byAge": "Phân bổ theo nhóm tuổi",
+    "topCities": "Top thành phố (Top 5)",
+    "colCity": "Thành phố",
+    "noData": "Không có dữ liệu thành phố"
+  }
+}

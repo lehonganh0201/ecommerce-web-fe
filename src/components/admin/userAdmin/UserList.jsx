@@ -2,6 +2,7 @@
 import React from "react";
 import UserListItem from "./UserListItem";
 import UserPagination from "./UserPagination";
+import { useTranslation } from "react-i18next";
 
 const UserList = ({
   users,
@@ -23,6 +24,7 @@ const UserList = ({
   onChangePassword,
   onRefreshUsers, // New prop
 }) => {
+  const { t } = useTranslation("adminUser");
   const indexOfLastUser = currentPage * usersPerPage;
   const indexOfFirstUser = indexOfLastUser - usersPerPage;
   const currentUsers = users;
@@ -37,40 +39,40 @@ const UserList = ({
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => onSort("id")}
               >
-                ID {sortConfig.key === "id" && (sortConfig.direction === "asc" ? "↑" : "↓")}
+                {t("list.id")} {sortConfig.key === "id" && (sortConfig.direction === "asc" ? "↑" : "↓")}
               </th>
               <th
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => onSort("username")}
               >
-                Tên đăng nhập {sortConfig.key === "username" && (sortConfig.direction === "asc" ? "↑" : "↓")}
+                {t("list.username")} {sortConfig.key === "username" && (sortConfig.direction === "asc" ? "↑" : "↓")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Email
+                {t("list.email")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Số điện thoại
+                {t("list.phone")}
               </th>
               <th
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => onSort("roleName")}
               >
-                Vai trò {sortConfig.key === "roleName" && (sortConfig.direction === "asc" ? "↑" : "↓")}
+                {t("list.role")} {sortConfig.key === "roleName" && (sortConfig.direction === "asc" ? "↑" : "↓")}
               </th>
               <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Kích hoạt
+                {t("list.enabled")}
               </th>
               <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Khóa
+                {t("list.locked")}
               </th>
               <th
                 className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => onSort("balance")}
               >
-                Số dư {sortConfig.key === "balance" && (sortConfig.direction === "asc" ? "↑" : "↓")}
+                {t("list.balance")} {sortConfig.key === "balance" && (sortConfig.direction === "asc" ? "↑" : "↓")}
               </th>
               <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Hành động
+                {t("list.actions")}
               </th>
             </tr>
           </thead>
@@ -103,7 +105,7 @@ const UserList = ({
         indexOfLastItem={indexOfLastUser}
         hasNext={hasNext}
         hasPrevious={hasPrevious}
-        itemName="người dùng"
+        itemName={t("list.itemName")}
       />
     </div>
   );

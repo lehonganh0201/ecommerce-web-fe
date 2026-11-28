@@ -1,0 +1,40 @@
+{
+  "user": {
+    "fetchFailed": "Failed to load user information",
+    "uploadAvatarFailed": "Failed to upload avatar",
+    "fetchProvincesFailed": "Failed to load provinces",
+    "fetchDistrictsFailed": "Failed to load districts",
+    "fetchWardsFailed": "Failed to load wards",
+    "createAddressFailed": "Failed to create address",
+    "fetchAddressesFailed": "Failed to load addresses",
+    "fetchAddressFailed": "Failed to load address",
+    "updateAddressFailed": "Failed to update address",
+    "deleteAddressFailed": "Failed to delete address",
+    "fetchListFailed": "Failed to load users",
+    "updateFailed": "Failed to update user",
+    "deleteFailed": "Failed to delete user",
+    "toggleLockFailed": "Failed to change lock status",
+    "changePasswordFailed": "Failed to change password"
+  },
+  "warehouse": {
+    "fetchListFailed": "Failed to load warehouses",
+    "fetchFailed": "Failed to load warehouse information",
+    "fetchOrdersFailed": "Failed to load orders in warehouse",
+    "createFailed": "Failed to create warehouse",
+    "updateFailed": "Failed to update warehouse",
+    "deleteFailed": "Failed to delete warehouse"
+  },
+  "role": {
+    "fetchListFailed": "Failed to load roles",
+    "assignFailed": "Failed to assign role to user"
+  },
+  "product": {
+    "fetchListFailed": "Failed to load products",
+    "fetchFailed": "Failed to load product information",
+    "searchFailed": "Failed to search products"
+  },
+  "attribute": {
+    "fetchNamesFailed": "Failed to load attribute names",
+    "fetchValuesFailed": "Failed to load attribute values"
+  }
+}

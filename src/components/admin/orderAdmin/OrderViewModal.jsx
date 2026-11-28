@@ -4,8 +4,11 @@ import React from "react";
 import { useState } from "react";
 import OrderItemsGallery from "./OrderItemsGallery";
 import OrderStatusBadge from "./OrderStatusBadge";
+import { useTranslation } from "react-i18next";
+import { formatDate } from "@/i18n/format";
 
 const OrderViewModal = ({ order, onClose, token }) => {
+  const { t } = useTranslation("adminOrder");
   console.log("order in modal:", order);
   const [activeTab, setActiveTab] = useState("details");
   const formatDateTime = (dateTime) => {
@@ -13,14 +16,7 @@ const OrderViewModal = ({ order, onClose, token }) => {
     const utc = date.getTime() + date.getTimezoneOffset() * 60000;
     const vnTime = new Date(utc + 7 * 60 * 60 * 1000);
 
-    const day = String(vnTime.getDate()).padStart(2, "0");
-    const month = String(vnTime.getMonth() + 1).padStart(2, "0");
-    const year = vnTime.getFullYear();
-    const hours = String(vnTime.getHours()).padStart(2, "0");
-
-    const minutes = String(vnTime.getMinutes()).padStart(2, "0");
-    const seconds = String(vnTime.getSeconds()).padStart(2, "0");
-    return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+    return formatDate(vnTime, true);
   };
   if (!order) return null;
 
@@ -28,7 +24,7 @@ const OrderViewModal = ({ order, onClose, token }) => {
     <div className="fixed inset-0 bg-[#0000009e] bg-opacity-50 flex items-center justify-center z-50 p-4 ">
       <div className="bg-white rounded-lg shadow-lg w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
         <div className="flex justify-between items-center p-4 border-b">
-          <h3 className="text-lg font-semibold">Đơn hàng #{order.orderCode}</h3>
+          <h3 className="text-lg font-semibold">{t("view.title", { code: order.orderCode })}</h3>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600"
@@ -46,7 +42,7 @@ const OrderViewModal = ({ order, onClose, token }) => {
             }`}
             onClick={() => setActiveTab("details")}
           >
-            Chi tiết đơn hàng
+            {t("view.tabDetails")}
           </button>
           <button
             className={`px-4 py-2 font-medium ${
@@ -56,7 +52,7 @@ const OrderViewModal = ({ order, onClose, token }) => {
             }`}
             onClick={() => setActiveTab("items")}
           >
-            Sản phẩm có trong đơn hàng ({order.orderItems.length})
+            {t("view.tabItems", { count: order.orderItems.length })}
           </button>
         </div>
 
@@ -64,7 +60,7 @@ const OrderViewModal = ({ order, onClose, token }) => {
           {activeTab === "details" ? (
             <div className="p-6">
               <div className="mb-6">
-                <h4 className="text-lg font-medium mb-4">Tổng quan đơn hàng</h4>
+                <h4 className="text-lg font-medium mb-4">{t("view.overview")}</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="bg-gray-50 p-4 rounded-lg">
                     <div className="flex items-start">
@@ -73,19 +69,19 @@ const OrderViewModal = ({ order, onClose, token }) => {
                       </div>
                       <div>
                         <div className="text-sm font-medium">
-                          Thông tin đơn hàng
+                          {t("view.orderInfo")}
                         </div>
                         <div className="mt-2 space-y-2 text-sm">
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="text-gray-500">Mã đơn hàng:</div>
+                            <div className="text-gray-500">{t("view.orderCode")}</div>
                             <div>{order.orderCode}</div>
                           </div>
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="text-gray-500">Ngày đặt:</div>
+                            <div className="text-gray-500">{t("view.orderDate")}</div>
                             <div>{formatDateTime(order.createdAt)}</div>
                           </div>
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="text-gray-500">Trạng thái:</div>
+                            <div className="text-gray-500">{t("view.status")}</div>
                             <div>
                               <OrderStatusBadge value={order.status} />
                             </div>
@@ -102,23 +98,23 @@ const OrderViewModal = ({ order, onClose, token }) => {
                       </div>
                       <div>
                         <div className="text-sm font-medium">
-                          Thông tin vận chuyển
+                          {t("view.shippingInfo")}
                         </div>
                         <div className="mt-2 space-y-2 text-sm">
                           <div className="grid grid-cols-2 gap-2">
                             <div className="text-gray-500">
-                              Phương thức vận chuyển:
+                              {t("view.shippingMethod")}
                             </div>
                             <div>
-                              {order?.shippingMethod || "Giao hàng tiêu chuẩn"}
+                              {order?.shippingMethod || t("view.standardShipping")}
                             </div>
                           </div>
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="text-gray-500">Phí vận chuyển:</div>
-                            <div>{order?.shippingFee || "Miễn phí"}</div>
+                            <div className="text-gray-500">{t("view.shippingFee")}</div>
+                            <div>{order?.shippingFee || t("view.free")}</div>
                           </div>
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="text-gray-500">Ngày giao hàng:</div>
+                            <div className="text-gray-500">{t("view.deliveryDate")}</div>
                             <div>{order?.expectedDeliveryDate || "N/A"}</div>
                           </div>
                         </div>
@@ -133,19 +129,19 @@ const OrderViewModal = ({ order, onClose, token }) => {
                       </div>
                       <div>
                         <div className="text-sm font-medium">
-                          Địa chỉ nhận đơn
+                          {t("view.address")}
                         </div>
                         <div className="mt-2 space-y-2 text-sm">
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="text-gray-500">Người nhận:</div>
+                            <div className="text-gray-500">{t("view.recipient")}</div>
                             <div>{order?.fullName || "N/A"}</div>
                           </div>
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="text-gray-500">Số điện thoại:</div>
+                            <div className="text-gray-500">{t("view.phone")}</div>
                             <div>{order?.phoneNumber || "N/A"}</div>
                           </div>
                           <div className="grid grid-cols-2 gap-2">
-                            <div className="text-gray-500">Địa chỉ:</div>
+                            <div className="text-gray-500">{t("view.addressLine")}</div>
                             <div>{order?.addressInfo || "N/A"}</div>
                           </div>
                         </div>
@@ -156,26 +152,26 @@ const OrderViewModal = ({ order, onClose, token }) => {
               </div>
               <div className="mb-6">
                 <h4 className="text-lg font-medium mb-4">
-                  Thông tin thanh toán
+                  {t("view.paymentInfo")}
                 </h4>
                 <div className="bg-gray-50 p-4 rounded-lg">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <div className="text-sm text-gray-500 mb-1">
-                        Phương thức thanh toán
+                        {t("view.paymentMethod")}
                       </div>
-                      <div>{order.payment.method || "Thẻ thanht toán"}</div>
+                      <div>{order.payment.method || t("view.defaultPayment")}</div>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div>
-                <h4 className="text-lg font-medium mb-4">Tổng tiền đơn hàng</h4>
+                <h4 className="text-lg font-medium mb-4">{t("view.totalTitle")}</h4>
                 <div className="bg-gray-50 p-4 rounded-lg">
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Tổng tiền:</span>
+                      <span className="text-gray-600">{t("view.total")}</span>
                       <span>
                         {order.totalAmount ||
                           order.orderItems
@@ -191,11 +187,11 @@ const OrderViewModal = ({ order, onClose, token }) => {
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Phí vận chuyển:</span>
-                      <span>{order.shippingFee || "Miễn phí"}</span>
+                      <span className="text-gray-600">{t("view.shippingFee")}</span>
+                      <span>{order.shippingFee || t("view.free")}</span>
                     </div>
                     <div className="border-t pt-2 mt-2 flex justify-between font-semibold">
-                      <span>Thành tiền:</span>
+                      <span>{t("view.grandTotal")}</span>
                       <span>{order.totalAmount}</span>
                     </div>
                   </div>
@@ -216,7 +212,7 @@ const OrderViewModal = ({ order, onClose, token }) => {
             onClick={onClose}
             className="px-4 py-2 cursor-pointer bg-gray-200 rounded-lg text-gray-800 hover:bg-gray-300 duration-200"
           >
-            Đóng
+            {t("common:action.close")}
           </button>
         </div>
       </div>

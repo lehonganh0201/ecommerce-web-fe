@@ -1,6 +1,7 @@
 import React from "react";
 import ProductListItem from "./ProductListItem";
 import ProductPagination from "./ProductPagination";
+import { useTranslation } from "react-i18next";
 
 const ProductList = ({
   products,
@@ -20,6 +21,7 @@ const ProductList = ({
   hasPrevious,
   onToggleActive,
 }) => {
+  const { t } = useTranslation("adminProduct");
   const indexOfLastProduct = currentPage * productsPerPage;
   const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
   const currentProducts = products;
@@ -31,17 +33,26 @@ const ProductList = ({
           <thead className="bg-gray-50">
             <tr>
               <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Tên sản phẩm
+                {t("list.name")}
               </th>
-              <th className="px-4 max-w-[500px] py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Mô tả
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                {t("list.variants")}
+              </th>
+              <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                {t("list.price")}
+              </th>
+              <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                {t("list.stock")}
+              </th>
+              <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                {t("list.sold")}
               </th>
 
               <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Trạng thái hiển thị
+                {t("list.visibility")}
               </th>
               <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Hành động
+                {t("list.actions")}
               </th>
             </tr>
           </thead>
@@ -72,7 +83,7 @@ const ProductList = ({
         indexOfLastItem={indexOfLastProduct}
         hasNext={hasNext}
         hasPrevious={hasPrevious}
-        itemName="sản phẩm"
+        itemName={t("list.itemName")}
       />
     </div>
   );

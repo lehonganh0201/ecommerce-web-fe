@@ -1,0 +1,40 @@
+{
+  "user": {
+    "fetchFailed": "Lấy thông tin người dùng không thành công",
+    "uploadAvatarFailed": "Upload avatar không thành công",
+    "fetchProvincesFailed": "Lấy danh sách tỉnh thành không thành công",
+    "fetchDistrictsFailed": "Lấy danh sách quận huyện không thành công",
+    "fetchWardsFailed": "Lấy danh sách phường xã không thành công",
+    "createAddressFailed": "Tạo địa chỉ không thành công",
+    "fetchAddressesFailed": "Lấy danh sách địa chỉ không thành công",
+    "fetchAddressFailed": "Lấy địa chỉ theo ID không thành công",
+    "updateAddressFailed": "Cập nhật địa chỉ không thành công",
+    "deleteAddressFailed": "Xóa địa chỉ không thành công",
+    "fetchListFailed": "Lấy danh sách người dùng không thành công",
+    "updateFailed": "Cập nhật người dùng không thành công",
+    "deleteFailed": "Xóa người dùng không thành công",
+    "toggleLockFailed": "Thay đổi trạng thái khóa không thành công",
+    "changePasswordFailed": "Đổi mật khẩu không thành công"
+  },
+  "warehouse": {
+    "fetchListFailed": "Lấy danh sách kho không thành công",
+    "fetchFailed": "Lấy thông tin kho không thành công",
+    "fetchOrdersFailed": "Lấy đơn hàng trong kho không thành công",
+    "createFailed": "Tạo kho không thành công",
+    "updateFailed": "Cập nhật kho không thành công",
+    "deleteFailed": "Xóa kho không thành công"
+  },
+  "role": {
+    "fetchListFailed": "Lấy danh sách roles không thành công",
+    "assignFailed": "Gán role cho user không thành công"
+  },
+  "product": {
+    "fetchListFailed": "Lấy danh sách sản phẩm không thành công",
+    "fetchFailed": "Lấy thông tin sản phẩm không thành công",
+    "searchFailed": "Tìm kiếm sản phẩm không thành công"
+  },
+  "attribute": {
+    "fetchNamesFailed": "Lấy danh sách tên thuộc tính không thành công",
+    "fetchValuesFailed": "Lấy danh sách giá trị thuộc tính không thành công"
+  }
+}

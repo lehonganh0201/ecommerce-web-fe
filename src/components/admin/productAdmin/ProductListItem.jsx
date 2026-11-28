@@ -2,6 +2,22 @@ import React from "react";
 import { Eye, Edit, Trash } from "lucide-react";
 import StatusBadge from "./StatusBadge";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import { formatCurrency } from "@/i18n/format";
+import { optionLabel } from "@/utils/product/optionLabel";
+
+const optionSummary = (product) =>
+  (product.options || [])
+    .map((option) => `${optionLabel(option.name)}: ${option.values.map((value) => value.value).join(", ")}`)
+    .join(" · ");
+
+const priceRange = (product) => {
+  const min = product.minPrice ?? product.basePrice;
+  const max = product.maxPrice ?? min;
+  if (min === null || min === undefined) return "—";
+  return Number(min) === Number(max) ? formatCurrency(min) : `${formatCurrency(min)} – ${formatCurrency(max)}`;
+};
+
 const ProductListItem = ({
   product,
   onView,
@@ -9,6 +25,7 @@ const ProductListItem = ({
   onDelete,
   onToggleActive,
 }) => {
+  const { t } = useTranslation("adminProduct");
   return (
     <motion.tr
       initial={{ opacity: 0, y: -10 }}
@@ -32,12 +49,25 @@ const ProductListItem = ({
           </div>
         </div>
       </td>
-      <td
-        title={product.description}
-        className="px-4 py-4 max-w-[500px] overflow-hidden text-left text-sm text-gray-500 truncate"
-      >
-        {product.description}
+      <td className="px-4 py-4 text-left text-sm text-gray-600">
+        {product.options?.length > 0 ? (
+          <>
+            <div className="font-medium text-gray-800">{t("list.variantCount", { count: product.variantCount ?? 0 })}</div>
+            <div className="text-xs text-gray-500 truncate max-w-[220px]" title={optionSummary(product)}>
+              {optionSummary(product)}
+            </div>
+          </>
+        ) : (
+          <span className="text-gray-400">{t("list.noVariants")}</span>
+        )}
       </td>
+      <td className="px-4 py-4 whitespace-nowrap text-right text-sm text-gray-800">{priceRange(product)}</td>
+      <td className="px-4 py-4 whitespace-nowrap text-right text-sm">
+        <span className={product.stock > 0 ? "text-gray-800" : "text-red-500 font-medium"}>
+          {product.stock > 0 ? product.stock : t("list.outOfStock")}
+        </span>
+      </td>
+      <td className="px-4 py-4 whitespace-nowrap text-right text-sm text-gray-600">{product.totalSold ?? 0}</td>
       <td className="px-4 py-4 whitespace-nowrap items-center gap-2 flex justify-center">
         <StatusBadge status={product.isActive} />
         <button
@@ -47,9 +77,9 @@ const ProductListItem = ({
               ? "bg-red-200 text-red-700"
               : "bg-green-200 text-green-700"
           }`}
-          title={product.isActive ? "Không hiển thị" : "Hiển thị"}
+          title={product.isActive ? t("status.hidden") : t("status.visible")}
         >
-          {product.isActive ? "Tắt" : "Bật"}
+          {product.isActive ? t("list.turnOff") : t("list.turnOn")}
         </button>
       </td>
       <td className="px-4 py-4 whitespace-nowrap text-sm font-medium ">
@@ -57,21 +87,21 @@ const ProductListItem = ({
           <button
             onClick={() => onView(product)}
             className="cursor-pointer text-blue-600 hover:text-blue-900"
-            title="Xem chi tiết"
+            title={t("common:action.viewDetail")}
           >
             <Eye className="h-4 w-4" />
           </button>
           <button
             onClick={() => onEdit(product)}
             className="cursor-pointer text-orange-500 hover:text-orange-700"
-            title="Sửa"
+            title={t("common:action.edit")}
           >
             <Edit className="h-4 w-4" />
           </button>
           <button
             onClick={() => onDelete(product)}
             className="cursor-pointer text-red-500 hover:text-red-700"
-            title="Xóa"
+            title={t("common:action.delete")}
           >
             <Trash className="h-4 w-4" />
           </button>

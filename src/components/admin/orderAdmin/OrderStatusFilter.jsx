@@ -1,10 +1,12 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const OrderStatusFilter = ({ statusFilter, onFilterChange }) => {
+  const { t } = useTranslation("adminOrder");
   return (
     <div className="w-full sm:w-auto flex flex-wrap gap-2">
       <span className="text-sm font-medium text-gray-700 self-center mr-2">
-        Trạng thái:
+        {t("filters.statusLabel")}
       </span>
       <button
         onClick={() => onFilterChange("All")}
@@ -14,7 +16,7 @@ const OrderStatusFilter = ({ statusFilter, onFilterChange }) => {
             : "bg-gray-100 text-gray-700 hover:bg-gray-200"
         }`}
       >
-        Tất cả
+        {t("common:status.all")}
       </button>
       <button
         onClick={() => onFilterChange("PENDING")}
@@ -24,7 +26,7 @@ const OrderStatusFilter = ({ statusFilter, onFilterChange }) => {
             : "bg-yellow-100 text-yellow-800 hover:bg-yellow-200"
         }`}
       >
-        Chờ xử lý
+        {t("status.PENDING")}
       </button>
       <button
         onClick={() => onFilterChange("PROCESSING")}
@@ -34,7 +36,7 @@ const OrderStatusFilter = ({ statusFilter, onFilterChange }) => {
             : "bg-indigo-100 text-indigo-800 hover:bg-indigo-200"
         }`}
       >
-        Đang xử lý
+        {t("status.PROCESSING")}
       </button>
       <button
         onClick={() => onFilterChange("SHIPPED")}
@@ -44,7 +46,7 @@ const OrderStatusFilter = ({ statusFilter, onFilterChange }) => {
             : "bg-blue-100 text-blue-800 hover:bg-blue-200"
         }`}
       >
-        Đang vận chuyển
+        {t("status.SHIPPED")}
       </button>
       <button
         onClick={() => onFilterChange("DELIVERED")}
@@ -54,7 +56,7 @@ const OrderStatusFilter = ({ statusFilter, onFilterChange }) => {
             : "bg-green-100 text-green-800 hover:bg-green-200"
         }`}
       >
-        Đã giao
+        {t("status.DELIVERED")}
       </button>
       <button
         onClick={() => onFilterChange("PENDING_ASSIGNMENT")}
@@ -64,7 +66,7 @@ const OrderStatusFilter = ({ statusFilter, onFilterChange }) => {
             : "bg-purple-100 text-purple-800 hover:bg-purple-200"
         }`}
       >
-        Chờ phân công
+        {t("status.PENDING_ASSIGNMENT")}
       </button>
       <button
         onClick={() => onFilterChange("CANCELLED")}
@@ -74,7 +76,7 @@ const OrderStatusFilter = ({ statusFilter, onFilterChange }) => {
             : "bg-red-100 text-red-800 hover:bg-red-200"
         }`}
       >
-        Đã hủy
+        {t("status.CANCELED")}
       </button>
     </div>
   );

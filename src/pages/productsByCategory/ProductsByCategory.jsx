@@ -8,8 +8,10 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getCategoryById } from "@/apis/category";
 import "./ProductsByCategory.scss";
+import { useTranslation } from "react-i18next";
 
 const ProductsByCategory = () => {
+  const { t } = useTranslation("product");
   const { id } = useParams();
   const [price, setPrice] = useState({
     minPrice: 0,
@@ -28,7 +30,7 @@ const ProductsByCategory = () => {
         setCategoryName(res.data.name);
       } catch (error) {
         console.log("Lỗi khi lấy tên danh mục:", error);
-        setCategoryName("Không xác định");
+        setCategoryName(null); // null = không lấy được tên danh mục
       }
     };
 
@@ -38,7 +40,9 @@ const ProductsByCategory = () => {
   return (
     <Layout>
       <div className="productsByCategory">
-        <TitleRouter title={categoryName || "Đang tải..."} />
+        <TitleRouter
+          title={categoryName === null ? t("list.unknownCategory") : categoryName || t("common:status.loading")}
+        />
         <CategoryHeader />
         <div className="productsByCategory__container">
           <ProductsContainer price={price} />

@@ -1,5 +1,6 @@
 import { ArrowBigLeftDash, ArrowBigRightDash } from "lucide-react";
 import React from "react";
+import { Trans, useTranslation } from "react-i18next";
 
 const ProductPagination = ({
   contentProduct,
@@ -18,6 +19,7 @@ const ProductPagination = ({
   hasNext,
   itemName = "items",
 }) => {
+  const { t } = useTranslation("adminProduct");
   const getPaginationItems = () => {
     const maxPagesToShow = 6;
     const pages = [];
@@ -56,31 +58,35 @@ const ProductPagination = ({
   return (
     <div className="px-4 py-3 bg-gray-50 border-t border-gray-200 sm:px-6 flex items-center justify-between flex-wrap gap-3">
       <div className="text-sm text-gray-700">
-        Hiển thị từ{" "}
-        <span className="font-medium">
-          {indexOfFirstItem >= 0 ||
-          (indexOfFirstItemProduct >= 0 && contentProduct.length > 0) ||
-          (indexOfFirstItemOrder >= 0 && contentOrder.length > 0)
-            ? indexOfFirstItem + 1 ||
-              indexOfFirstItemProduct + 1 ||
-              indexOfFirstItemOrder + 1
-            : " - "}
-        </span>{" "}
-        tới{" "}
-        <span className="font-medium">
-          {indexOfFirstItem >= 0 ||
-          (indexOfFirstItemProduct >= 0 && contentProduct.length > 0) ||
-          (indexOfFirstItemOrder >= 0 && contentOrder.length > 0)
-            ? Math.min(indexOfLastItem, totalItems)
-            : " - "}
-        </span>{" "}
-        trong tổng <span className="font-medium">{totalItems}</span> {itemName}
+        <Trans
+          t={t}
+          i18nKey="pagination.summary"
+          values={{
+            from:
+              indexOfFirstItem >= 0 ||
+              (indexOfFirstItemProduct >= 0 && contentProduct.length > 0) ||
+              (indexOfFirstItemOrder >= 0 && contentOrder.length > 0)
+                ? indexOfFirstItem + 1 ||
+                  indexOfFirstItemProduct + 1 ||
+                  indexOfFirstItemOrder + 1
+                : " - ",
+            to:
+              indexOfFirstItem >= 0 ||
+              (indexOfFirstItemProduct >= 0 && contentProduct.length > 0) ||
+              (indexOfFirstItemOrder >= 0 && contentOrder.length > 0)
+                ? Math.min(indexOfLastItem, totalItems)
+                : " - ",
+            total: totalItems,
+            itemName,
+          }}
+          components={{ b: <span className="font-medium" /> }}
+        />
       </div>
 
       {/* Items Per Page Selector */}
       <div className="flex items-center gap-2">
         <label htmlFor="itemsPerPage" className="text-sm text-gray-700">
-          Giới hạn hiển thị {itemName} mỗi trang:
+          {t("pagination.perPage", { itemName })}
         </label>
         <select
           id="itemsPerPage"

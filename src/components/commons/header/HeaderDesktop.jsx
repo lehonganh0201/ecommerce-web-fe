@@ -2,9 +2,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { setInputImage, setInputValue, setResult } from "@/store/searchSlice";
 import { readFileAsync } from "@/utils/readFile";
 import Menu from "./Menu";
+import LanguageSwitcher from "@/components/commons/languageSwitcher/LanguageSwitcher";
 
 import { FiSearch } from "react-icons/fi";
 import { MdFlipCameraIos } from "react-icons/md";
@@ -20,6 +22,7 @@ import { searchProducts } from "@/apis/product";
 import { logout } from "@/apis/auth";
 
 const HeaderDesktop = () => {
+  const { t } = useTranslation("layout");
   const [inputText, setInputText] = useState("");
   const [isShow, setIsShow] = useState(false);
   const [isLogin, setIsLogin] = useState(false);
@@ -52,7 +55,7 @@ const HeaderDesktop = () => {
 
   const resultFake = [
     {
-      name: "Áo khoác da lộn nam 2 lớp",
+      name: "Áo khoác da lộn nam 2 lớp", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp3-2-c140d0a9-b56c-4166-8f5b-3da0c917eba6.jpg?v=1731513403483",
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp3-5-77cd757d-c5cb-4c38-afa9-ccd0c42b16d5.jpg?v=1731513403483",
@@ -62,7 +65,7 @@ const HeaderDesktop = () => {
       count: 119,
     },
     {
-      name: "Áo polo nam phối màu ND008",
+      name: "Áo polo nam phối màu ND008", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp8-2-b6da4946-d566-436c-bb78-02b179755959.jpg?v=1731320140383",
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp8-5-05c1c474-ce3f-4eec-963e-23a6751e0953.jpg?v=1731320140383",
@@ -72,7 +75,7 @@ const HeaderDesktop = () => {
       count: 148,
     },
     {
-      name: "Váy liền nữ dáng dài, phối màu",
+      name: "Váy liền nữ dáng dài, phối màu", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp15.jpg?v=1731125521717",
       ],
@@ -81,7 +84,7 @@ const HeaderDesktop = () => {
       count: 98,
     },
     {
-      name: "Áo nỉ nữ phối lá cổ dáng relax",
+      name: "Áo nỉ nữ phối lá cổ dáng relax", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp10-2.jpg?v=1731125371523",
       ],
@@ -90,7 +93,7 @@ const HeaderDesktop = () => {
       count: 108,
     },
     {
-      name: "Áo khoác da lộn nam 2 lớp",
+      name: "Áo khoác da lộn nam 2 lớp", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp3-2-c140d0a9-b56c-4166-8f5b-3da0c917eba6.jpg?v=1731513403483",
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp3-5-77cd757d-c5cb-4c38-afa9-ccd0c42b16d5.jpg?v=1731513403483",
@@ -100,7 +103,7 @@ const HeaderDesktop = () => {
       count: 119,
     },
     {
-      name: "Áo polo nam phối màu ND008",
+      name: "Áo polo nam phối màu ND008", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp8-2-b6da4946-d566-436c-bb78-02b179755959.jpg?v=1731320140383",
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp8-5-05c1c474-ce3f-4eec-963e-23a6751e0953.jpg?v=1731320140383",
@@ -110,7 +113,7 @@ const HeaderDesktop = () => {
       count: 148,
     },
     {
-      name: "Váy liền nữ dáng dài, phối màu",
+      name: "Váy liền nữ dáng dài, phối màu", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp15.jpg?v=1731125521717",
       ],
@@ -119,7 +122,7 @@ const HeaderDesktop = () => {
       count: 98,
     },
     {
-      name: "Áo nỉ nữ phối lá cổ dáng relax",
+      name: "Áo nỉ nữ phối lá cổ dáng relax", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp10-2.jpg?v=1731125371523",
       ],
@@ -128,7 +131,7 @@ const HeaderDesktop = () => {
       count: 108,
     },
     {
-      name: "Áo khoác da lộn nam 2 lớp",
+      name: "Áo khoác da lộn nam 2 lớp", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp3-2-c140d0a9-b56c-4166-8f5b-3da0c917eba6.jpg?v=1731513403483",
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp3-5-77cd757d-c5cb-4c38-afa9-ccd0c42b16d5.jpg?v=1731513403483",
@@ -138,7 +141,7 @@ const HeaderDesktop = () => {
       count: 119,
     },
     {
-      name: "Áo polo nam phối màu ND008",
+      name: "Áo polo nam phối màu ND008", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp8-2-b6da4946-d566-436c-bb78-02b179755959.jpg?v=1731320140383",
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp8-5-05c1c474-ce3f-4eec-963e-23a6751e0953.jpg?v=1731320140383",
@@ -148,7 +151,7 @@ const HeaderDesktop = () => {
       count: 148,
     },
     {
-      name: "Váy liền nữ dáng dài, phối màu",
+      name: "Váy liền nữ dáng dài, phối màu", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp15.jpg?v=1731125521717",
       ],
@@ -157,7 +160,7 @@ const HeaderDesktop = () => {
       count: 98,
     },
     {
-      name: "Áo nỉ nữ phối lá cổ dáng relax",
+      name: "Áo nỉ nữ phối lá cổ dáng relax", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp10-2.jpg?v=1731125371523",
       ],
@@ -166,7 +169,7 @@ const HeaderDesktop = () => {
       count: 108,
     },
     {
-      name: "Áo khoác da lộn nam 2 lớp",
+      name: "Áo khoác da lộn nam 2 lớp", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp3-2-c140d0a9-b56c-4166-8f5b-3da0c917eba6.jpg?v=1731513403483",
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp3-5-77cd757d-c5cb-4c38-afa9-ccd0c42b16d5.jpg?v=1731513403483",
@@ -176,7 +179,7 @@ const HeaderDesktop = () => {
       count: 119,
     },
     {
-      name: "Áo polo nam phối màu ND008",
+      name: "Áo polo nam phối màu ND008", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp8-2-b6da4946-d566-436c-bb78-02b179755959.jpg?v=1731320140383",
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp8-5-05c1c474-ce3f-4eec-963e-23a6751e0953.jpg?v=1731320140383",
@@ -186,7 +189,7 @@ const HeaderDesktop = () => {
       count: 148,
     },
     {
-      name: "Váy liền nữ dáng dài, phối màu",
+      name: "Váy liền nữ dáng dài, phối màu", // i18n-ignore
       image: [
         "https://bizweb.dktcdn.net/thumb/large/100/534/571/products/sp15.jpg?v=1731125521717",
       ],
@@ -237,11 +240,11 @@ const HeaderDesktop = () => {
     dispatch(setQuantityOfCart(0)); 
     setIsLogin(false);
 
-    toast.success("Đăng xuất thành công");
+    toast.success(t("common:message.logoutSuccess"));
     navigate("/auth");
   } catch (error) {
     console.error("Logout failed:", error);
-    toast.error("Đăng xuất thất bại, vui lòng thử lại");
+    toast.error(t("common:message.logoutError"));
   }
 };
 
@@ -277,7 +280,7 @@ const HeaderDesktop = () => {
             onKeyDown={handleKeyPress}
             value={inputText}
             type="text"
-            placeholder="Tìm kiếm sản phẩm"
+            placeholder={t("header.searchPlaceholder")}
           />
           <label className="header-desktop__search-input-file-label">
             <input
@@ -292,27 +295,30 @@ const HeaderDesktop = () => {
         </div>
 
         <div className="header-desktop__group-icon">
+          <div className="header-desktop__group-icon-item">
+            <LanguageSwitcher />
+          </div>
           <div
             className="header-desktop__group-icon-item"
             onClick={() => navigate(`/followingProducts`)}
           >
             <AiOutlineHeart className="header-desktop_group-i" />
-            <p className="header-desktop_group-p">Yêu thích</p>
+            <p className="header-desktop_group-p">{t("header.favorites")}</p>
           </div>
           <div
             className="header-desktop__group-icon-item"
             onClick={() => setIsShow(!isShow)}
           >
             <MdOutlineAccountCircle className="header-desktop_group-i" />
-            <p className="header-desktop_group-p">Tài khoản</p>
+            <p className="header-desktop_group-p">{t("header.account")}</p>
           </div>
           {isShow && !isLogin && (
             <div
               ref={childRef}
               className="header-desktop__group-icon-item-child"
             >
-              <p onClick={() => navigate("/auth")}>Đăng ký</p>
-              <p onClick={() => navigate("/auth")}>Đăng nhập</p>
+              <p onClick={() => navigate("/auth")}>{t("common:action.register")}</p>
+              <p onClick={() => navigate("/auth")}>{t("common:action.login")}</p>
             </div>
           )}
           {isShow && isLogin && (
@@ -320,8 +326,8 @@ const HeaderDesktop = () => {
               ref={childRef}
               className="header-desktop__group-icon-item-child"
             >
-              <p onClick={() => navigate("/profile")}>Trang cá nhân</p>
-              <p onClick={handleLogout}>Đăng xuất</p>
+              <p onClick={() => navigate("/profile")}>{t("header.profile")}</p>
+              <p onClick={handleLogout}>{t("common:action.logout")}</p>
             </div>
           )}
           <div
@@ -334,7 +340,7 @@ const HeaderDesktop = () => {
                 {quantityOfProducts}
               </span>
             )}
-            <p className="header-desktop_group-p">Giỏ hàng</p>
+            <p className="header-desktop_group-p">{t("header.cart")}</p>
           </div>
         </div>
       </div>

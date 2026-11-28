@@ -1,127 +1,94 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 import LayoutAdmin from "./LayoutAdmin";
 import HeaderAdmin from "@/components/admin/HeaderAdmin";
 import { motion } from "framer-motion";
 import ProductFilters from "@/components/admin/productAdmin/ProductFilters";
 import ProductList from "@/components/admin/productAdmin/ProductList";
 import ProductViewModal from "@/components/admin/productAdmin/ProductViewModal";
-import ProductFormModal from "@/components/admin/productAdmin/ProductFormModal";
 import { exportProductsToExcel } from "@/components/admin/productAdmin/productExcel";
 import DeleteProductModal from "@/components/admin/productAdmin/DeleteProductModal";
-import {
-  createProduct,
-  deleteProduct,
-  getProducts,
-  updateProduct,
-  updateStatusProduct,
-} from "@/apis/product";
+import { deleteProduct, getProducts, updateStatusProduct } from "@/apis/product";
+import { getErrorMessage } from "@/utils/post/postHelpers";
+import { useTranslation } from "react-i18next";
+
+const SEARCH_DEBOUNCE_MS = 400;
 
 const ProductAdminPage = () => {
+  const { t } = useTranslation("adminProduct");
+  const navigate = useNavigate();
   const [products, setProducts] = useState([]);
-  const [allProducts, setAllProducts] = useState([]);
   const [showModal, setShowModal] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(5);
+  const [searchInput, setSearchInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [hasNext, setHasNext] = useState(true);
   const [hasPrevious, setHasPrevious] = useState(true);
   const [apiPage, setApiPage] = useState(0);
-  const [sortConfig, setSortConfig] = useState({
-    key: null,
-    direction: null,
-  });
+  const [sortConfig, setSortConfig] = useState({ key: null, direction: null });
   const [statusFilter, setStatusFilter] = useState("All");
-  const [token, setToken] = useState(
-    localStorage.getItem("accessToken")
-      ? localStorage.getItem("accessToken")
-      : null
-  );
+  const [reloadKey, setReloadKey] = useState(0);
+  const [deleting, setDeleting] = useState(false);
 
-  const getAllProducts = async (page = 0, size = itemsPerPage, search = "", productStatus = null, sortBy = null, sortDir = null) => {
-    try {
-      const data = { 
-        page, 
-        size, 
-        keyword: search,
-        ...(productStatus !== null && { status: productStatus }),
-        ...(sortBy && { sortedBy: sortBy }),
-        ...(sortDir && { sortDirection: sortDir }),
-      };
-      const res = await getProducts(data);
-      setProducts(res.data);
-      setAllProducts(res.data);
-      setHasNext(res.meta.hasNext);
-      setHasPrevious(res.meta.hasPrevious);
-      setTotalItems(res.meta.totalElements);
-      setTotalPages(res.meta.totalPages);
-      setApiPage(res.meta.number || res.meta.page || 0); // Standard Spring: number
-      setCurrentPage((res.meta.number || res.meta.page || 0) + 1);
-      setItemsPerPage(res.meta.size);
-    } catch (err) {
-      toast.error(
-        `Lỗi: ${err.message} - Nguyên nhân: ${err.response?.statusText || "Unknown"}`
-      );
-      console.log(err);
-    }
-  };
+  const reload = useCallback(() => setReloadKey((key) => key + 1), []);
 
-  const filteredProducts = products?.filter(
-    (product) =>
-      product.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.id?.toString().toLowerCase().includes(searchQuery.toLowerCase())
-  ) || [];
+  // Chỉ gọi API khi người dùng ngừng gõ.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSearchQuery(searchInput.trim());
+      setApiPage(0);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
 
   useEffect(() => {
-    const productStatus = statusFilter === "All" ? null : statusFilter;
-    const sortBy = sortConfig.key || "createdAt";
-    const sortDir = sortConfig.direction || "desc";
-    getAllProducts(apiPage, itemsPerPage, searchQuery, productStatus, sortBy, sortDir);
-  }, [apiPage, itemsPerPage, searchQuery, statusFilter, sortConfig]); 
+    let cancelled = false;
+    const fetchProducts = async () => {
+      try {
+        const res = await getProducts({
+          page: apiPage,
+          size: itemsPerPage,
+          keyword: searchQuery || undefined,
+          ...(statusFilter !== "All" && { status: statusFilter }),
+          sortedBy: sortConfig.key || "createdAt",
+          sortDirection: sortConfig.direction || "desc",
+        });
+        if (cancelled) return;
+        setProducts(res.data || []);
+        setHasNext(res.meta.hasNext);
+        setHasPrevious(res.meta.hasPrevious);
+        setTotalItems(res.meta.totalElements);
+        setTotalPages(res.meta.totalPages);
+      } catch (err) {
+        if (!cancelled) toast.error(getErrorMessage(err, t("toast.fetchProductsFailed")));
+      }
+    };
+    fetchProducts();
+    return () => {
+      cancelled = true;
+    };
+  }, [apiPage, itemsPerPage, searchQuery, statusFilter, sortConfig, reloadKey, t]);
 
   const handleSort = (key) => {
-    let direction = "asc";
-    if (sortConfig.key === key && sortConfig.direction === "asc") {
-      direction = "desc";
-    }
+    const direction = sortConfig.key === key && sortConfig.direction === "asc" ? "desc" : "asc";
     setSortConfig({ key, direction });
     setApiPage(0);
-    setCurrentPage(1);
-  };
-
-  const handleSearchChange = (e) => {
-    setSearchQuery(e);
-    setApiPage(0);
-    setCurrentPage(1);
   };
 
   const handleItemsPerPageChange = (size) => {
     setItemsPerPage(size);
     setApiPage(0);
-    setCurrentPage(1);
-    const productStatus = statusFilter === "All" ? null : statusFilter;
-    const sortBy = sortConfig.key || "createdAt";
-    const sortDir = sortConfig.direction || "desc";
-    getAllProducts(0, size, searchQuery, productStatus, sortBy, sortDir);
   };
 
-  const handlePageChange = (page) => {
-    setApiPage(page - 1);
-    setCurrentPage(page);
-    const productStatus = statusFilter === "All" ? null : statusFilter;
-    const sortBy = sortConfig.key || "createdAt";
-    const sortDir = sortConfig.direction || "desc";
-    getAllProducts(page - 1, itemsPerPage, searchQuery, productStatus, sortBy, sortDir);
-  };
+  const handlePageChange = (page) => setApiPage(page - 1);
 
   const handleStatusFilterChange = (newStatus) => {
     setStatusFilter(newStatus);
     setApiPage(0);
-    setCurrentPage(1);
   };
 
   const handleViewProduct = (product) => {
@@ -129,15 +96,9 @@ const ProductAdminPage = () => {
     setShowModal("view");
   };
 
-  const handleAddProduct = () => {
-    setSelectedProduct(null);
-    setShowModal("add");
-  };
+  const handleAddProduct = () => navigate("/admin/products/new");
 
-  const handleEditProduct = (product) => {
-    setSelectedProduct(product);
-    setShowModal("edit");
-  };
+  const handleEditProduct = (product) => navigate(`/admin/products/${product.id}/edit`);
 
   const handleDeleteProductClick = (product) => {
     setSelectedProduct(product);
@@ -145,133 +106,58 @@ const ProductAdminPage = () => {
   };
 
   const handleDeleteProduct = async (id) => {
+    setDeleting(true);
     try {
-      const response = await deleteProduct(id);
-      if (response.status === 204) {
-        toast.success("Xóa sản phẩm thành công");
-        setShowModal(null);
-        const productStatus = statusFilter === "All" ? null : statusFilter;
-        const sortBy = sortConfig.key || "createdAt";
-        const sortDir = sortConfig.direction || "desc";
-        getAllProducts(apiPage, itemsPerPage, searchQuery, productStatus, sortBy, sortDir);
-      }
+      await deleteProduct(id);
+      toast.success(t("toast.deleteSuccess"));
+      setShowModal(null);
+      if (products.length === 1 && apiPage > 0) setApiPage(apiPage - 1);
+      else reload();
     } catch (err) {
-      toast.error(
-        `Lỗi: ${err.message} - Nguyên nhân: ${err.response?.statusText || ""} `
-      );
-      console.log(err);
+      // Ví dụ: sản phẩm đã có đơn hàng → backend trả thông báo gợi ý ẩn sản phẩm.
+      toast.error(getErrorMessage(err, t("toast.deleteFailed")), { duration: 6000 });
+    } finally {
+      setDeleting(false);
     }
   };
 
-  const handleExportExcel = () => {
-    exportProductsToExcel(products); 
-  };
+  const handleExportExcel = () => exportProductsToExcel(products);
 
   const handleToggleActive = async (product) => {
     try {
-      if (product.isActive === undefined) {
-        console.warn("Product missing status field");
-        return;
-      }
       const newStatus = !product.isActive;
-      const res = await updateStatusProduct(product.id, newStatus);
-      toast.success("Thay đổi trạng thái thành công!");
-      
-      const productStatus = statusFilter === "All" ? null : statusFilter;
-      const sortBy = sortConfig.key || "createdAt";
-      const sortDir = sortConfig.direction || "desc";
-      getAllProducts(apiPage, itemsPerPage, searchQuery, productStatus, sortBy, sortDir);
-      
+      await updateStatusProduct(product.id, newStatus);
+      toast.success(t("toast.statusChangeSuccess"));
       if (statusFilter !== "All" && newStatus !== statusFilter) {
         setStatusFilter("All");
-        toast.info("Đã chuyển sang xem tất cả để hiển thị thay đổi");
+        toast(t("toast.switchedToAll"), { icon: "ℹ️" });
+      } else {
+        reload();
       }
     } catch (err) {
-      toast.error(
-        `Lỗi: ${err.message} \n Nguyên nhân: ${err.response?.statusText || ""}`
-      );
+      toast.error(getErrorMessage(err, t("toast.statusChangeFailed")));
     }
-  };
-
-  const handleFormSubmit = async (formData, imageFiles) => {
-    const formdata = new FormData();
-    formdata.append("name", formData.name);
-    formdata.append("description", formData.description);
-    formdata.append("basePrice", formData.price);
-    formdata.append("categoryId", formData.categoryId);
-
-    if (
-      showModal === "edit" &&
-      formData.imageIdsToDelete &&
-      formData.imageIdsToDelete.length > 0
-    ) {
-      formData.imageIdsToDelete.forEach((id) => {
-        formdata.append("imageIdsToDelete", id);
-      });
-    }
-
-    if (imageFiles && imageFiles.length > 0) {
-      imageFiles.forEach((file) => {
-        formdata.append("images", file);
-      });
-    }
-
-    try {
-      if (showModal === "add") {
-        const response = await createProduct(formdata);
-        if (response.status === 201) {
-          toast.success("Thêm sản phẩm thành công");
-        }
-      } else if (showModal === "edit") {
-        const response = await updateProduct(formData.id, formdata);
-        if (response.status === 200) {
-          toast.success("Cập nhật sản phẩm thành công");
-        }
-      }
-      setShowModal(null);
-      const productStatus = statusFilter === "All" ? null : statusFilter;
-      const sortBy = sortConfig.key || "createdAt";
-      const sortDir = sortConfig.direction || "desc";
-      getAllProducts(apiPage, itemsPerPage, searchQuery, productStatus, sortBy, sortDir);
-    } catch (err) {
-      toast.error(
-        `Lỗi: ${err.message} \n Nguyên nhân: ${err.response?.statusText || ""}`
-      );
-      console.log(err);
-    }
-  };
-
-  const statusCounts = {
-    all: allProducts.length,
-    active: allProducts.filter(p => p.status === true).length,
-    inactive: allProducts.filter(p => p.status === false).length,
   };
 
   return (
     <LayoutAdmin>
       <div className="flex-1 overflow-auto relative z-10">
-        <HeaderAdmin title={"Quản lý sản phẩm"} />
+        <HeaderAdmin title={t("page.title")} />
         <main className="max-w-7xl mx-auto py-6 px-4 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
             <ProductFilters
-              searchQuery={searchQuery}
-              onSearchChange={handleSearchChange}
+              searchQuery={searchInput}
+              onSearchChange={setSearchInput}
               statusFilter={statusFilter}
               onStatusFilterChange={handleStatusFilterChange}
               onExportExcel={handleExportExcel}
               onAddProduct={handleAddProduct}
-              statusCounts={statusCounts}
-              totalCount={allProducts.length}
             />
 
             <ProductList
-              products={filteredProducts.length > 0 ? filteredProducts : products} // Apply client search if needed, else server data
+              products={products}
               apiPage={apiPage}
-              currentPage={currentPage}
+              currentPage={apiPage + 1}
               productsPerPage={itemsPerPage}
               totalProducts={totalItems}
               totalPages={totalPages}
@@ -291,23 +177,6 @@ const ProductAdminPage = () => {
                 product={selectedProduct}
                 onClose={() => setShowModal(null)}
                 onEdit={handleEditProduct}
-                token={token}
-              />
-            )}
-
-            {(showModal === "add" || showModal === "edit") && (
-              <ProductFormModal
-                isOpen={true}
-                onClose={() => setShowModal(null)}
-                onSubmit={handleFormSubmit}
-                initialData={
-                  showModal === "edit"
-                    ? {
-                        id: selectedProduct.id,
-                      }
-                    : null
-                }
-                formType={showModal}
               />
             )}
 
@@ -317,6 +186,7 @@ const ProductAdminPage = () => {
                 onClose={() => setShowModal(null)}
                 onConfirm={handleDeleteProduct}
                 product={selectedProduct}
+                loading={deleting}
               />
             )}
           </motion.div>

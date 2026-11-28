@@ -1,5 +1,6 @@
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate, axiosPublic } from "@/utils/axios/axiosInstance";
+import { t } from "@/i18n/format";
 
 export const getCategories = async (data) => {
   try {
@@ -19,7 +20,7 @@ export const getCategories = async (data) => {
     return response.data;
   } catch (error) {
     console.log(error);
-    throw new Error("Lấy danh sách danh mục không thành công");
+    throw new Error(t("adminCategory:apiError.fetchList"));
   }
 };
 
@@ -32,7 +33,7 @@ export const getCategoryById = async (categoryId) => {
     return res.data;
   } catch (error) {
     console.error("Get category by ID error:", error.response?.data);
-    throw new Error("Không thể lấy thông tin danh mục");
+    throw new Error(t("adminCategory:apiError.fetchDetail"));
   }
 };
 

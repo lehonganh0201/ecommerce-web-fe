@@ -1,0 +1,99 @@
+{
+  "page": {
+    "title": "Quản lý đơn hàng",
+    "loadError": "Lỗi: {{message}} \n Nguyên nhân: {{reason}} "
+  },
+  "status": {
+    "PENDING": "Chờ xử lý",
+    "PROCESSING": "Đang xử lý",
+    "SHIPPED": "Đang vận chuyển",
+    "DELIVERED": "Đã giao",
+    "PENDING_ASSIGNMENT": "Chờ phân công",
+    "CANCELED": "Đã hủy"
+  },
+  "filters": {
+    "statusLabel": "Trạng thái:",
+    "exportExcel": "Xuất thành Excel"
+  },
+  "list": {
+    "orderCode": "Mã đơn hàng",
+    "itemCount": "Số lượng sản phẩm",
+    "orderedAt": "Thời gian đặt hàng",
+    "total": "Tổng tiền",
+    "status": "Trạng thái",
+    "actions": "Hành động",
+    "itemName": "đơn hàng",
+    "viewDetail": "Xem chi tiết đơn hàng",
+    "directions": "Chỉ đường đến địa chỉ giao hàng"
+  },
+  "toast": {
+    "statusUpdated": "Cập nhật trạng thái thành công",
+    "statusUpdateFailed": "Cập nhật trạng thái thất bại"
+  },
+  "view": {
+    "title": "Đơn hàng #{{code}}",
+    "tabDetails": "Chi tiết đơn hàng",
+    "tabItems_other": "Sản phẩm có trong đơn hàng ({{count}})",
+    "overview": "Tổng quan đơn hàng",
+    "orderInfo": "Thông tin đơn hàng",
+    "orderCode": "Mã đơn hàng:",
+    "orderDate": "Ngày đặt:",
+    "status": "Trạng thái:",
+    "shippingInfo": "Thông tin vận chuyển",
+    "shippingMethod": "Phương thức vận chuyển:",
+    "standardShipping": "Giao hàng tiêu chuẩn",
+    "shippingFee": "Phí vận chuyển:",
+    "free": "Miễn phí",
+    "deliveryDate": "Ngày giao hàng:",
+    "address": "Địa chỉ nhận đơn",
+    "recipient": "Người nhận:",
+    "phone": "Số điện thoại:",
+    "addressLine": "Địa chỉ:",
+    "paymentInfo": "Thông tin thanh toán",
+    "paymentMethod": "Phương thức thanh toán",
+    "defaultPayment": "Thẻ thanht toán",
+    "totalTitle": "Tổng tiền đơn hàng",
+    "total": "Tổng tiền:",
+    "grandTotal": "Thành tiền:"
+  },
+  "items": {
+    "title": "Danh sách sản phẩm",
+    "summary": "Tóm tắt đơn hàng",
+    "itemCount": "Tổng đơn hàng:",
+    "total": "Tổng:"
+  },
+  "gallery": {
+    "noImage": "Không có ảnh",
+    "productDetail": "Chi tiết sản phẩm",
+    "productName": "Tên sản phẩm:",
+    "stock": "Tồn kho:",
+    "unitPrice": "Đơn giá:",
+    "quantity": "Số lượng đặt:",
+    "attributes": "Thuộc tính:",
+    "description": "Mô tả:"
+  },
+  "gps": {
+    "notSupported": "Trình duyệt không hỗ trợ GPS!",
+    "locating": "Đang lấy vị trí hiện tại...",
+    "success": "GPS lấy thành công! Đang gọi route...",
+    "getError": "Lỗi lấy GPS: {{reason}}",
+    "trackError": "Lỗi theo dõi GPS: {{reason}}",
+    "permissionDenied": "User từ chối quyền truy cập vị trí",
+    "unavailable": "Vị trí không khả dụng (GPS tắt?)",
+    "timeout": "Timeout lấy vị trí",
+    "trackingStarted": "Bắt đầu theo dõi vị trí realtime!"
+  },
+  "route": {
+    "title": "Theo dõi giao hàng realtime - Order {{code}}",
+    "apiError": "Lỗi gọi Route API: {{message}}",
+    "loading": "Đang tải route...",
+    "error": "Lỗi: {{message}}",
+    "noRoute": "Không có đường đi",
+    "shipperPosition": "🚀 Vị trí shipper hiện tại",
+    "deliveryAddress": "📦 Địa chỉ giao hàng",
+    "guide": "📍 Hướng dẫn:",
+    "distance": "Khoảng cách ước tính: {{distance}}m",
+    "duration": "Thời gian ước tính: {{minutes}} phút",
+    "minutes": "{{minutes}} phút"
+  }
+}

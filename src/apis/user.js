@@ -1,6 +1,7 @@
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate, axiosPublic } from "@/utils/axios/axiosInstance";
 import axios from "axios";
+import { t } from "@/i18n/format";
 
 export const getMe = async () => {
   try {
@@ -11,7 +12,7 @@ export const getMe = async () => {
     return response.data;
   } catch (error) {
     console.log(error);
-    throw new Error("Lấy thông tin người dùng không thành công");
+    throw new Error(t("api:user.fetchFailed"));
   }
 };
 
@@ -31,7 +32,7 @@ export const uploadAvatar = async (file) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi upload avatar:", error);
-    throw new Error("Upload avatar không thành công");
+    throw new Error(t("api:user.uploadAvatarFailed"));
   }
 };
 
@@ -41,7 +42,7 @@ export const getProvinces = async () => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi lấy danh sách tỉnh thành:", error);
-    throw new Error("Lấy danh sách tỉnh thành không thành công");
+    throw new Error(t("api:user.fetchProvincesFailed"));
   }
 };
 
@@ -53,7 +54,7 @@ export const getDistricts = async (provinceCode) => {
     return response.data.districts;
   } catch (error) {
     console.log(error);
-    throw new Error("Lấy danh sách quận huyện không thành công");
+    throw new Error(t("api:user.fetchDistrictsFailed"));
   }
 };
 
@@ -65,7 +66,7 @@ export const getWards = async (districtCode) => {
     return response.data.wards;
   } catch (error) {
     console.log(error);
-    throw new Error("Lấy danh sách phường xã không thành công");
+    throw new Error(t("api:user.fetchWardsFailed"));
   }
 };
 
@@ -100,7 +101,7 @@ export const createdAddress = async (address) => {
     return response.data; 
   } catch (error) {
     console.error("Lỗi khi tạo địa chỉ:", error);
-    throw new Error("Tạo địa chỉ không thành công");
+    throw new Error(t("api:user.createAddressFailed"));
   }
 };
 
@@ -113,7 +114,7 @@ export const getAddresses = async () => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi lấy danh sách địa chỉ:", error);
-    throw new Error("Lấy danh sách địa chỉ không thành công");
+    throw new Error(t("api:user.fetchAddressesFailed"));
   }
 };
 
@@ -126,7 +127,7 @@ export const getAddressesById = async (id) => {
     return response.data; 
   } catch (error) {
     console.error("Lỗi khi lấy địa chỉ theo ID:", error);
-    throw new Error("Lấy địa chỉ theo ID không thành công");
+    throw new Error(t("api:user.fetchAddressFailed"));
   }
 };
 
@@ -162,7 +163,7 @@ export const updateAddress = async (address) => {
     return response.data; 
   } catch (error) {
     console.error("Lỗi khi cập nhật địa chỉ:", error);
-    throw new Error("Cập nhật địa chỉ không thành công");
+    throw new Error(t("api:user.updateAddressFailed"));
   }
 };
 
@@ -175,7 +176,7 @@ export const deleteAddress = async (id) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi xóa địa chỉ:", error);
-    throw new Error("Xóa địa chỉ không thành công");
+    throw new Error(t("api:user.deleteAddressFailed"));
   }
 };
 
@@ -189,7 +190,7 @@ export const getUsers = async (params = {}) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi lấy danh sách người dùng:", error);
-    throw new Error("Lấy danh sách người dùng không thành công");
+    throw new Error(t("api:user.fetchListFailed"));
   }
 };
 
@@ -202,7 +203,7 @@ export const getUserById = async (id) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi lấy thông tin người dùng:", error);
-    throw new Error("Lấy thông tin người dùng không thành công");
+    throw new Error(t("api:user.fetchFailed"));
   }
 };
 
@@ -216,7 +217,7 @@ export const updateUser = async (id, data) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi cập nhật người dùng:", error);
-    throw new Error("Cập nhật người dùng không thành công");
+    throw new Error(t("api:user.updateFailed"));
   }
 };
 
@@ -229,7 +230,7 @@ export const deleteUser = async (id) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi xóa người dùng:", error);
-    throw new Error("Xóa người dùng không thành công");
+    throw new Error(t("api:user.deleteFailed"));
   }
 };
 
@@ -243,7 +244,7 @@ export const toggleUserLock = async (id, requestBody) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi thay đổi trạng thái khóa:", error);
-    throw new Error("Thay đổi trạng thái khóa không thành công");
+    throw new Error(t("api:user.toggleLockFailed"));
   }
 };
 
@@ -257,6 +258,6 @@ export const changeUserPassword = async (id, requestBody) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi đổi mật khẩu:", error);
-    throw new Error("Đổi mật khẩu không thành công");
+    throw new Error(t("api:user.changePasswordFailed"));
   }
 };

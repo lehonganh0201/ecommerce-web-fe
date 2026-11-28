@@ -1,0 +1,115 @@
+{
+  "page": {
+    "title": "Quản lý kho chứa"
+  },
+  "error": {
+    "withReason": "Lỗi: {{message}} - Nguyên nhân: {{reason}}",
+    "withReasonMultiline": "Lỗi: {{message}} \n Nguyên nhân: {{reason}}"
+  },
+  "toast": {
+    "createSuccess": "Thêm kho thành công",
+    "updateSuccess": "Cập nhật kho thành công",
+    "deleteSuccess": "Xóa kho thành công",
+    "invalidCapacity": "Dung lượng phải là số hợp lệ"
+  },
+  "filters": {
+    "searchPlaceholder": "Tìm kiếm kho (tên, địa chỉ)...",
+    "exportExcel": "Xuất Excel",
+    "addWarehouse": "Thêm kho",
+    "showAdvanced": "Hiện bộ lọc nâng cao",
+    "hideAdvanced": "Ẩn bộ lọc nâng cao",
+    "city": "Thành phố",
+    "cityPlaceholder": "Nhập thành phố",
+    "district": "Quận/Huyện",
+    "districtPlaceholder": "Nhập quận/huyện",
+    "ward": "Phường/Xã",
+    "wardPlaceholder": "Nhập phường/xã",
+    "availableLabel": "Trạng thái sẵn có:",
+    "available": "Sẵn có ({{total}})",
+    "unavailable": "Không sẵn có ({{total}})",
+    "all": "Tất cả ({{total}})"
+  },
+  "list": {
+    "id": "ID",
+    "name": "Tên kho",
+    "address": "Địa chỉ",
+    "maxCapacity": "Dung lượng tối đa",
+    "available": "Sẵn có",
+    "status": "Trạng thái",
+    "actions": "Hành động",
+    "itemName": "kho",
+    "viewOrders": "Xem đơn hàng"
+  },
+  "pagination": {
+    "next": "Sau",
+    "first": "Đầu",
+    "last": "Cuối",
+    "summary": "Hiển thị <b>{{from}}</b> đến <b>{{to}}</b> của <b>{{total}}</b> {{itemName}}",
+    "pageOf": "Trang <num>{{page}}</num> / {{total}}",
+    "perPageBefore": "Hiển thị",
+    "perPageAfter": "{{itemName}} trên mỗi trang"
+  },
+  "form": {
+    "addTitle": "Thêm kho",
+    "editTitle": "Sửa kho",
+    "name": "Tên kho",
+    "phone": "Số điện thoại",
+    "street": "Đường",
+    "city": "Thành phố",
+    "selectCity": "Chọn thành phố",
+    "district": "Quận/Huyện",
+    "selectDistrict": "Chọn quận/huyện",
+    "ward": "Phường/Xã",
+    "selectWard": "Chọn phường/xã",
+    "maxCapacity": "Dung lượng tối đa",
+    "status": "Trạng thái",
+    "manager": "Quản lý",
+    "selectManager": "Chọn quản lý",
+    "description": "Mô tả"
+  },
+  "status": {
+    "OPEN": "Mở",
+    "CLOSED": "Đóng",
+    "UNDER_MAINTENANCE": "Bảo trì"
+  },
+  "delete": {
+    "title": "Xóa kho",
+    "message": "Bạn có chắc chắn muốn xóa kho <b>{{name}}</b>? Hành động này không thể hoàn tác."
+  },
+  "view": {
+    "title": "Chi tiết kho",
+    "name": "Tên kho",
+    "phone": "Số điện thoại",
+    "fullAddress": "Địa chỉ đầy đủ",
+    "maxCapacity": "Dung lượng tối đa",
+    "currentCapacity": "Dung lượng hiện tại",
+    "status": "Trạng thái",
+    "available": "Sẵn có",
+    "description": "Mô tả",
+    "viewOrders": "Xem đơn hàng"
+  },
+  "orders": {
+    "title": "Đơn hàng trong kho",
+    "loading": "Đang tải đơn hàng...",
+    "code": "Mã đơn",
+    "customer": "Khách hàng",
+    "total": "Tổng tiền",
+    "status": "Trạng thái",
+    "createdAt": "Ngày tạo",
+    "empty": "Không có đơn hàng nào."
+  },
+  "excel": {
+    "noData": "Không có dữ liệu để xuất!",
+    "sheetName": "Danh sách kho",
+    "fileName": "danh-sach-kho",
+    "id": "ID",
+    "name": "Tên kho",
+    "phone": "Số điện thoại",
+    "fullAddress": "Địa chỉ đầy đủ",
+    "maxCapacity": "Dung lượng tối đa",
+    "currentCapacity": "Dung lượng hiện tại",
+    "status": "Trạng thái",
+    "available": "Sẵn có",
+    "description": "Mô tả"
+  }
+}

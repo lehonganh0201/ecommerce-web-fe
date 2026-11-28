@@ -1,7 +1,8 @@
 /* eslint-disable */
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { formatNumber } from "@/utils/function/validateTime";
+import { formatCurrency } from "@/i18n/format";
+import { useTranslation } from "react-i18next";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import "./ProductItem.scss";
 import { getProductById } from "@/apis/product";
@@ -13,6 +14,7 @@ import { setQuantityOfCart } from "@/store/orderSlice";
 import { color } from "framer-motion";
 
 const ProductItem = ({ product }) => {
+  const { t } = useTranslation("product");
   const [indexImage, setIndexImage] = useState(0);
   const navigate = useNavigate();
   const [isFetching, setIsFetching] = useState(false);
@@ -40,11 +42,11 @@ const ProductItem = ({ product }) => {
         (item) => item.id !== product.id
       );
       localStorage.setItem("likeProducts", JSON.stringify(updatedLikeProducts));
-      toast.info("Đã xóa sản phẩm khỏi danh sách yêu thích");
+      toast.info(t("detail.removedFromWishlist"));
     } else {
       const updatedLikeProducts = [...likeProducts, product];
       localStorage.setItem("likeProducts", JSON.stringify(updatedLikeProducts));
-      toast.success("Đã thêm sản phẩm vào danh sách yêu thích");
+      toast.success(t("detail.addedToWishlist"));
     }
   };
 
@@ -56,7 +58,7 @@ const ProductItem = ({ product }) => {
     const selectedVariant = product.variants?.[0] || product;
 
     if (!selectedVariant) {
-      toast.error("Không tìm thấy biến thể sản phẩm");
+      toast.error(t("detail.variantNotFound"));
       return;
     }
 
@@ -69,7 +71,7 @@ const ProductItem = ({ product }) => {
 
         await addToCart(data);
         dispatch(setQuantityOfCart(quantityOfCart + quantityToAdd));
-        toast.success("Thêm sản phẩm vào giỏ hàng thành công");
+        toast.success(t("detail.addToCartSuccess"));
       } else {
         const productCart = {
           id: product.id,
@@ -103,15 +105,15 @@ const ProductItem = ({ product }) => {
         );
         dispatch(setQuantityOfCart(totalQuantity));
 
-        toast.success("Thêm sản phẩm vào giỏ hàng thành công");
+        toast.success(t("detail.addToCartSuccess"));
       }
     } catch (error) {
       console.error("Error adding product to cart:", error);
       if (axios.isAxiosError(error) && error.response?.status === 401) {
-        toast.error("Phiên đăng nhập hết hạn, vui lòng đăng nhập lại");
+        toast.error(t("error.sessionExpired"));
         navigate("/auth");
       } else {
-        toast.error("Không thể thêm sản phẩm vào giỏ hàng");
+        toast.error(t("detail.addToCartError"));
       }
     }
   };
@@ -144,7 +146,7 @@ const ProductItem = ({ product }) => {
         className="product-item_add-to-card"
         onClick={(e) => handleClickAddToCart(e)}
       >
-        Thêm vào giỏ hàng
+        {t("detail.addToCart")}
       </button>
 
       <div className="product-item_img-list">
@@ -165,12 +167,12 @@ const ProductItem = ({ product }) => {
 
       <div className="product-item_price">
         <div className="product-meta">
-          <span>Đã bán: {product.totalSold}</span>
+          <span>{t("item.sold", { count: product.totalSold })}</span>
           <span> - </span>
-          <span>Tồn kho: {product.stock}</span>
+          <span>{t("detail.stock", { stock: product.stock })}</span>
         </div>
         <p className="product-item_price-fake">
-          {formatNumber(product.basePrice)} đ
+          {formatCurrency(product.basePrice)}
         </p>
       </div>
 

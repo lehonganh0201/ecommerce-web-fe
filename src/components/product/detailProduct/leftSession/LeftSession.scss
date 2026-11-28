@@ -120,3 +120,20 @@
     }
   }
 }
+
+// Ảnh của phân loại đang chọn (giống Shopee): phủ lên ảnh chính, bấm thumbnail để quay lại.
+.left-session .swiper-images__preview {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}

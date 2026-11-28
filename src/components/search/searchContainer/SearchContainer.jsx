@@ -4,8 +4,10 @@ import { useSelector } from "react-redux";
 import { Pagination } from "antd";
 import ProductItem from "@/components/product/discountedProduct/productItem/ProductItem";
 import "./SearchContainer.scss";
+import { useTranslation } from "react-i18next";
 
 const SearchContainer = ({ searchKeyword, inputImage }) => {
+  const { t } = useTranslation("product");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(8);
   const [displayProducts, setDisplayProducts] = useState([]);
@@ -24,10 +26,10 @@ const SearchContainer = ({ searchKeyword, inputImage }) => {
     <div data-aos="fade-up" className="search-container">
       {inputImage && (
         <div className="search-container__image">
-          <img src={inputImage} alt="Sản phẩm tương tự" />
+          <img src={inputImage} alt={t("search.similarProducts")} />
         </div>
       )}
-      <p className="search-total">Có {total} kết quả tìm kiếm</p>
+      <p className="search-total">{t("search.resultCount", { count: total })}</p>
       <div className="search-container__list">
         {displayProducts?.map((product, index) => (
           <ProductItem key={index} product={product} />

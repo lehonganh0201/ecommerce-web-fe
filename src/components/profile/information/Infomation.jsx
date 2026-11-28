@@ -2,10 +2,12 @@
 import React, { useEffect, useState } from "react";
 import { MdOutlineAccountCircle } from "react-icons/md";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 import "./Information.scss";
 import { getMe, uploadAvatar } from "@/apis/user";
 
 const Infomation = () => {
+  const { t } = useTranslation("profile");
   const [isEditting, setIsEditing] = useState(false);
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [information, setInformation] = useState({
@@ -39,7 +41,7 @@ const Infomation = () => {
         }
       } catch (error) {
         console.log("Error fetching user information:", error);
-        toast.error("Lỗi khi lấy thông tin người dùng");
+        toast.error(t("info.loadError"));
       }
     };
     fetchUserInformation();
@@ -49,11 +51,11 @@ const Infomation = () => {
     const file = e.target.files[0];
     if (file) {
       if (file.size > 1024 * 1024) {
-        toast.error("File quá lớn! Dung lượng tối đa 1MB.");
+        toast.error(t("avatar.tooLarge"));
         return;
       }
       if (!file.type.startsWith("image/")) {
-        toast.error("Chỉ chấp nhận file ảnh (.jpg, .png, .jpeg).");
+        toast.error(t("avatar.invalidType"));
         return;
       }
 
@@ -66,14 +68,14 @@ const Infomation = () => {
       setUploading(true);
       try {
         const response = await uploadAvatar(file);
-        toast.success("Upload avatar thành công!");
+        toast.success(t("avatar.uploadSuccess"));
         const updatedUser = await getMe();
         if (updatedUser.data.avatar) {
           setAvatar(updatedUser.data.avatar);
         }
       } catch (error) {
         console.error("Upload error:", error);
-        toast.error("Upload avatar thất bại!");
+        toast.error(t("avatar.uploadError"));
         setAvatar(null);
       } finally {
         setUploading(false);
@@ -101,22 +103,22 @@ const Infomation = () => {
   const handleSubmitChangePassword = async () => {
     const { oldPassword, newPassword, confirmNewPassword } = passwords;
     if (!oldPassword || !newPassword || !confirmNewPassword) {
-      toast.error("Vui lòng điền đầy đủ thông tin.");
+      toast.error(t("password.fillAll"));
       return;
     }
     if (newPassword !== confirmNewPassword) {
-      toast.error("Mật khẩu mới và xác nhận không khớp.");
+      toast.error(t("password.mismatch"));
       return;
     }
     if (newPassword.length < 6) {
-      toast.error("Mật khẩu mới phải có ít nhất 6 ký tự.");
+      toast.error(t("password.minLength"));
       return;
     }
     // TODO: Gọi API đổi mật khẩu, ví dụ: await changePassword({ oldPassword, newPassword });
     try {
       // const response = await changePassword({ oldPassword, newPassword });
       // if (response.success) {
-      toast.success("Đổi mật khẩu thành công!");
+      toast.success(t("password.success"));
       setShowChangePassword(false);
       setPasswords({
         oldPassword: "",
@@ -126,7 +128,7 @@ const Infomation = () => {
       // }
     } catch (error) {
       console.error("Error changing password:", error);
-      toast.error("Đổi mật khẩu thất bại. Vui lòng thử lại.");
+      toast.error(t("password.error"));
     }
   };
 
@@ -141,15 +143,15 @@ const Infomation = () => {
 
   return (
     <div className="information" data-aos="fade-right">
-      <h1 className="information__title">Hồ sơ của tôi</h1>
+      <h1 className="information__title">{t("info.title")}</h1>
       <p className="information__description">
-        Quản lý thông tin hồ sơ để bảo mật tài khoản
+        {t("info.description")}
       </p>
       <hr />
       <div className="information__content">
         <div className="information__content__form">
           <div className="information__content__form__item">
-            <p>Tên đăng nhập</p>
+            <p>{t("info.username")}</p>
             <input
               type="text"
               value={information.username}
@@ -159,7 +161,7 @@ const Infomation = () => {
             />
           </div>
           <div className="information__content__form__item">
-            <p>Họ</p>
+            <p>{t("info.firstName")}</p>
             <input
               type="text"
               value={information.firstName}
@@ -169,7 +171,7 @@ const Infomation = () => {
             />
           </div>
           <div className="information__content__form__item">
-            <p>Tên</p>
+            <p>{t("info.lastName")}</p>
             <input
               type="text"
               value={information.lastName}
@@ -192,33 +194,33 @@ const Infomation = () => {
             {showChangePassword ? (
               <div className="information__content__form__password-form">
                 <div className="information__content__form__item">
-                  <p>Mật khẩu cũ</p>
+                  <p>{t("password.old")}</p>
                   <input
                     type="password"
                     name="oldPassword"
                     value={passwords.oldPassword}
                     onChange={handleChangePassword}
-                    placeholder="Nhập mật khẩu cũ"
+                    placeholder={t("password.oldPlaceholder")}
                   />
                 </div>
                 <div className="information__content__form__item">
-                  <p>Mật khẩu mới</p>
+                  <p>{t("password.new")}</p>
                   <input
                     type="password"
                     name="newPassword"
                     value={passwords.newPassword}
                     onChange={handleChangePassword}
-                    placeholder="Nhập mật khẩu mới"
+                    placeholder={t("password.newPlaceholder")}
                   />
                 </div>
                 <div className="information__content__form__item">
-                  <p>Xác nhận mật khẩu mới</p>
+                  <p>{t("password.confirm")}</p>
                   <input
                     type="password"
                     name="confirmNewPassword"
                     value={passwords.confirmNewPassword}
                     onChange={handleChangePassword}
-                    placeholder="Xác nhận mật khẩu mới"
+                    placeholder={t("password.confirm")}
                   />
                 </div>
                 <div className="information__content__form__btn__group">
@@ -226,13 +228,13 @@ const Infomation = () => {
                     onClick={handleSubmitChangePassword}
                     className="information__content__form__btn__group-save"
                   >
-                    Lưu
+                    {t("common:action.save")}
                   </button>
                   <button
                     onClick={handleCancelChangePassword}
                     className="information__content__form__btn__group-cancel"
                   >
-                    Hủy
+                    {t("common:action.cancel")}
                   </button>
                 </div>
               </div>
@@ -242,13 +244,13 @@ const Infomation = () => {
                   onClick={() => setIsEditing(true)}
                   className="information__content__form__btn-edit"
                 >
-                  Chỉnh sửa
+                  {t("info.edit")}
                 </button>
                 <button
                   onClick={() => setShowChangePassword(true)}
                   className="information__content__form__btn-change-password"
                 >
-                  Đổi mật khẩu
+                  {t("password.change")}
                 </button>
               </div>
             ) : (
@@ -259,7 +261,7 @@ const Infomation = () => {
                   }}
                   className="information__content__form__btn__group-save"
                 >
-                  Lưu
+                  {t("common:action.save")}
                 </button>
                 <button
                   onClick={() => {
@@ -267,7 +269,7 @@ const Infomation = () => {
                   }}
                   className="information__content__form__btn__group-cancel"
                 >
-                  Hủy
+                  {t("common:action.cancel")}
                 </button>
               </div>
             )}
@@ -290,9 +292,9 @@ const Infomation = () => {
               onChange={(e) => handleChangeAvatar(e)}
               disabled={uploading}
             />
-            <span>{uploading ? "Đang upload..." : "Chọn ảnh đại diện"}</span>
+            <span>{uploading ? t("avatar.uploading") : t("avatar.choose")}</span>
           </label>
-          <p>Dung lượng tối đa 1MB. Định dạng: .jpg, .png, .jpeg</p>
+          <p>{t("avatar.hint")}</p>
         </div>
       </div>
     </div>

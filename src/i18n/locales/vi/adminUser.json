@@ -1,0 +1,123 @@
+{
+  "page": {
+    "title": "Quản lý người dùng"
+  },
+  "error": {
+    "withReason": "Lỗi: {{message}} - Nguyên nhân: {{reason}}",
+    "withReasonMultiline": "Lỗi: {{message}} \n Nguyên nhân: {{reason}}"
+  },
+  "toast": {
+    "deleteSuccess": "Xóa người dùng thành công",
+    "updateSuccess": "Cập nhật người dùng thành công",
+    "toggleLockSuccess": "Thay đổi trạng thái khóa thành công!",
+    "switchedToAll": "Đã chuyển sang xem tất cả để hiển thị thay đổi",
+    "changePasswordSuccess": "Thay đổi mật khẩu thành công",
+    "passwordMismatch": "Mật khẩu xác nhận không khớp!",
+    "assignRoleSuccess": "Gán role thành công!",
+    "assignRoleFailed": "Gán role thất bại!"
+  },
+  "filters": {
+    "searchPlaceholder": "Tìm kiếm người dùng (tên, email, ID)...",
+    "exportExcel": "Xuất thành Excel",
+    "statusLabel": "Trạng thái kích hoạt:",
+    "lockLabel": "Trạng thái khóa:",
+    "all": "Tất cả ({{total}})",
+    "enabled": "Kích hoạt ({{total}})",
+    "disabled": "Vô hiệu hóa ({{total}})",
+    "unlocked": "Mở khóa ({{total}})",
+    "locked": "Khóa ({{total}})"
+  },
+  "list": {
+    "id": "ID",
+    "username": "Tên đăng nhập",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "role": "Vai trò",
+    "enabled": "Kích hoạt",
+    "locked": "Khóa",
+    "balance": "Số dư",
+    "actions": "Hành động",
+    "itemName": "người dùng"
+  },
+  "item": {
+    "locked": "Khóa",
+    "unlocked": "Mở",
+    "assignRole": "Gán Role",
+    "lock": "Khóa",
+    "unlock": "Mở khóa",
+    "changePassword": "Đổi mật khẩu"
+  },
+  "pagination": {
+    "next": "Sau",
+    "first": "Đầu",
+    "last": "Cuối",
+    "summary": "Hiển thị <b>{{from}}</b> đến <b>{{to}}</b> của <b>{{total}}</b> {{itemName}}",
+    "pageOf": "Trang <num>{{page}}</num> / {{total}}",
+    "perPageBefore": "Hiển thị",
+    "perPageAfter": "{{itemName}} trên mỗi trang"
+  },
+  "form": {
+    "addTitle": "Thêm người dùng",
+    "editTitle": "Sửa người dùng",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "dateOfBirth": "Ngày sinh",
+    "gender": "Giới tính",
+    "role": "Vai trò",
+    "selectRole": "Chọn vai trò",
+    "loadingRoles": "Đang tải roles...",
+    "enabled": "Kích hoạt",
+    "avatar": "Avatar"
+  },
+  "gender": {
+    "male": "Nam",
+    "female": "Nữ",
+    "other": "Khác"
+  },
+  "assignRole": {
+    "title": "Gán Role cho User",
+    "selectLabel": "Chọn Role",
+    "selectPlaceholder": "Chọn role",
+    "assigning": "Đang gán...",
+    "submit": "Gán Role"
+  },
+  "changePassword": {
+    "title": "Đổi mật khẩu",
+    "newPassword": "Mật khẩu mới",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "submit": "Đổi mật khẩu"
+  },
+  "delete": {
+    "title": "Xóa người dùng",
+    "message": "Bạn có chắc chắn muốn xóa người dùng <b>{{username}}</b>? Hành động này không thể hoàn tác."
+  },
+  "view": {
+    "title": "Chi tiết người dùng",
+    "downloadAvatar": "Tải avatar",
+    "fullName": "Họ và tên",
+    "phone": "Số điện thoại",
+    "dateOfBirth": "Ngày sinh",
+    "gender": "Giới tính",
+    "role": "Vai trò",
+    "enabled": "Kích hoạt",
+    "locked": "Khóa",
+    "balance": "Số dư"
+  },
+  "excel": {
+    "noData": "Không có dữ liệu để xuất!",
+    "sheetName": "Danh sách người dùng",
+    "fileName": "danh-sach-nguoi-dung",
+    "id": "ID",
+    "username": "Tên đăng nhập",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "firstName": "Họ",
+    "lastName": "Tên",
+    "dateOfBirth": "Ngày sinh",
+    "gender": "Giới tính",
+    "role": "Vai trò",
+    "enabled": "Kích hoạt",
+    "locked": "Khóa",
+    "balance": "Số dư"
+  }
+}

@@ -1,32 +1,23 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
+
+// label là getter: luôn trả về bản dịch theo ngôn ngữ hiện tại
+const statusOption = (value, color) => ({
+  value,
+  color,
+  get label() {
+    return i18n.t(`adminOrder:status.${value}`);
+  },
+});
 
 const STATUS_OPTIONS = [
-  {
-    value: "PENDING",
-    label: "Chờ xử lý",
-    color: "bg-yellow-100 text-yellow-800",
-  },
-  {
-    value: "PROCESSING",
-    label: "Đang xử lý",
-    color: "bg-indigo-100 text-indigo-800",
-  },
-  {
-    value: "SHIPPED",
-    label: "Đang vận chuyển",
-    color: "bg-blue-100 text-blue-800",
-  },
-  {
-    value: "DELIVERED",
-    label: "Đã giao",
-    color: "bg-green-100 text-green-800",
-  },
-  {
-    value: "PENDING_ASSIGNMENT",
-    label: "Chờ phân công",
-    color: "bg-purple-100 text-purple-800",
-  },
-  { value: "CANCELED", label: "Đã hủy", color: "bg-red-100 text-red-800" },
+  statusOption("PENDING", "bg-yellow-100 text-yellow-800"),
+  statusOption("PROCESSING", "bg-indigo-100 text-indigo-800"),
+  statusOption("SHIPPED", "bg-blue-100 text-blue-800"),
+  statusOption("DELIVERED", "bg-green-100 text-green-800"),
+  statusOption("PENDING_ASSIGNMENT", "bg-purple-100 text-purple-800"),
+  statusOption("CANCELED", "bg-red-100 text-red-800"),
 ];
 
 function getStatusColor(status) {
@@ -35,6 +26,7 @@ function getStatusColor(status) {
 }
 
 const OrderStatusBadge = ({ value, onChange, useFixedMenu = false }) => {
+  useTranslation("adminOrder"); // re-render khi đổi ngôn ngữ
   const [open, setOpen] = React.useState(false);
   const [menuPos, setMenuPos] = React.useState({ left: 0, top: 0, width: 0 });
   const buttonRef = React.useRef(null);

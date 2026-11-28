@@ -1,10 +1,12 @@
 // src/components/admin/warehouseAdmin/WarehouseAvailableFilter.jsx
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const WarehouseAvailableFilter = ({ availableFilter, onFilterChange, availableCounts, totalCount }) => {
+  const { t } = useTranslation("adminWarehouse");
   return (
     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
-      <span className="text-sm font-medium text-gray-700">Trạng thái sẵn có:</span>
+      <span className="text-sm font-medium text-gray-700">{t("filters.availableLabel")}</span>
       <div className="flex gap-1">
         <button
           onClick={() => onFilterChange(true)}
@@ -14,7 +16,7 @@ const WarehouseAvailableFilter = ({ availableFilter, onFilterChange, availableCo
               : "bg-green-100 text-green-800 hover:bg-green-200"
           }`}
         >
-          Sẵn có ({availableCounts.available})
+          {t("filters.available", { total: availableCounts.available })}
         </button>
         <button
           onClick={() => onFilterChange(false)}
@@ -24,7 +26,7 @@ const WarehouseAvailableFilter = ({ availableFilter, onFilterChange, availableCo
               : "bg-red-100 text-red-800 hover:bg-red-200"
           }`}
         >
-          Không sẵn có ({availableCounts.unavailable})
+          {t("filters.unavailable", { total: availableCounts.unavailable })}
         </button>
         <button
           onClick={() => onFilterChange(null)}
@@ -34,7 +36,7 @@ const WarehouseAvailableFilter = ({ availableFilter, onFilterChange, availableCo
               : "bg-blue-100 text-blue-800 hover:bg-blue-200"
           }`}
         >
-          Tất cả ({totalCount})
+          {t("filters.all", { total: totalCount })}
         </button>
       </div>
     </div>

@@ -6,7 +6,9 @@ import Layout from "@/components/commons/layout/Layout";
 import TitleRouter from "@/components/product/titleRouter/TitleRouter";
 import ProductItem from "@/components/product/discountedProduct/productItem/ProductItem";
 import { Pagination } from "antd";
+import { useTranslation } from "react-i18next";
 const FollowingProducts = () => {
+  const { t } = useTranslation("product");
   const [currentPage, setCurrentPage] = useState(1);
   const likeProducts = JSON.parse(localStorage.getItem("likeProducts")) || [];
 
@@ -15,10 +17,10 @@ const FollowingProducts = () => {
   };
   return (
     <Layout>
-      <TitleRouter title="Yêu thích" />
+      <TitleRouter title={t("wishlist.title")} />
       {likeProducts.length === 0 ? (
         <div className="following-products-empty">
-          Chưa có sản phẩm yêu thích nào, hãy thêm vào nhé!
+          {t("wishlist.empty")}
         </div>
       ) : (
         <div>

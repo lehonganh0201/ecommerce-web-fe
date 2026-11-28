@@ -1,8 +1,11 @@
 // src/components/admin/dashboard/StatsCards.jsx
 import React from "react";
 import { Users, ShoppingCart, DollarSign, Star } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { formatCurrency } from "@/i18n/format";
 
 const StatsCards = ({ statsData }) => {
+  const { t } = useTranslation("dashboard");
   const { activeRetention, conversionRate, averageCartStats, ratingStats } = statsData || {};
 
   const totalUsers = (activeRetention?.activeUsers ?? 0) + (activeRetention?.lockedUsers ?? 0);
@@ -20,7 +23,7 @@ const StatsCards = ({ statsData }) => {
           </div>
           <div className="text-right">
             <p className="text-2xl font-bold text-gray-900">{totalUsers}</p>
-            <p className="text-sm text-gray-500">Tổng người dùng</p>
+            <p className="text-sm text-gray-500">{t("summary.totalUsers")}</p>
           </div>
         </div>
       </div>
@@ -32,7 +35,7 @@ const StatsCards = ({ statsData }) => {
           </div>
           <div className="text-right">
             <p className="text-2xl font-bold text-gray-900">{totalOrders}</p>
-            <p className="text-sm text-gray-500">Tổng đơn hàng</p>
+            <p className="text-sm text-gray-500">{t("summary.totalOrders")}</p>
           </div>
         </div>
       </div>
@@ -44,9 +47,9 @@ const StatsCards = ({ statsData }) => {
           </div>
           <div className="text-right">
             <p className="text-2xl font-bold text-gray-900">
-              {totalRevenue.toLocaleString("vi-VN")} VNĐ
+              {formatCurrency(totalRevenue)}
             </p>
-            <p className="text-sm text-gray-500">Doanh thu</p>
+            <p className="text-sm text-gray-500">{t("table.revenue")}</p>
           </div>
         </div>
       </div>
@@ -58,7 +61,7 @@ const StatsCards = ({ statsData }) => {
           </div>
           <div className="text-right">
             <p className="text-2xl font-bold text-gray-900">{avgRating.toFixed(1)}</p>
-            <p className="text-sm text-gray-500">Đánh giá trung bình</p>
+            <p className="text-sm text-gray-500">{t("rating.average")}</p>
           </div>
         </div>
       </div>

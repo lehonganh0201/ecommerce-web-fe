@@ -1,0 +1,209 @@
+{
+  "page": {
+    "loadError": "Failed to load dashboard data: {{message}}",
+    "loading": "Loading data...",
+    "overview": "Overview",
+    "inventoryCart": "Inventory & Carts",
+    "financeConversion": "Finance & Conversion",
+    "users": "Users",
+    "products": "Products",
+    "salesRatings": "Sales & Ratings",
+    "posts": "Posts",
+    "bestSellerDetail": "Best-seller details"
+  },
+  "apiError": {
+    "fetchFailed": "Failed to fetch {{name}}",
+    "postStats": "Failed to fetch post statistics"
+  },
+  "dateFilter": {
+    "applySuccess": "Date filter applied!",
+    "refreshSuccess": "Data refreshed!",
+    "from": "From:",
+    "to": "To:",
+    "apply": "Apply",
+    "refresh": "Refresh"
+  },
+  "chart": {
+    "users_one": "{{count}} user",
+    "users_other": "{{count}} users",
+    "quantity": "Quantity",
+    "dayMonthFormat": "MM/DD"
+  },
+  "table": {
+    "productName": "Product name",
+    "totalQuantity": "Total quantity",
+    "totalValue": "Total value",
+    "quantitySold": "Quantity sold",
+    "revenue": "Revenue",
+    "percentage": "Share %",
+    "carts": "Carts",
+    "orders": "Orders",
+    "stockQuantity": "Stock quantity"
+  },
+  "summary": {
+    "totalUsers": "Total users",
+    "totalOrders": "Total orders"
+  },
+  "retention": {
+    "title": "User retention",
+    "newUsers": "New users",
+    "activeUsers": "Active users",
+    "lockedUsers": "Locked users",
+    "periodTotal": "Period: {{period}} | Total: {{total}}",
+    "rate": "Retention rate",
+    "noData": "No retention data"
+  },
+  "cart": {
+    "title": "Average cart statistics",
+    "topVariants_one": "Top {{count}} popular variant",
+    "topVariants_other": "Top {{count}} popular variants",
+    "avgPerCart": "Average per cart",
+    "totalValue": "Total cart value",
+    "totalCarts": "Total carts",
+    "topVariantsInCart": "Top variants in carts",
+    "noData": "No variant data"
+  },
+  "bestSeller": {
+    "title": "Best-selling products",
+    "topRevenue_one": "Total revenue of top {{count}}",
+    "topRevenue_other": "Total revenue of top {{count}}",
+    "revenueShare": "Revenue share (%)",
+    "noData": "No best-seller data"
+  },
+  "conversion": {
+    "title": "Order conversion rate",
+    "convertedCarts": "Converted carts",
+    "successOrders": "Successful orders",
+    "rate": "Conversion rate",
+    "perUser": "Details by user",
+    "noData": "No conversion data"
+  },
+  "inventory": {
+    "title": "Inventory statistics",
+    "summary": "Low-stock threshold: {{threshold}} | Total variants: {{total}}",
+    "outOfStockRate": "Out-of-stock rate",
+    "totalStock": "Total stock quantity: {{total}}",
+    "lowStockTitle": "Low-stock products (below {{threshold}})",
+    "noData": "No low-stock products"
+  },
+  "region": {
+    "title": "Orders by region",
+    "summary": "Level: {{level}} | Total orders: {{total}}",
+    "shareBy": "Order share by {{level}}",
+    "tooltipValue_one": "{{percent}}% ({{count}} order)",
+    "tooltipValue_other": "{{percent}}% ({{count}} orders)",
+    "tooltipName": "Region: {{name}}",
+    "details": "{{level}} details",
+    "byCategory": "Breakdown by category",
+    "none": "None",
+    "noData": "No region data"
+  },
+  "payment": {
+    "title": "Payment methods",
+    "summary": "Success rate by method (Total successful: {{amount}})",
+    "successRate": "Success rate (%)",
+    "tooltipValue": "{{percent}}% ({{success}} successful / {{total}} total)",
+    "tooltipName": "Method: {{name}}",
+    "details": "Method details",
+    "method": "Method",
+    "totalPayments": "Total payments",
+    "success": "Successful",
+    "successAmount": "Successful amount",
+    "noData": "No payment data"
+  },
+  "posts": {
+    "loadError": "Couldn't load post statistics.",
+    "totalPosts": "Total posts",
+    "totalPostsNote": "{{draft}} drafts · {{archived}} archived · {{trashed}} in trash",
+    "published": "Published",
+    "publishedNote_one": "{{value}} post published in this period",
+    "publishedNote_other": "{{value}} posts published in this period",
+    "scheduled": "Scheduled",
+    "scheduledNote": "Will be published automatically at the set time",
+    "viewsInRange": "Views in this period",
+    "totalViewsNote_one": "{{value}} view in total",
+    "totalViewsNote_other": "{{value}} views in total",
+    "viewsByDayTitle": "Post views by day",
+    "viewsUpdateNote": "Views are updated every 5 minutes",
+    "noViews": "No views in this period",
+    "viewsUnit": "views",
+    "byCategoryTitle": "Posts by category",
+    "noPosts": "No posts yet",
+    "postsUnit": "posts",
+    "topPostsTitle": "Most viewed posts in this period",
+    "colPost": "Post",
+    "colViews": "Views"
+  },
+  "category": {
+    "title": "Products by category",
+    "summary": "Active products: {{products}} | Variants: {{variants}}",
+    "top5": "Top 5 categories (% of products)",
+    "tooltipValue": "{{percent}}% ({{products}} products, {{variants}} variants)",
+    "tooltipName": "Category: {{name}}",
+    "all": "All categories",
+    "colCategory": "Category",
+    "colProducts": "Products",
+    "noData": "No category data"
+  },
+  "images": {
+    "title": "Product image statistics",
+    "average": "Average: {{value}} images/product",
+    "min": "Minimum",
+    "avg": "Average",
+    "max": "Maximum",
+    "uploadsOverTime": "Uploads over time",
+    "count_one": "{{count}} image",
+    "count_other": "{{count}} images",
+    "uploads": "Uploads",
+    "perProduct": "Details by product",
+    "colProductId": "Product ID",
+    "colImageCount": "Images",
+    "noData": "No image data"
+  },
+  "rating": {
+    "title": "Rating statistics",
+    "summary": "Level: {{level}} | Total reviews: {{total}}",
+    "average": "Average rating",
+    "highRate": "High ratings (≥4 stars)",
+    "tooltipValue_one": "{{avg}} / 5 ({{count}} review, {{high}}% high)",
+    "tooltipValue_other": "{{avg}} / 5 ({{count}} reviews, {{high}}% high)",
+    "tooltipProduct": "Product: {{name}}",
+    "noData": "No rating data"
+  },
+  "revenue": {
+    "title": "Revenue over time",
+    "total": "Total revenue",
+    "currentMonth": "Current month ({{period}})",
+    "currentValue_one": "{{amount}} ({{count}} order)",
+    "currentValue_other": "{{amount}} ({{count}} orders)",
+    "monthLabel": "Month: {{label}}",
+    "noData": "No revenue data"
+  },
+  "role": {
+    "title": "Users by role",
+    "summary": "Role distribution (Total: {{total}})",
+    "tooltipValue_one": "{{percent}}% ({{count}} user)",
+    "tooltipValue_other": "{{percent}}% ({{count}} users)",
+    "tooltipName": "Role: {{name}}",
+    "noData": "No role data"
+  },
+  "attributes": {
+    "title": "Top product attributes",
+    "summary": "Variants with attributes: {{total}} | Top {{topN}}",
+    "noData": "No attribute data"
+  },
+  "demographics": {
+    "title": "User demographics",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "total_one": "Total: {{value}} user",
+    "total_other": "Total: {{value}} users",
+    "byGender": "By gender",
+    "gender": "Gender",
+    "byAge": "By age group",
+    "topCities": "Top cities (Top 5)",
+    "colCity": "City",
+    "noData": "No city data"
+  }
+}

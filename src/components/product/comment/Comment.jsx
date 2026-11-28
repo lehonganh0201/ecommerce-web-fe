@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FaStar } from "react-icons/fa6";
@@ -9,6 +10,7 @@ import { getAllProducts } from "@/apis/product";
 import { getReviewsByProductId } from "@/apis/review";
 
 const Comment = () => {
+  const { t } = useTranslation("product");
   const [reviews, setReviews] = useState([]);
   const [products, setProducts] = useState([]);
 
@@ -48,7 +50,6 @@ const Comment = () => {
               rating: Math.min(5, comment.rating),
               avatar:
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm4Cp0JO-s03hFKGZ2WgyO4luH1JSSzcB0ZA&s",
-              job: "Khách hàng",
             }));
 
             return {
@@ -108,7 +109,7 @@ const Comment = () => {
 
             <div className="swiper-reviews__item-comment">
               <h1 className="swiper-reviews__item-comment-title">
-                ĐÁNH GIÁ CỦA KHÁCH HÀNG
+                {t("comment.title")}
               </h1>
 
               {/* Swiper for reviews */}
@@ -149,7 +150,7 @@ const Comment = () => {
                         />
                       </div>
                       <p className="swiper-comment_name">{comment.name}</p>
-                      <p className="swiper-comment_job">{comment.job}</p>
+                      <p className="swiper-comment_job">{t("comment.customer")}</p>
                     </div>
                   </SwiperSlide>
                 ))}

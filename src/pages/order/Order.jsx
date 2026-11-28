@@ -8,6 +8,7 @@ import RightOrder from "@/components/order/rightOrder/RightOrder";
 import Address from "@/components/order/address/Address";
 import UpdateAddress from "@/components/order/address/UpdateAddress";
 import ConfirmDeleteAddress from "@/components/order/address/ConfirmDeleteAddress";
+import { getCurrentLanguage } from "@/i18n";
 
 const Order = () => {
   const [isShowAddAddress, setIsShowAddAddress] = useState(false);
@@ -22,7 +23,7 @@ const Order = () => {
   const [orderInformation, setOrderInformation] = useState({
     paymentMethod: "COD",
     addressId: null,
-    language: "vi",
+    language: getCurrentLanguage(), // ngôn ngữ trang thanh toán VNPay
     bankCode: null,
     items: [],
   });

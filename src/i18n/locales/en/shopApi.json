@@ -1,0 +1,23 @@
+{
+  "order": {
+    "createFailed": "Failed to place order",
+    "fetchFailed": "Failed to load orders",
+    "fetchConfirmedFailed": "Failed to load confirmed order",
+    "fetchByReferenceFailed": "Failed to load order by reference code",
+    "updateStatusFailed": "Failed to update status"
+  },
+  "cart": {
+    "fetchFailed": "Failed to load cart items",
+    "clearFailed": "Failed to clear cart",
+    "removeFailed": "Failed to remove product from cart",
+    "updateFailed": "Failed to update cart item"
+  },
+  "review": {
+    "fetchFailed": "Failed to load reviews",
+    "fetchAverageFailed": "Failed to load average rating",
+    "createFailed": "Failed to submit review"
+  },
+  "shipping": {
+    "routeFailed": "Failed to load delivery route"
+  }
+}

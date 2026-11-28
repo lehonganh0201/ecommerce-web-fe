@@ -1,0 +1,50 @@
+{
+  "page": {
+    "title": "Quản lý danh mục",
+    "loadError": "Lỗi: {{message}} - Nguyên nhân: {{reason}} "
+  },
+  "apiError": {
+    "fetchList": "Lấy danh sách danh mục không thành công",
+    "fetchDetail": "Không thể lấy thông tin danh mục"
+  },
+  "toast": {
+    "uploading": "Đang upload...",
+    "uploadSuccess": "Upload hình ảnh thành công!",
+    "uploadError": "Lỗi khi upload hình ảnh!",
+    "createSuccess": "Thêm danh mục thành công!",
+    "updateWithImageSuccess": "Cập nhật danh mục và hình ảnh thành công!",
+    "updateSuccess": "Cập nhật danh mục thành công!",
+    "submitError": "LỖI: {{message}}",
+    "deleteSuccess": "Xóa danh mục thành công!",
+    "deleteError": "Lỗi: {{message}}"
+  },
+  "filters": {
+    "searchPlaceholder": "Tìm kiếm danh mục...",
+    "exportExcel": "Xuất thành Excel",
+    "add": "Thêm danh mục"
+  },
+  "form": {
+    "name": "Tên danh mục",
+    "description": "Mô tả",
+    "image": "Ảnh minh họa"
+  },
+  "modal": {
+    "addTitle": "Thêm danh mục",
+    "editTitle": "Sửa danh mục"
+  },
+  "list": {
+    "name": "Tên danh mục",
+    "actions": "Thao tác",
+    "itemName": "danh mục"
+  },
+  "item": {
+    "noDescription": "Không có mô tả"
+  },
+  "view": {
+    "title": "Thông tin danh mục"
+  },
+  "delete": {
+    "title": "Xác nhận xóa",
+    "message": "Xác nhận xóa danh mục"
+  }
+}

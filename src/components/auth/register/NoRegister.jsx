@@ -1,17 +1,16 @@
 /* eslint-disable*/
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 import "./NoRegister.scss";
 const NoRegister = ({ setIsLogin }) => {
+  const { t } = useTranslation("auth");
   return (
     <div data-aos="fade-left" className={`no-register `}>
-      <h1>Đăng nhập</h1>
-      <p>
-        Chào mừng bạn đến với CreaT. Nếu bạn đã có tài khoản, có thể đăng nhập
-        tại ô dưới đây.
-      </p>
+      <h1>{t("login.title")}</h1>
+      <p>{t("panel.loginIntro")}</p>
       <div className="no-register_btn">
-        <button onClick={() => setIsLogin(true)}>Tôi có tài khoản</button>
+        <button onClick={() => setIsLogin(true)}>{t("panel.haveAccount")}</button>
       </div>
     </div>
   );

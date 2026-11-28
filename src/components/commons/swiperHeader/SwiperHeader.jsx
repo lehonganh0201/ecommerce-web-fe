@@ -5,9 +5,11 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { GrFormPrevious, GrFormNext } from "react-icons/gr";
+import { useTranslation } from "react-i18next";
 
 import "./SwiperHeader.scss";
 const SwiperHeader = () => {
+  const { t } = useTranslation("layout");
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const swiperRef = useRef(null);
@@ -51,9 +53,9 @@ const SwiperHeader = () => {
         }}
         className="swiper-container"
       >
-        <SwiperSlide>Chào đón bộ sưu tập thu đông 2024</SwiperSlide>
-        <SwiperSlide>Phái đẹp để yêu, vạn deal cưng chiều</SwiperSlide>
-        <SwiperSlide>Đồ mặc cả nhà, êm ái cả ngày</SwiperSlide>
+        <SwiperSlide>{t("promo.autumnWinter")}</SwiperSlide>
+        <SwiperSlide>{t("promo.womenDeals")}</SwiperSlide>
+        <SwiperSlide>{t("promo.familyWear")}</SwiperSlide>
       </Swiper>
       <button
         ref={nextRef}

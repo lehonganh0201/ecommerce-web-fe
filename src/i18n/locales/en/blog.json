@@ -1,0 +1,64 @@
+{
+  "breadcrumb": {
+    "home": "Home",
+    "news": "News"
+  },
+  "readingTime_one": "{{count}} min read",
+  "readingTime_other": "{{count}} min read",
+  "card": {
+    "readMore": "Read more"
+  },
+  "list": {
+    "categoryHeading": "Category: {{name}}",
+    "tagHeading": "Tag: #{{tag}}",
+    "metaDescription": "Fashion news, trends, outfit ideas and shopping tips.",
+    "loadError": "Couldn't load posts. Please try again later.",
+    "empty": "No posts yet.",
+    "emptyFiltered": "No posts in this section yet."
+  },
+  "detail": {
+    "notFoundTitle": "Post not found",
+    "loadErrorTitle": "Couldn't load the post",
+    "notFoundMessage": "This post doesn't exist or has been removed.",
+    "loadErrorMessage": "Something went wrong, please try again later.",
+    "otherPosts": "See other posts",
+    "byAuthor": "By {{name}}",
+    "views_one": "{{views}} view",
+    "views_other": "{{views}} views",
+    "related": "Related posts",
+    "products": "Products in this post"
+  },
+  "search": {
+    "inputLabel": "Search posts",
+    "placeholder": "Search news...",
+    "resultTotal_one": "{{count}} result",
+    "resultTotal_other": "{{count}} results",
+    "viewAll": "View all results",
+    "pageTitle": "Search \"{{term}}\"",
+    "searching": "Searching...",
+    "resultCount_one": "{{count}} matching result ",
+    "resultCount_other": "{{count}} matching results ",
+    "forTerm": "for \"{{term}}\"",
+    "noResultAlt": "No results found",
+    "noResultTitle": "No results found",
+    "noResultMessage": "No results found for \"{{term}}\". Please try a different keyword.",
+    "viewAllPosts": "View all posts"
+  },
+  "share": {
+    "copySuccess": "Link copied",
+    "copyError": "Couldn't copy the link",
+    "label": "Share:",
+    "to": "Share on {{name}}",
+    "copyLink": "Copy link",
+    "share": "Share"
+  },
+  "sidebar": {
+    "featured": "Featured post",
+    "popularTags": "Popular tags",
+    "categories": "Categories",
+    "latest": "Latest posts"
+  },
+  "toc": {
+    "title": "Table of contents"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Cart",
+  "heading": "Your cart",
+  "guest": {
+    "notice": "You're viewing a temporary cart.",
+    "noticeSuffix": "to save your cart and check out."
+  },
+  "empty": "Your cart is empty",
+  "continueShopping": "Continue shopping",
+  "continueBuying": "Continue shopping",
+  "total": "Total:",
+  "checkoutNow": "Check out now",
+  "loginToCheckout": "Log in to check out",
+  "toast": {
+    "selectProducts": "Please select products to check out!",
+    "loginToCheckout": "You need to log in to check out"
+  },
+  "item": {
+    "searchSimilar": "Find similar products"
+  }
+}

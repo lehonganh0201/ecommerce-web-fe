@@ -19,8 +19,10 @@ import {
   getUserById,
   changeUserPassword
 } from "@/apis/user";
+import { useTranslation } from "react-i18next";
 
 const UserAdminPage = () => {
+  const { t } = useTranslation("adminUser");
   const [users, setUsers] = useState([]);
   const [allUsers, setAllUsers] = useState([]);
   const [showModal, setShowModal] = useState(null);
@@ -93,7 +95,7 @@ const UserAdminPage = () => {
       setItemsPerPage(res.meta.pageSize || res.meta.size);
     } catch (err) {
       toast.error(
-        `Lỗi: ${err.message} - Nguyên nhân: ${err.response?.statusText || "Unknown"}`
+        t("error.withReason", { message: err.message, reason: err.response?.statusText || "Unknown" })
       );
       console.log(err);
     }
@@ -203,7 +205,7 @@ const UserAdminPage = () => {
     try {
       const response = await deleteUser(id);
       if (response.status === 204) {
-        toast.success("Xóa người dùng thành công");
+        toast.success(t("toast.deleteSuccess"));
         setShowModal(null);
         const enabledFilter = statusFilter === "All" ? null : statusFilter === "Enabled";
         const lockedFilter = lockFilter === "All" ? null : lockFilter === "Locked";
@@ -221,7 +223,7 @@ const UserAdminPage = () => {
       }
     } catch (err) {
       toast.error(
-        `Lỗi: ${err.message} - Nguyên nhân: ${err.response?.statusText || ""}`
+        t("error.withReason", { message: err.message, reason: err.response?.statusText || "" })
       );
       console.log(err);
     }
@@ -235,7 +237,7 @@ const UserAdminPage = () => {
     try {
       const request = { locked: !user.locked };
       const res = await toggleUserLock(user.id, request);
-      toast.success("Thay đổi trạng thái khóa thành công!");
+      toast.success(t("toast.toggleLockSuccess"));
       const enabledFilter = statusFilter === "All" ? null : statusFilter === "Enabled";
       const lockedFilter = lockFilter === "All" ? null : lockFilter === "Locked";
       const sortBy = sortConfig.key || "createdAt";
@@ -251,11 +253,11 @@ const UserAdminPage = () => {
       );
       if (lockFilter !== "All" && request.locked !== (lockFilter === "Locked")) {
         setLockFilter("All");
-        toast.info("Đã chuyển sang xem tất cả để hiển thị thay đổi");
+        toast.info(t("toast.switchedToAll"));
       }
     } catch (err) {
       toast.error(
-        `Lỗi: ${err.message} \n Nguyên nhân: ${err.response?.statusText || ""}`
+        t("error.withReasonMultiline", { message: err.message, reason: err.response?.statusText || "" })
       );
     }
   };
@@ -278,7 +280,7 @@ const UserAdminPage = () => {
     try {
       const response = await updateUser(selectedUser.id, formdata);
       if (response.status === 200) {
-        toast.success("Cập nhật người dùng thành công");
+        toast.success(t("toast.updateSuccess"));
       }
       setShowModal(null);
       const enabledFilter = statusFilter === "All" ? null : statusFilter === "Enabled";
@@ -296,7 +298,7 @@ const UserAdminPage = () => {
       );
     } catch (err) {
       toast.error(
-        `Lỗi: ${err.message} \n Nguyên nhân: ${err.response?.statusText || ""}`
+        t("error.withReasonMultiline", { message: err.message, reason: err.response?.statusText || "" })
       );
       console.log(err);
     }
@@ -307,12 +309,12 @@ const UserAdminPage = () => {
       const request = { newPassword: passwordData.newPassword, confirmPassword: passwordData.confirmPassword };
       const response = await changeUserPassword(selectedUser.id, request);
       if (response.status === 200) {
-        toast.success("Thay đổi mật khẩu thành công");
+        toast.success(t("toast.changePasswordSuccess"));
       }
       setShowModal(null);
     } catch (err) {
       toast.error(
-        `Lỗi: ${err.message} \n Nguyên nhân: ${err.response?.statusText || ""}`
+        t("error.withReasonMultiline", { message: err.message, reason: err.response?.statusText || "" })
       );
       console.log(err);
     }
@@ -333,7 +335,7 @@ const UserAdminPage = () => {
   return (
     <LayoutAdmin>
       <div className="flex-1 overflow-auto relative z-10">
-        <HeaderAdmin title={"Quản lý người dùng"} />
+        <HeaderAdmin title={t("page.title")} />
         <main className="max-w-7xl mx-auto py-6 px-4 lg:px-8">
           <motion.div
             initial={{ opacity: 0, x: 30 }}

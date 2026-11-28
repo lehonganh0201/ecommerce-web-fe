@@ -1,11 +1,13 @@
 /* eslint-disable*/
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import "./Accessory.scss";
 import Line from "@/components/commons/line/Line";
 import ProductItem from "../../discountedProduct/productItem/ProductItem";
 import { getAllProducts } from "@/apis/product";
 const Accessory = () => {
+  const { t } = useTranslation("product");
   const [menu, setMenu] = useState("male");
   const [listProduct, setListProduct] = useState([]);
 
@@ -50,33 +52,33 @@ const Accessory = () => {
           <p className="accessory-advertise__title">
             <span>BLACK</span>
             <span className="yellow">FRIDAY</span>
-            <span>CÓ GÌ?</span>
+            <span>{t("collection.accessory.whatsOn")}</span>
           </p>
         </div>
         <div className="accessory-advertise__right">
           <div className="accessory-advertise__right-item">
             <div className="accessory-advertise__right-item-one one">
-              <p className="title">SALE TỚI 50%</p>
-              <p className="description">Sản phẩm phụ kiện</p>
+              <p className="title">{t("collection.accessory.saleTitle")}</p>
+              <p className="description">{t("collection.accessory.saleDesc")}</p>
             </div>
             <div className="accessory-advertise__right-item-one two">
-              <p className="title">SẢ HÀNG LỚN</p>
-              <p className="description">Hơn 200 loại giày dép</p>
+              <p className="title">{t("collection.accessory.clearanceTitle")}</p>
+              <p className="description">{t("collection.accessory.clearanceDesc")}</p>
             </div>
           </div>
           <div className="accessory-advertise__right-item">
             <div className="accessory-advertise__right-item-one three">
-              <p className="title">MUA 1 TẶNG 1</p>
-              <p className="description">Sản phẩm trong BST Spring 2024</p>
+              <p className="title">{t("collection.accessory.bogoTitle")}</p>
+              <p className="description">{t("collection.accessory.bogoDesc")}</p>
             </div>
             <div className="accessory-advertise__right-item-one four">
-              <p className="title">TẶNG PHỤ KIỆN</p>
-              <p className="description">Khi mua váy thuộc BST</p>
+              <p className="title">{t("collection.accessory.giftTitle")}</p>
+              <p className="description">{t("collection.accessory.giftDesc")}</p>
             </div>
           </div>
         </div>
       </div>
-      <Line title="PHỤ KIỆN" />
+      <Line title={t("collection.accessory.title")} />
       <div data-aos="fade-up" className="accessory-products-menu__list">
         <ul className="accessory-products-menu__list-item">
           <li
@@ -85,7 +87,7 @@ const Accessory = () => {
             }`}
             onClick={() => setMenu("male")}
           >
-            Phụ kiện nam
+            {t("collection.accessory.male")}
           </li>
           <li
             className={`accessory-products-menu__li ${
@@ -93,7 +95,7 @@ const Accessory = () => {
             }`}
             onClick={() => setMenu("female")}
           >
-            Phụ kiện nữ
+            {t("collection.accessory.female")}
           </li>
           <li
             className={`accessory-products-menu__li ${
@@ -101,7 +103,7 @@ const Accessory = () => {
             }`}
             onClick={() => setMenu("sock")}
           >
-            Tất/vớ
+            {t("collection.accessory.sock")}
           </li>
         </ul>
       </div>

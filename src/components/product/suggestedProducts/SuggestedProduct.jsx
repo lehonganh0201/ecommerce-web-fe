@@ -5,8 +5,10 @@ import "./SuggestedProduct.scss";
 import Line from "@/components/commons/line/Line";
 import ProductItem from "../discountedProduct/productItem/ProductItem";
 import { getAllProducts } from "@/apis/product";
+import { useTranslation } from "react-i18next";
 
 const SuggestedProduct = () => {
+  const { t } = useTranslation("product");
   const [menu, setMenu] = useState("new");
 
   const [listProduct, setListProduct] = useState([]);
@@ -46,7 +48,7 @@ const SuggestedProduct = () => {
   }, [menu]);
   return (
     <div className="suggested-products">
-      <Line title="SẢN PHẨM GỢI Ý" />
+      <Line title={t("suggested.title")} />
 
       <div data-aos="fade-up" className="suggested-products-menu__list">
         <ul className="suggested-products-menu__list-item">
@@ -56,7 +58,7 @@ const SuggestedProduct = () => {
             }`}
             onClick={() => setMenu("new")}
           >
-            Hàng mới về
+            {t("suggested.new")}
           </li>
           <li
             className={`suggested-products-menu__li ${
@@ -64,7 +66,7 @@ const SuggestedProduct = () => {
             }`}
             onClick={() => setMenu("discount")}
           >
-            Giá tốt
+            {t("suggested.bestPrice")}
           </li>
           <li
             className={`suggested-products-menu__li ${
@@ -72,7 +74,7 @@ const SuggestedProduct = () => {
             }`}
             onClick={() => setMenu("top")}
           >
-            Tìm kiếm nhiều nhất
+            {t("suggested.top")}
           </li>
         </ul>
       </div>

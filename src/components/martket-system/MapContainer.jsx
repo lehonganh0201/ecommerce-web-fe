@@ -1,6 +1,8 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const MapContainer = ({ currentMapUrl }) => {
+	const { t } = useTranslation("pages");
 	return (
 		<div className="bg-white border border-gray-300 rounded-lg overflow-hidden h-full">
 			<iframe
@@ -9,7 +11,7 @@ const MapContainer = ({ currentMapUrl }) => {
 				allowFullScreen=""
 				loading="lazy"
 				referrerPolicy="no-referrer-when-downgrade"
-				title="Google Maps"
+				title={t("marketSystem.mapTitle")}
 			></iframe>
 		</div>
 	);

@@ -4,6 +4,7 @@ import { ErrorMessage, Field, Form, Formik } from "formik";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import { FaRegEye, FaEyeSlash } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
@@ -14,6 +15,7 @@ import "./LoginForm.scss";
 import { login } from "@/apis/auth";
 
 const LoginForm = ({ setIsLogin }) => {
+  const { t } = useTranslation("auth");
   const [showPassword, setShowPassword] = useState(false);
   const [isFogotPassword, setIsForgotPassword] = useState(false);
   const navigate = useNavigate();
@@ -39,7 +41,7 @@ const LoginForm = ({ setIsLogin }) => {
       } else {
         navigate("/");
       }
-      toast.success("Đăng nhập thành công");
+      toast.success(t("login.success"));
     } catch (error) {
       console.error("Full login error:", JSON.stringify(error, null, 2));
       console.error("Is Axios error:", axios.isAxiosError(error));
@@ -52,28 +54,26 @@ const LoginForm = ({ setIsLogin }) => {
         switch (status) {
           case 400:
             toast.error(
-              data.message || "Dữ liệu không hợp lệ, vui lòng kiểm tra lại!"
+              data.message || t("error.invalidData")
             );
             break;
           case 401:
-            toast.error("Tên đăng nhập hoặc mật khẩu không đúng!");
+            toast.error(t("error.wrongCredentials"));
             break;
           case 403:
-            toast.error(
-              "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ hỗ trợ!"
-            );
+            toast.error(t("error.accountLocked"));
             break;
           case 404:
-            toast.error("Tài khoản không tồn tại!");
+            toast.error(t("error.accountNotExist"));
             break;
           case 429:
-            toast.error("Quá nhiều lần thử đăng nhập. Vui lòng thử lại sau!");
+            toast.error(t("error.tooManyAttempts"));
             break;
           case 500:
-            toast.error("Lỗi hệ thống, vui lòng thử lại sau!");
+            toast.error(t("error.systemRetry"));
             break;
           default:
-            toast.error("Đã xảy ra lỗi, vui lòng kiểm tra lại kết nối!");
+            toast.error(t("error.checkConnection"));
         }
       } else if (
         error.response &&
@@ -85,25 +85,25 @@ const LoginForm = ({ setIsLogin }) => {
           typeof errorData === "string" &&
           errorData.includes("400 Bad Request")
         ) {
-          toast.error("Dữ liệu không hợp lệ, vui lòng kiểm tra lại!");
+          toast.error(t("error.invalidData"));
         } else if (
           typeof errorData === "string" &&
           errorData.includes("401 Unauthorized")
         ) {
-          toast.error("Tên đăng nhập hoặc mật khẩu không đúng!");
+          toast.error(t("error.wrongCredentials"));
         } else if (typeof errorData === "string" && errorData.includes("403")) {
-          toast.error("Tài khoản của bạn đã bị khóa. Vui lòng liên hệ hỗ trợ!");
+          toast.error(t("error.accountLocked"));
         } else if (typeof errorData === "string" && errorData.includes("404")) {
-          toast.error("Tài khoản không tồn tại!");
+          toast.error(t("error.accountNotExist"));
         } else if (typeof errorData === "string" && errorData.includes("429")) {
-          toast.error("Quá nhiều lần thử đăng nhập. Vui lòng thử lại sau!");
+          toast.error(t("error.tooManyAttempts"));
         } else if (typeof errorData === "string" && errorData.includes("500")) {
-          toast.error("Lỗi hệ thống, vui lòng thử lại sau!");
+          toast.error(t("error.systemRetry"));
         } else {
-          toast.error("Lỗi không xác định từ máy chủ, vui lòng thử lại!");
+          toast.error(t("error.unknownServer"));
         }
       } else {
-        toast.error("Không thể kết nối đến máy chủ, vui lòng kiểm tra mạng!");
+        toast.error(t("error.cannotConnect"));
       }
     }
   };
@@ -118,7 +118,7 @@ const LoginForm = ({ setIsLogin }) => {
   };
   return (
     <div data-aos="fade-right" className={`login `}>
-      <h1>Đăng nhập</h1>
+      <h1>{t("login.title")}</h1>
       <div className="login-form">
         <Formik
           initialValues={initiateValues}
@@ -129,7 +129,7 @@ const LoginForm = ({ setIsLogin }) => {
             <Form onSubmit={handleSubmit}>
               <div className="login-form_item">
                 <label className="login-form_title" htmlFor="usernameOrEmail">
-                  Tên đăng nhập hoặc Email
+                  {t("login.usernameOrEmail")}
                 </label>
                 <Field
                   className="login-form_input"
@@ -144,7 +144,7 @@ const LoginForm = ({ setIsLogin }) => {
               </div>
               <div className="login-form_item password">
                 <label className="login-form_title" htmlFor="password">
-                  Mật khẩu
+                  {t("form.password")}
                 </label>
                 <Field
                   className="login-form_input"
@@ -168,25 +168,25 @@ const LoginForm = ({ setIsLogin }) => {
                   />
                 )}
               </div>
-              <button type="submit">Đăng nhập</button>
+              <button type="submit">{t("login.title")}</button>
               <p>
-                Bạn chưa có tài khoản?{" "}
-                <span onClick={() => setIsLogin(false)}>Đăng ký</span>
+                {t("login.noAccount")}{" "}
+                <span onClick={() => setIsLogin(false)}>{t("register.title")}</span>
               </p>
               <p
                 className="p_forgotPassword"
                 onClick={() => setIsForgotPassword(true)}
               >
-                Quên mật khẩu?
+                {t("login.forgotPassword")}
               </p>
               {isFogotPassword && (
                 <ForgotPassword setIsForgotPassword={setIsForgotPassword} />
               )}
-              <p>Hoặc</p>
+              <p>{t("login.or")}</p>
               <div className="login-gg">
                 <button>
                   <FcGoogle />
-                  <p>Đăng nhập bằng Google</p>
+                  <p>{t("login.withGoogle")}</p>
                 </button>
               </div>
             </Form>

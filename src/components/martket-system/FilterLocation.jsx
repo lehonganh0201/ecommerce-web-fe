@@ -1,6 +1,7 @@
 import React from "react";
 import { locationData } from "./dataLocation";
 import { motion } from 'framer-motion'
+import { useTranslation } from "react-i18next";
 const scrollbarStyle = {
     WebkitScrollbarWidth: "8px",
     scrollbarWidth: "thin",
@@ -16,7 +17,7 @@ const FilterLocation = ({
     locations,
     setCurrentMapUrl
 }) => {
-    
+    const { t } = useTranslation("pages");
     return (
         
         <div className="bg-orange-200 p-3 h-150 rounded-xl">
@@ -27,7 +28,7 @@ const FilterLocation = ({
                         onChange={setSelectedProvince}
                         className=" w-full px-4 py-3 rounded-lg border-none  bg-[#ff6347] text-white cursor-pointer outline-none"
                     >
-                        <option className="bg-[#ffffff] text-black" value="">Chọn tỉnh thành</option>
+                        <option className="bg-[#ffffff] text-black" value="">{t("marketSystem.selectProvince")}</option>
                         {Object.entries(locationData).map(([key, province]) => (
                             <option className="bg-[#ffffff] text-black" key={key} value={key}>
                                 {province.name}
@@ -41,7 +42,7 @@ const FilterLocation = ({
                             disabled={!selectedProvince}
                             className="w-fit px-4 py-3 rounded-lg bg-white cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed"
                         >
-                            <option value="">Chọn quận/huyện</option>
+                            <option value="">{t("marketSystem.selectDistrict")}</option>
                             {districts.map((district) => (
                                 <option key={district.value} value={district.value}>
                                     {district.name}
@@ -71,7 +72,7 @@ const FilterLocation = ({
                                 </h3>
                                 <div className="mb-1">
                                     <span className="font-medium mr-1">
-                                        Địa chỉ:
+                                        {t("marketSystem.address")}
                                     </span>
                                     <span
                                         className="text-gray-700 group-hover:text-white duration-100">
@@ -80,7 +81,7 @@ const FilterLocation = ({
                                 </div>
                                 <div>
                                     <span className="font-medium mr-1">
-                                        Hotline:
+                                        {t("marketSystem.hotline")}
                                     </span>
                                     <span className="text-gray-700 group-hover:text-white duration-100">
                                         {location.hotline}

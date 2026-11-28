@@ -2,6 +2,7 @@ import React from "react";
 import { Search, Download, Key } from "lucide-react";
 import UserStatusFilter from "./UserStatusFilter";
 import UserLockFilter from "./UserLockFilter";
+import { useTranslation } from "react-i18next";
 
 const UserFilters = ({
   searchQuery,
@@ -15,13 +16,14 @@ const UserFilters = ({
   lockCounts,
   totalCount,
 }) => {
+  const { t } = useTranslation("adminUser");
   return (
     <div className="bg-white p-4 rounded-lg shadow-sm mb-6 flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center">
       <div className="w-full sm:w-auto">
         <div className="relative">
           <input
             type="text"
-            placeholder="Tìm kiếm người dùng (tên, email, ID)..."
+            placeholder={t("filters.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
@@ -51,7 +53,7 @@ const UserFilters = ({
           className="flex items-center px-4 py-2 border border-gray-300 rounded-lg cursor-pointer text-gray-700 hover:bg-green-500 hover:text-white duration-200"
         >
           <Download className="h-4 w-4 mr-2" />
-          Xuất thành Excel
+          {t("filters.exportExcel")}
         </button>
       </div>
     </div>

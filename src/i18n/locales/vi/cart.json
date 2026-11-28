@@ -1,0 +1,21 @@
+{
+  "title": "Giỏ hàng",
+  "heading": "Giỏ hàng của bạn",
+  "guest": {
+    "notice": "Bạn đang xem giỏ hàng tạm thời.",
+    "noticeSuffix": "để lưu giỏ hàng và thanh toán."
+  },
+  "empty": "Giỏ hàng của bạn đang trống",
+  "continueShopping": "Tiếp tục mua sắm",
+  "continueBuying": "Tiếp tục mua hàng",
+  "total": "Tổng tiền:",
+  "checkoutNow": "Thanh toán ngay",
+  "loginToCheckout": "Đăng nhập để thanh toán",
+  "toast": {
+    "selectProducts": "Vui lòng chọn sản phẩm để thanh toán!",
+    "loginToCheckout": "Bạn cần đăng nhập để thanh toán"
+  },
+  "item": {
+    "searchSimilar": "Tìm kiếm sản phẩm tương tự"
+  }
+}

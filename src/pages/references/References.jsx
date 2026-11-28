@@ -3,6 +3,7 @@ import { getReferenceOrder } from "@/apis/order";
 import Layout from "@/components/commons/layout/Layout";
 import TitleRouter from "@/components/product/titleRouter/TitleRouter";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import "./References.scss";
 import OrderedItem from "@/components/order/orderedItem/OrderedItem";
@@ -10,6 +11,7 @@ import { getProductByVariantId } from "@/apis/variant";
 import { getProductById } from "@/apis/product";
 
 const References = () => {
+  const { t } = useTranslation("pages");
   const [references, setReferences] = useState("");
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -41,7 +43,7 @@ const References = () => {
                 console.warn(`No productId for variant ${item.variantId}`);
                 return {
                   ...item,
-                  productName: "Sản phẩm không xác định",
+                  productName: t("references.unknownProduct"),
                   imageUrl: "",
                 };
               }
@@ -51,14 +53,14 @@ const References = () => {
 
               return {
                 ...item,
-                productName: product?.data?.name || "Sản phẩm không xác định",
+                productName: product?.data?.name || t("references.unknownProduct"),
                 imageUrl: product?.data?.images?.[0]?.image || "",
               };
             } catch (itemError) {
               console.error(`Error fetching product for variant ${item.variantId}:`, itemError);
               return {
                 ...item,
-                productName: "Sản phẩm không xác định",
+                productName: t("references.unknownProduct"),
                 imageUrl: "",
               };
             }
@@ -84,12 +86,12 @@ const References = () => {
 
   return (
     <Layout>
-      <TitleRouter title={"Kiểm tra đơn hàng"} />
+      <TitleRouter title={t("layout:menu.orderLookup")} />
       <div className="references h-[500px]">
         <div className="w-full flex justify-center items-center gap-3">
           <input
             className="p-2 border border-gray-300 rounded outline-none focus:border-amber-700"
-            placeholder="Nhập mã đơn hàng..."
+            placeholder={t("references.placeholder")}
             type="text"
             onChange={(e) => setReferences(e.target.value)}
             value={references}
@@ -100,16 +102,16 @@ const References = () => {
             onClick={handleResolve}
             disabled={loading || !references.trim()}
           >
-            {loading ? "Đang kiểm tra..." : "Kiểm tra"}
+            {loading ? t("references.checking") : t("references.check")}
           </button>
         </div>
-        <p className="text-[#9d1d07] my-5">Thông tin đơn hàng</p>
+        <p className="text-[#9d1d07] my-5">{t("references.orderInfo")}</p>
         {loading ? (
-          <p className="text-center">Đang tải thông tin đơn hàng...</p>
+          <p className="text-center">{t("references.loading")}</p>
         ) : order ? (
           <OrderedItem item={order} />
         ) : (
-          <div className="text-center text-gray-500">Không tìm thấy đơn hàng. Vui lòng kiểm tra lại mã đơn hàng.</div>
+          <div className="text-center text-gray-500">{t("references.notFound")}</div>
         )}
       </div>
     </Layout>

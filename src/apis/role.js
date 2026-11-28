@@ -1,6 +1,7 @@
 // src/apis/role.js
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate } from "@/utils/axios/axiosInstance";
+import { t } from "@/i18n/format";
 
 export const getAllRoles = async (params = {}) => {
   try {
@@ -12,7 +13,7 @@ export const getAllRoles = async (params = {}) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi lấy danh sách roles:", error);
-    throw new Error("Lấy danh sách roles không thành công");
+    throw new Error(t("api:role.fetchListFailed"));
   }
 };
 
@@ -25,6 +26,6 @@ export const assignRoleToUser = async (roleId, userId) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi khi gán role cho user:", error);
-    throw new Error("Gán role cho user không thành công");
+    throw new Error(t("api:role.assignFailed"));
   }
 };

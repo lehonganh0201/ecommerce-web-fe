@@ -19,8 +19,10 @@ import {
   updateWarehouse,
   deleteWarehouse,
 } from "@/apis/warehouse";
+import { useTranslation } from "react-i18next";
 
 const WarehouseAdminPage = () => {
+  const { t } = useTranslation("adminWarehouse");
   const [warehouses, setWarehouses] = useState([]);
   const [allWarehouses, setAllWarehouses] = useState([]);
   const [showModal, setShowModal] = useState(null);
@@ -75,7 +77,7 @@ const WarehouseAdminPage = () => {
       setItemsPerPage(res.meta.pageSize || res.meta.size);
     } catch (err) {
       toast.error(
-        `Lỗi: ${err.message} - Nguyên nhân: ${err.response?.statusText || "Unknown"}`
+        t("error.withReason", { message: err.message, reason: err.response?.statusText || "Unknown" })
       );
       console.log(err);
     }
@@ -201,7 +203,7 @@ const WarehouseAdminPage = () => {
   const handleDeleteWarehouse = async (warehouseId) => {
     try {
       await deleteWarehouse(warehouseId);
-      toast.success("Xóa kho thành công");
+      toast.success(t("toast.deleteSuccess"));
       setShowModal(null);
       const sortBy = sortConfig.key || "name";
       const sortDir = sortConfig.direction || "ASC";
@@ -217,7 +219,7 @@ const WarehouseAdminPage = () => {
       );
     } catch (err) {
       toast.error(
-        `Lỗi: ${err.message} - Nguyên nhân: ${err.response?.statusText || ""}`
+        t("error.withReason", { message: err.message, reason: err.response?.statusText || "" })
       );
       console.log(err);
     }
@@ -231,10 +233,10 @@ const WarehouseAdminPage = () => {
     try {
       if (showModal === "add") {
         await createWarehouse(formData);
-        toast.success("Thêm kho thành công");
+        toast.success(t("toast.createSuccess"));
       } else if (showModal === "edit") {
         await updateWarehouse(selectedWarehouse.id, formData);
-        toast.success("Cập nhật kho thành công");
+        toast.success(t("toast.updateSuccess"));
       }
       setShowModal(null);
       const sortBy = sortConfig.key || "name";
@@ -251,7 +253,7 @@ const WarehouseAdminPage = () => {
       );
     } catch (err) {
       toast.error(
-        `Lỗi: ${err.message} \n Nguyên nhân: ${err.response?.statusText || ""}`
+        t("error.withReasonMultiline", { message: err.message, reason: err.response?.statusText || "" })
       );
       console.log(err);
     }
@@ -271,7 +273,7 @@ const WarehouseAdminPage = () => {
   return (
     <LayoutAdmin>
       <div className="flex-1 overflow-auto relative z-10">
-        <HeaderAdmin title={"Quản lý kho chứa"} />
+        <HeaderAdmin title={t("page.title")} />
         <main className="max-w-7xl mx-auto py-6 px-4 lg:px-8">
           <motion.div
             initial={{ opacity: 0, x: 30 }}

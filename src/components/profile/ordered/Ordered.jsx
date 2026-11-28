@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import "./Ordered.scss";
+import { useTranslation } from "react-i18next";
 import { getOrderByOrderType } from "@/apis/order";
 import OrderedItem from "@/components/order/orderedItem/OrderedItem";
 import { getProductByVariantId } from "@/apis/variant";
 import { getProductById } from "@/apis/product";
 
 const Ordered = () => {
+  const { t } = useTranslation("profile");
   const [orderType, setOrderType] = useState("");
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -56,7 +58,7 @@ const Ordered = () => {
                       console.error(`Error fetching product for variant ${item.variantId}:`, itemError);
                       return {
                         ...item,
-                        productName: "Sản phẩm không xác định",
+                        productName: t("orders.unknownProduct"),
                         imageUrl: "",
                       };
                     }
@@ -99,7 +101,7 @@ const Ordered = () => {
           disabled={currentPage === 0}
           className="px-3 py-1 bg-gray-300 rounded disabled:opacity-50"
         >
-          Trước
+          {t("common:action.previous")}
         </button>
         <span className="px-3 py-1 bg-gray-200 rounded">
           {currentPage + 1} / {totalPages}
@@ -109,7 +111,7 @@ const Ordered = () => {
           disabled={!hasNext}
           className="px-3 py-1 bg-gray-300 rounded disabled:opacity-50"
         >
-          Sau
+          {t("orders.nextPage")}
         </button>
       </div>
     );
@@ -118,7 +120,7 @@ const Ordered = () => {
   return (
     <div className="ordered" data-aos="fade-left">
       <div className="ordered__container">
-        <h1 className="ordered__container-title">Lịch sử mua hàng</h1>
+        <h1 className="ordered__container-title">{t("orders.title")}</h1>
         <div className="ordered__container-menu">
           <p
             onClick={() => {
@@ -127,7 +129,7 @@ const Ordered = () => {
             }}
             className={`${orderType === "" ? "bg-[#7d2111]" : "bg-[#ff6347]"}`}
           >
-            Tất cả
+            {t("common:status.all")}
           </p>
           <p
             onClick={() => {
@@ -138,7 +140,7 @@ const Ordered = () => {
               orderType === "PENDING" ? "bg-[#7d2111]" : "bg-[#ff6347]"
             }`}
           >
-            Đang giao hàng
+            {t("orders.shipping")}
           </p>
           <p
             onClick={() => {
@@ -149,7 +151,7 @@ const Ordered = () => {
               orderType === "SHIPPED" ? "bg-[#7d2111]" : "bg-[#ff6347]"
             }`}
           >
-            Đã giao hàng
+            {t("orders.delivered")}
           </p>
           <p
             onClick={() => {
@@ -160,11 +162,11 @@ const Ordered = () => {
               orderType === "CANCELED" ? "bg-[#7d2111]" : "bg-[#ff6347]"
             }`}
           >
-            Đã hủy
+            {t("orders.canceled")}
           </p>
         </div>
         {loading ? (
-          <p className="ordered__container-loading">Đang tải đơn hàng...</p>
+          <p className="ordered__container-loading">{t("orders.loading")}</p>
         ) : orders.length > 0 ? (
           <>
             <div className="w-full h-auto flex flex-col gap-5 mt-5">
@@ -175,7 +177,7 @@ const Ordered = () => {
             {renderPagination()}
           </>
         ) : (
-          <p className="ordered__container-empty">Không có đơn hàng nào.</p>
+          <p className="ordered__container-empty">{t("orders.empty")}</p>
         )}
       </div>
     </div>

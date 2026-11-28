@@ -5,7 +5,10 @@ import { FaCaretDown, FaCaretUp } from "react-icons/fa";
 import "./MenuSideBar.scss";
 import { getCategories } from "@/apis/category";
 import { sortBy } from "lodash";
+import { useTranslation } from "react-i18next";
+import { formatCurrency } from "@/i18n/format";
 const MenuSidebar = ({ setPrice }) => {
+  const { t } = useTranslation("product");
   const [opens, setOpens] = useState([]);
   const [isOpenPrice, setIsOpenPrice] = useState(true);
   const [category, setCategory] = useState([]);
@@ -37,7 +40,7 @@ const MenuSidebar = ({ setPrice }) => {
   return (
     <div className="menuSidebar">
       <div className="menuSidebar__category">
-        <h1>Danh mục sản phẩm</h1>
+        <h1>{t("filter.categories")}</h1>
         {category.map((item, index) => (
           <div key={index}>
             <div key={item.id} className="menuSidebar__category-item">
@@ -59,7 +62,7 @@ const MenuSidebar = ({ setPrice }) => {
       </div>
       <div className="menuSidebar__price">
         <div className="menuSidebar__price-header">
-          <p>Chọn mức giá</p>
+          <p>{t("filter.priceRange")}</p>
           {isOpenPrice ? (
             <FaCaretDown
               className="icon"
@@ -90,7 +93,7 @@ const MenuSidebar = ({ setPrice }) => {
                   }
                 }}
               />
-              <p>Giá dưới 200.000đ</p>
+              <p>{t("filter.priceUnder", { amount: formatCurrency(200000) })}</p>
             </div>
             <div className="menuSidebar__price-item">
               <input
@@ -111,7 +114,7 @@ const MenuSidebar = ({ setPrice }) => {
                   }
                 }}
               />
-              <p>200.000đ - 500.000đ</p>
+              <p>{t("filter.priceBetween", { min: formatCurrency(200000), max: formatCurrency(500000) })}</p>
             </div>
             <div className="menuSidebar__price-item">
               <input
@@ -132,7 +135,7 @@ const MenuSidebar = ({ setPrice }) => {
                   }
                 }}
               />
-              <p>500.000đ - 700.000đ</p>
+              <p>{t("filter.priceBetween", { min: formatCurrency(500000), max: formatCurrency(700000) })}</p>
             </div>
             <div className="menuSidebar__price-item">
               <input
@@ -153,7 +156,7 @@ const MenuSidebar = ({ setPrice }) => {
                   }
                 }}
               />
-              <p>700.000đ - 1.000.000đ</p>
+              <p>{t("filter.priceBetween", { min: formatCurrency(700000), max: formatCurrency(1000000) })}</p>
             </div>
             <div className="menuSidebar__price-item">
               <input
@@ -173,7 +176,7 @@ const MenuSidebar = ({ setPrice }) => {
                   }
                 }}
               />
-              <p>Giá trên 1.000.000đ</p>
+              <p>{t("filter.priceOver", { amount: formatCurrency(1000000) })}</p>
             </div>
           </div>
         )}

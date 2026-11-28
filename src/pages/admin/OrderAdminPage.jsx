@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { motion as Motion } from "framer-motion";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 import {
   exportOrdersToExcel,
   getOrderStatusCounts,
@@ -14,6 +15,7 @@ import OrderViewModal from "@/components/admin/orderAdmin/OrderViewModal";
 import RouteMapModal from "@/components/admin/orderAdmin/RouteMapModal";
 
 const OrderAdminPage = () => {
+  const { t } = useTranslation("adminOrder");
   const [orders, setOrders] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -62,7 +64,7 @@ const OrderAdminPage = () => {
         setItemsPerPage(res.meta.size);
       } catch (err) {
         toast.error(
-          `Lỗi: ${err.message} \n Nguyên nhân: ${err.response?.statusText} `
+          t("page.loadError", { message: err.message, reason: err.response?.statusText })
         );
       }
     },
@@ -120,39 +122,39 @@ const OrderAdminPage = () => {
 
   const handleNavigateToDelivery = async (order) => {
     if (!navigator.geolocation) {
-      toast.error("Trình duyệt không hỗ trợ GPS!");
+      toast.error(t("gps.notSupported"));
       return;
     }
 
-    toast.loading("Đang lấy vị trí hiện tại...", { id: "gps-loading" });
+    toast.loading(t("gps.locating"), { id: "gps-loading" });
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const lat = position.coords.latitude;
         const lng = position.coords.longitude;
         toast.dismiss("gps-loading");
-        toast.success("GPS lấy thành công! Đang gọi route...");
+        toast.success(t("gps.success"));
         setRouteOrder(order);
         setRouteOrigin({ lat, lng });
         setShowRouteModal(true);
       },
       (err) => {
         toast.dismiss("gps-loading");
-        let message = "Lỗi lấy GPS: ";
+        let reason;
         switch (err.code) {
           case err.PERMISSION_DENIED:
-            message += "User từ chối quyền truy cập vị trí";
+            reason = t("gps.permissionDenied");
             break;
           case err.POSITION_UNAVAILABLE:
-            message += "Vị trí không khả dụng (GPS tắt?)";
+            reason = t("gps.unavailable");
             break;
           case err.TIMEOUT:
-            message += "Timeout lấy vị trí";
+            reason = t("gps.timeout");
             break;
           default:
-            message += err.message;
+            reason = err.message;
         }
-        toast.error(message);
+        toast.error(t("gps.getError", { reason }));
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
     );
@@ -161,7 +163,7 @@ const OrderAdminPage = () => {
   return (
     <LayoutAdmin>
       <div className="flex-1 overflow-auto relative z-10">
-        <HeaderAdmin title={"Quản lý đơn hàng"} />
+        <HeaderAdmin title={t("page.title")} />
         <main className="max-w-7xl mx-auto py-6 px-4 lg:px-8">
           <Motion.div
             initial={{ opacity: 0, x: 30 }}

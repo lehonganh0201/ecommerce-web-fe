@@ -1,0 +1,37 @@
+{
+  "contact": {
+    "title": "Contact information",
+    "subtitle": "We are honored to serve more than 10,000 customers around the world",
+    "address": "Address",
+    "form": {
+      "fullName": "Full name",
+      "phone": "Phone",
+      "content": "Message",
+      "submit": "Send"
+    }
+  },
+  "references": {
+    "placeholder": "Enter order code...",
+    "check": "Check",
+    "checking": "Checking...",
+    "orderInfo": "Order information",
+    "loading": "Loading order information...",
+    "notFound": "Order not found. Please check the order code.",
+    "unknownProduct": "Unknown product"
+  },
+  "marketSystem": {
+    "storeCount_one": "{{count}} store",
+    "storeCount_other": "{{count}} stores",
+    "nationwide": "Nationwide",
+    "staffCount_one": "Over {{count}} staff member",
+    "staffCount_other": "Over {{count}} staff members",
+    "serveYou": "Ready to serve you",
+    "openingHours": "Open 8am-10pm",
+    "holidays": "incl. Sundays & holidays",
+    "selectProvince": "Select province/city",
+    "selectDistrict": "Select district",
+    "address": "Address:",
+    "hotline": "Hotline:",
+    "mapTitle": "Google Maps"
+  }
+}

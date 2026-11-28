@@ -1,0 +1,98 @@
+{
+  "address": {
+    "addTitle": "Thêm mới địa chỉ nhận hàng",
+    "updateTitle": "Cập nhật địa chỉ nhận hàng",
+    "phone": "Số điện thoại",
+    "province": "Tỉnh/ Thành phố",
+    "selectProvince": "Chọn tỉnh/ thành phố",
+    "district": "Quận/ Huyện",
+    "selectDistrict": "Chọn quận/ huyện",
+    "ward": "Phường/ Xã",
+    "selectWard": "Chọn phường/ xã",
+    "houseNumber": "Số nhà",
+    "houseNumberPlaceholder": "Nhập số nhà (ví dụ: 123/45)",
+    "street": "Đường",
+    "streetPlaceholder": "Nhập tên đường",
+    "note": "Ghi chú",
+    "notePlaceholder": "Nhập ghi chú thêm (tùy chọn)",
+    "isDefault": "Địa chỉ mặc định",
+    "save": "Lưu địa chỉ",
+    "requiredFields": "Vui lòng điền đầy đủ thông tin địa chỉ bắt buộc (số điện thoại, tỉnh/thành phố, phường/xã, đường).",
+    "loadError": "Lỗi khi lấy thông tin địa chỉ",
+    "updateSuccess": "Cập nhật địa chỉ thành công",
+    "updateError": "Cập nhật địa chỉ thất bại",
+    "deleteSuccess": "Xóa địa chỉ thành công",
+    "deleteError": "Xóa địa chỉ thất bại: {{message}}",
+    "unknownError": "Lỗi không xác định",
+    "confirmDelete": "Bạn chắc chắn muốn xóa địa chỉ này?",
+    "deleting": "Đang xóa...",
+    "agree": "Đồng ý",
+    "defaultTag": "Mặc định",
+    "empty": "Chưa có địa chỉ nào",
+    "addNew": "Thêm địa chỉ mới"
+  },
+  "checkout": {
+    "shippingAddress": "Địa chỉ nhận hàng",
+    "paymentMethod": "Phương thức thanh toán",
+    "loadProductsError": "Lỗi khi tải thông tin sản phẩm",
+    "noProductsToOrder": "Không có sản phẩm nào để đặt hàng!",
+    "selectAddress": "Vui lòng chọn địa chỉ nhận hàng!",
+    "orderSuccess": "Đặt hàng thành công!",
+    "orderFailed": "Đặt hàng thất bại!",
+    "orderTitle_other": "Đơn hàng ({{count}} sản phẩm)",
+    "empty": "Không có sản phẩm nào trong đơn hàng.",
+    "subtotal": "Tạm tính:",
+    "shippingFee": "Phí vận chuyển:",
+    "total": "Tổng cộng:",
+    "backToCart": "Quay lại giỏ hàng",
+    "placeOrder": "Đặt hàng"
+  },
+  "paymentMethod": {
+    "cod": "Thanh toán khi nhận hàng",
+    "eWallet": "Ví điện tử",
+    "momo": "Phương thức thanh toán qua MoMo",
+    "vnpay": "Phương thức thanh toán qua VNPAY",
+    "unknown": "Phương thức thanh toán không xác định"
+  },
+  "paymentStatus": {
+    "paid": "Đã thanh toán",
+    "unpaid": "Chưa thanh toán"
+  },
+  "payment": {
+    "resultTitle": "Kết quả thanh toán",
+    "success": "Thanh toán thành công",
+    "failed": "Thanh toán thất bại"
+  },
+  "history": {
+    "unknownProduct": "Sản phẩm không xác định",
+    "loadingProducts": "Đang tải thông tin sản phẩm...",
+    "expectedDelivery": "Dự kiến giao: {{date}}",
+    "productAlt": "Sản phẩm",
+    "unitPrice": "Giá đơn vị:",
+    "quantity": "Số lượng:",
+    "itemTotal": "Tổng giá: {{amount}}",
+    "orderCode": "Mã đơn hàng:",
+    "noItems": "Không có sản phẩm trong đơn hàng này",
+    "address": "Địa chỉ: {{address}}",
+    "unknown": "Không xác định",
+    "orderTotal": "Tổng đơn: {{amount}}"
+  },
+  "status": {
+    "pending": "Chờ xác nhận",
+    "processing": "Đang xử lý",
+    "shipped": "Đã gửi hàng",
+    "delivered": "Đã giao",
+    "pendingAssignment": "Chờ phân công",
+    "cancelled": "Đã hủy",
+    "unknown": "Không xác định"
+  },
+  "statusDescription": {
+    "pending": "Đơn hàng mới được đặt, đang chờ xác nhận hoặc xử lý ban đầu (ví dụ: chờ thanh toán hoặc kiểm tra thông tin). Đây là trạng thái khởi đầu.",
+    "processing": "Đơn hàng đang được xử lý nội bộ, như kiểm tra kho hàng, chuẩn bị đóng gói, hoặc xác nhận thanh toán. Chưa sẵn sàng giao.",
+    "shipped": "Đơn hàng đã được đóng gói và gửi đi (shipped), đang trên đường vận chuyển đến khách hàng. Có thể kèm theo mã theo dõi.",
+    "delivered": "Đơn hàng đã được giao thành công đến tay khách hàng. Quy trình hoàn tất, có thể chuyển sang theo dõi đánh giá hoặc hoàn tiền nếu cần.",
+    "pendingAssignment": "Đơn hàng đang chờ phân công (assignment), thường dùng trong hệ thống giao hàng (ví dụ: chờ gán tài xế, kho hàng hoặc nhân viên xử lý). Đây là trạng thái trung gian giữa xử lý và giao.",
+    "cancelled": "Đơn hàng bị hủy, có thể do khách hàng yêu cầu, hết hàng, lỗi thanh toán hoặc lý do khác. Không tiếp tục xử lý.",
+    "unknown": "Trạng thái đơn hàng không hợp lệ."
+  }
+}

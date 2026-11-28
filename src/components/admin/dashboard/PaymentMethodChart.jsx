@@ -2,10 +2,13 @@
 import React from "react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { ShoppingBag } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { formatCurrency } from "@/i18n/format";
 
 const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042"];
 
 const PaymentMethodChart = ({ paymentByMethod }) => {
+  const { t } = useTranslation("dashboard");
   const { totalSuccessAmount = 0, methodStats = [] } = paymentByMethod || {};
 
   // Parse BigDecimal thành number
@@ -23,11 +26,11 @@ const PaymentMethodChart = ({ paymentByMethod }) => {
 
   return (
     <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Phương thức thanh toán</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-4">{t("payment.title")}</h3>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <ShoppingBag className="h-5 w-5 text-gray-400" />
-          <span className="text-sm text-gray-500">Tỷ lệ thành công theo phương thức (Tổng thành công: {totalSuccess.toLocaleString("vi-VN")} VNĐ)</span>
+          <span className="text-sm text-gray-500">{t("payment.summary", { amount: formatCurrency(totalSuccess) })}</span>
         </div>
       </div>
 
@@ -35,7 +38,7 @@ const PaymentMethodChart = ({ paymentByMethod }) => {
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-3">
           <ShoppingBag className="h-4 w-4 text-gray-400" />
-          <span className="text-sm font-medium text-gray-700">Tỷ lệ thành công (%)</span>
+          <span className="text-sm font-medium text-gray-700">{t("payment.successRate")}</span>
         </div>
         <ResponsiveContainer width="100%" height={250}>
           <PieChart>
@@ -54,10 +57,10 @@ const PaymentMethodChart = ({ paymentByMethod }) => {
             </Pie>
             <Tooltip
               formatter={(value, name, props) => [
-                `${value.toFixed(1)}% (${props.payload.successCount} thành công / ${props.payload.totalPayments} tổng)`,
-                `Phương thức: ${name}`,
+                t("payment.tooltipValue", { percent: value.toFixed(1), success: props.payload.successCount, total: props.payload.totalPayments }),
+                t("payment.tooltipName", { name }),
               ]}
-              labelFormatter={(label) => `Phương thức: ${label}`}
+              labelFormatter={(label) => t("payment.tooltipName", { name: label })}
             />
             <Legend />
           </PieChart>
@@ -68,17 +71,17 @@ const PaymentMethodChart = ({ paymentByMethod }) => {
       <div>
         <div className="flex items-center gap-2 mb-3">
           <ShoppingBag className="h-4 w-4 text-gray-400" />
-          <span className="text-sm font-medium text-gray-700">Chi tiết phương thức</span>
+          <span className="text-sm font-medium text-gray-700">{t("payment.details")}</span>
         </div>
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phương thức</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Tổng thanh toán</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Thành công</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Số tiền thành công</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Tỷ lệ %</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{t("payment.method")}</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{t("payment.totalPayments")}</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{t("payment.success")}</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{t("payment.successAmount")}</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{t("table.percentage")}</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -89,14 +92,14 @@ const PaymentMethodChart = ({ paymentByMethod }) => {
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{method.methodName}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{method.totalPayments.toLocaleString()}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{method.successCount.toLocaleString()}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{successAmt.toLocaleString("vi-VN")} VNĐ</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{formatCurrency(successAmt)}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{method.successRate.toFixed(1)}%</td>
                   </tr>
                 );
               })}
               {methodStats.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-6 py-4 text-center text-gray-500">Không có dữ liệu thanh toán</td>
+                  <td colSpan={5} className="px-6 py-4 text-center text-gray-500">{t("payment.noData")}</td>
                 </tr>
               )}
             </tbody>

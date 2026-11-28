@@ -1,6 +1,7 @@
 import { Download, Search } from "lucide-react";
 import React from "react";
 import OrderStatusFilter from "./OrderStatusFilter";
+import { useTranslation } from "react-i18next";
 
 const OrderFilters = ({
   statusFilter,
@@ -9,6 +10,7 @@ const OrderFilters = ({
   statusCounts,
   totalCount,
 }) => {
+  const { t } = useTranslation("adminOrder");
   return (
     <div className="bg-white p-4 rounded-lg shadow-sm mb-6 flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center">
       <OrderStatusFilter
@@ -24,7 +26,7 @@ const OrderFilters = ({
           className="flex items-center px-4 py-2 border border-gray-300 rounded-lg cursor-pointer text-gray-700 hover:bg-green-500 hover:text-white duration-200"
         >
           <Download className="h-4 w-4 mr-2" />
-          Xuất thành Excel
+          {t("filters.exportExcel")}
         </button>
       </div>
     </div>

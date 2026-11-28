@@ -11,9 +11,11 @@ import ProductItem from "./productItem/ProductItem";
 import "./DiscountedProduct.scss";
 import { getAllProducts } from "@/apis/product";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const DiscountedProduct = () => {
   const navigate = useNavigate()
+  const { t } = useTranslation("product");
   // const listDiscountedProduct = [
   //   {
   //     id: 1,
@@ -126,7 +128,7 @@ const DiscountedProduct = () => {
   return (
     <div className="discounted-product">
       <h1 data-aos="fade-up" className="discounted-product__title">
-        Ưu đãi đặc biệt
+        {t("discounted.title")}
       </h1>
 
       <div className="swiper-discounted-product">
@@ -169,7 +171,7 @@ const DiscountedProduct = () => {
 
       <div className="discounted-product__btn-container">
         <button className="discounted-product__btn" onClick={()=>navigate}>
-          Xem tất cả <FaArrowRight />
+          {t("common:action.viewAll")} <FaArrowRight />
         </button>
       </div>
     </div>

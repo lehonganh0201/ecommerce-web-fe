@@ -1,0 +1,43 @@
+{
+  "header": {
+    "searchPlaceholder": "Search products",
+    "favorites": "Wishlist",
+    "account": "Account",
+    "profile": "My profile",
+    "cart": "Cart"
+  },
+  "menu": {
+    "home": "Home",
+    "news": "News",
+    "contact": "Contact",
+    "storeSystem": "Our stores",
+    "orderLookup": "Track order",
+    "menu": "Menu"
+  },
+  "promo": {
+    "autumnWinter": "Welcome to the Fall/Winter 2024 collection",
+    "womenDeals": "Lovely looks, endless deals for her",
+    "familyWear": "Comfy wear for the whole family, all day long"
+  },
+  "banner": {
+    "nationwideShipping": "Nationwide delivery",
+    "cod": "Cash on delivery (COD)",
+    "freeShipping": "Free shipping",
+    "perPolicy": "Per our policy",
+    "returns7Days": "7-day returns",
+    "fromDeliveryDate": "From the delivery date",
+    "support247": "24/7 support"
+  },
+  "footer": {
+    "company": "Company...",
+    "address": "Address: ...",
+    "aboutUs": "About us",
+    "introduction": "Introduction",
+    "products": "Products",
+    "customerService": "Customer service",
+    "shippingPolicy": "Shipping policy",
+    "returnPolicy": "Return policy",
+    "privacy": "Customer privacy",
+    "register": "Create an account"
+  }
+}

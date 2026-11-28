@@ -1,0 +1,100 @@
+{
+  "page": {
+    "title": "Order management",
+    "loadError": "Error: {{message}} \n Cause: {{reason}} "
+  },
+  "status": {
+    "PENDING": "Pending",
+    "PROCESSING": "Processing",
+    "SHIPPED": "Shipping",
+    "DELIVERED": "Delivered",
+    "PENDING_ASSIGNMENT": "Awaiting assignment",
+    "CANCELED": "Cancelled"
+  },
+  "filters": {
+    "statusLabel": "Status:",
+    "exportExcel": "Export to Excel"
+  },
+  "list": {
+    "orderCode": "Order code",
+    "itemCount": "Items",
+    "orderedAt": "Order time",
+    "total": "Total",
+    "status": "Status",
+    "actions": "Actions",
+    "itemName": "orders",
+    "viewDetail": "View order details",
+    "directions": "Directions to delivery address"
+  },
+  "toast": {
+    "statusUpdated": "Status updated",
+    "statusUpdateFailed": "Failed to update status"
+  },
+  "view": {
+    "title": "Order #{{code}}",
+    "tabDetails": "Order details",
+    "tabItems_one": "Items in order ({{count}})",
+    "tabItems_other": "Items in order ({{count}})",
+    "overview": "Order overview",
+    "orderInfo": "Order information",
+    "orderCode": "Order code:",
+    "orderDate": "Order date:",
+    "status": "Status:",
+    "shippingInfo": "Shipping information",
+    "shippingMethod": "Shipping method:",
+    "standardShipping": "Standard delivery",
+    "shippingFee": "Shipping fee:",
+    "free": "Free",
+    "deliveryDate": "Delivery date:",
+    "address": "Shipping address",
+    "recipient": "Recipient:",
+    "phone": "Phone number:",
+    "addressLine": "Address:",
+    "paymentInfo": "Payment information",
+    "paymentMethod": "Payment method",
+    "defaultPayment": "Payment card",
+    "totalTitle": "Order total",
+    "total": "Total:",
+    "grandTotal": "Grand total:"
+  },
+  "items": {
+    "title": "Product list",
+    "summary": "Order summary",
+    "itemCount": "Items in order:",
+    "total": "Total:"
+  },
+  "gallery": {
+    "noImage": "No image",
+    "productDetail": "Product details",
+    "productName": "Product name:",
+    "stock": "In stock:",
+    "unitPrice": "Unit price:",
+    "quantity": "Quantity ordered:",
+    "attributes": "Attributes:",
+    "description": "Description:"
+  },
+  "gps": {
+    "notSupported": "Your browser doesn't support GPS!",
+    "locating": "Getting current location...",
+    "success": "Location acquired! Fetching route...",
+    "getError": "Failed to get location: {{reason}}",
+    "trackError": "Location tracking error: {{reason}}",
+    "permissionDenied": "Location permission was denied",
+    "unavailable": "Location unavailable (is GPS off?)",
+    "timeout": "Timed out getting location",
+    "trackingStarted": "Started real-time location tracking!"
+  },
+  "route": {
+    "title": "Real-time delivery tracking - Order {{code}}",
+    "apiError": "Route API error: {{message}}",
+    "loading": "Loading route...",
+    "error": "Error: {{message}}",
+    "noRoute": "No route found",
+    "shipperPosition": "🚀 Current shipper location",
+    "deliveryAddress": "📦 Delivery address",
+    "guide": "📍 Directions:",
+    "distance": "Estimated distance: {{distance}}m",
+    "duration": "Estimated time: {{minutes}} min",
+    "minutes": "{{minutes}} min"
+  }
+}

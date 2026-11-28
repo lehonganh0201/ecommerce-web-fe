@@ -1,0 +1,35 @@
+{
+  "contact": {
+    "title": "Thông tin liên hệ",
+    "subtitle": "Chúng tôi hân hạnh vì có cơ hội đồng hành với hơn 10.000 khách hàng trên khắp thế giới",
+    "address": "Địa chỉ",
+    "form": {
+      "fullName": "Họ và tên",
+      "phone": "Điện thoại",
+      "content": "Nội dung",
+      "submit": "Gửi thông tin"
+    }
+  },
+  "references": {
+    "placeholder": "Nhập mã đơn hàng...",
+    "check": "Kiểm tra",
+    "checking": "Đang kiểm tra...",
+    "orderInfo": "Thông tin đơn hàng",
+    "loading": "Đang tải thông tin đơn hàng...",
+    "notFound": "Không tìm thấy đơn hàng. Vui lòng kiểm tra lại mã đơn hàng.",
+    "unknownProduct": "Sản phẩm không xác định"
+  },
+  "marketSystem": {
+    "storeCount_other": "Hệ thống {{count}} cửa hàng",
+    "nationwide": "Trên toàn quốc",
+    "staffCount_other": "Hơn {{count}} nhân viên",
+    "serveYou": "Để phục vụ quý khách",
+    "openingHours": "Mở cửa 8-22h",
+    "holidays": "cả CN & Lễ tết",
+    "selectProvince": "Chọn tỉnh thành",
+    "selectDistrict": "Chọn quận/huyện",
+    "address": "Địa chỉ:",
+    "hotline": "Hotline:",
+    "mapTitle": "Google Maps"
+  }
+}

@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 
 import "./RightOrder.scss";
 import { useSelector, useDispatch } from "react-redux"; // Thêm dispatch nếu cần update store
-import { formatNumber } from "@/utils/function/validateTime";
+import { formatCurrency } from "@/i18n/format";
+import { useTranslation } from "react-i18next";
 import { GrFormPrevious } from "react-icons/gr";
 import { useNavigate } from "react-router-dom";
 import { createdOrder } from "@/apis/order";
@@ -13,6 +14,7 @@ import { getProductByVariantId } from "@/apis/variant";
 import { getProductById } from "@/apis/product";
 
 const RightOrder = ({ orderInformation, setOrderInformation }) => {
+  const { t } = useTranslation("order");
   console.log("RightOrder ~ orderInformation:", orderInformation);
   const selectedProductsFromStore = useSelector(
     (state) => state.order.orderList || []
@@ -109,7 +111,7 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
         }
       } catch (error) {
         console.log("Error fetching products for order:", error);
-        toast.error("Lỗi khi tải thông tin sản phẩm");
+        toast.error(t("checkout.loadProductsError"));
 
         // Fallback: Dùng store data
         setProducts(selectedProductsFromStore);
@@ -170,17 +172,17 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
   const handleOrder = async () => {
     console.log("Updated order information:", orderInformation);
     if (products.length === 0) {
-      toast.error("Không có sản phẩm nào để đặt hàng!");
+      toast.error(t("checkout.noProductsToOrder"));
       return;
     }
     if (!orderInformation.addressId) {
-      toast.error("Vui lòng chọn địa chỉ nhận hàng!");
+      toast.error(t("checkout.selectAddress"));
       return;
     }
 
     try {
       const response = await createdOrder(orderInformation);
-      toast.success("Đặt hàng thành công!");
+      toast.success(t("checkout.orderSuccess"));
       if (response.data.payment.paymentUrl) {
         window.location.href = response.data.payment.paymentUrl;
       } else {
@@ -188,13 +190,13 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
       }
     } catch (error) {
       console.log("Error creating order:", error);
-      toast.error("Đặt hàng thất bại!");
+      toast.error(t("checkout.orderFailed"));
     }
   };
 
   return (
     <div className="rightOrder">
-      <h1>Đơn hàng ({products.length} sản phẩm)</h1>
+      <h1>{t("checkout.orderTitle", { count: products.length })}</h1>
       <div className="rightOrder__list">
         {products.length > 0 ? (
           products.map((product, index) => (
@@ -240,31 +242,31 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
                       +
                     </button>
                   </div>
-                  <p>{formatNumber(product.price * product.quantity)} đ</p>
+                  <p>{formatCurrency(product.price * product.quantity)}</p>
                 </div>
               </div>
             </div>
           ))
         ) : (
-          <p>Không có sản phẩm nào trong đơn hàng.</p>
+          <p>{t("checkout.empty")}</p>
         )}
       </div>
       <div className="rightOrder__total-container">
         <div className="rightOrder__total-container-item">
           <div className="rightOrder__total-container-item-i">
-            <p>Tạm tính:</p>
-            <p>{formatNumber(price)} đ</p>
+            <p>{t("checkout.subtotal")}</p>
+            <p>{formatCurrency(price)}</p>
           </div>
           <div className="rightOrder__total-container-item-i">
-            <p>Phí vận chuyển:</p>
-            <p>0 đ</p>
+            <p>{t("checkout.shippingFee")}</p>
+            <p>{formatCurrency(0)}</p>
           </div>
         </div>
       </div>
       <div className="rightOrder__total-container">
         <div className=" total-item">
-          <p>Tổng cộng:</p>
-          <p>{formatNumber(price)} đ</p>
+          <p>{t("checkout.total")}</p>
+          <p>{formatCurrency(price)}</p>
         </div>
       </div>
       <div className="rightOrder__button">
@@ -275,14 +277,14 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
           <span>
             <GrFormPrevious />
           </span>
-          Quay lại giỏ hàng
+          {t("checkout.backToCart")}
         </p>
         <button
           className="rightOrder__button-btn"
           onClick={handleOrder}
           disabled={products.length === 0}
         >
-          Đặt hàng
+          {t("checkout.placeOrder")}
         </button>
       </div>
     </div>

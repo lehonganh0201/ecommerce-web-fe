@@ -7,8 +7,10 @@ import {
 } from "@/apis/user";
 import React, { useEffect, useState } from "react";
 import { IoClose } from "react-icons/io5";
+import { useTranslation } from "react-i18next";
 
 const Address = ({ setIsShowAddAddress }) => {
+  const { t } = useTranslation("order");
   const [provinces, setProvinces] = useState([]);
   const [selectedProvince, setSelectedProvince] = useState("");
   const [districts, setDistricts] = useState([]);
@@ -101,7 +103,7 @@ const Address = ({ setIsShowAddAddress }) => {
       !addressDetail.phoneNumber ||
       !addressDetail.street.trim()
     ) {
-      alert("Vui lòng điền đầy đủ thông tin địa chỉ bắt buộc (số điện thoại, tỉnh/thành phố, phường/xã, đường).");
+      alert(t("address.requiredFields"));
       return;
     }
 
@@ -148,7 +150,7 @@ const Address = ({ setIsShowAddAddress }) => {
       <div className="flex justify-between items-center mb-4">
         <div></div>
         <h1 className="text-[20px] font-bold mb-4 text-[#ff6347]">
-          Thêm mới địa chỉ nhận hàng
+          {t("address.addTitle")}
         </h1>
         <IoClose
           className="text-[20px]"
@@ -158,7 +160,7 @@ const Address = ({ setIsShowAddAddress }) => {
       <div className="flex flex-col gap-4">
         <div className="flex gap-2">
           <p className="w-[170px] text-[16px] text-amber-900">
-            Số điện thoại <span className="text-red-500">*</span>
+            {t("address.phone")} <span className="text-red-500">*</span>
           </p>
           <input
             onChange={(e) =>
@@ -174,14 +176,14 @@ const Address = ({ setIsShowAddAddress }) => {
         </div>
         <div className="flex gap-2">
           <p className="w-[170px] text-[16px] text-amber-900">
-            Tỉnh/ Thành phố <span className="text-red-500">*</span>
+            {t("address.province")} <span className="text-red-500">*</span>
           </p>
           <select
             onChange={(e) => setSelectedProvince(e.target.value)}
             value={selectedProvince}
             className="w-full px-2 h-[35px] border border-amber-900 outline-0 focus:outline-amber-100 rounded"
           >
-            <option value="">Chọn tỉnh/ thành phố</option>
+            <option value="">{t("address.selectProvince")}</option>
             {provinces.map((province) => (
               <option key={province.code} value={province.code}>
                 {province.name}
@@ -191,14 +193,14 @@ const Address = ({ setIsShowAddAddress }) => {
         </div>
         <div className="flex gap-2">
           <p className="w-[170px] text-[16px] text-amber-900">
-            Quận/ Huyện
+            {t("address.district")}
           </p>
           <select
             className="w-full px-2 h-[35px] border border-amber-900 outline-0 focus:outline-amber-100 rounded"
             onChange={(e) => setSelectedDistrict(e.target.value)}
             value={selectedDistrict}
           >
-            <option value="">Chọn quận/ huyện</option>
+            <option value="">{t("address.selectDistrict")}</option>
             {districts.map((district) => (
               <option key={district.code} value={district.code}>
                 {district.name}
@@ -208,14 +210,14 @@ const Address = ({ setIsShowAddAddress }) => {
         </div>
         <div className="flex gap-2">
           <p className="w-[170px] text-[16px] text-amber-900">
-            Phường/ Xã <span className="text-red-500">*</span>
+            {t("address.ward")} <span className="text-red-500">*</span>
           </p>
           <select
             className="w-full px-2 h-[35px] border border-amber-900 outline-0 focus:outline-amber-100 rounded"
             onChange={(e) => setSelectedWard(e.target.value)}
             value={selectedWard}
           >
-            <option value="">Chọn phường/ xã</option>
+            <option value="">{t("address.selectWard")}</option>
             {wards.map((ward) => (
               <option key={ward.code} value={ward.code}>
                 {ward.name}
@@ -225,7 +227,7 @@ const Address = ({ setIsShowAddAddress }) => {
         </div>
         <div className="flex gap-2">
           <p className="w-[170px] text-[16px] text-amber-900">
-            Số nhà
+            {t("address.houseNumber")}
           </p>
           <input
             onChange={(e) =>
@@ -236,17 +238,17 @@ const Address = ({ setIsShowAddAddress }) => {
             }
             value={addressDetail.houseNumber}
             className="w-full px-2 h-[35px] border border-amber-900 outline-0 focus:outline-amber-100 rounded"
-            placeholder="Nhập số nhà (ví dụ: 123/45)"
+            placeholder={t("address.houseNumberPlaceholder")}
             type="text"
           />
         </div>
         <div className="flex flex-col gap-2">
           <p className="w-[170px] text-[16px] text-amber-900">
-            Đường <span className="text-red-500">*</span>
+            {t("address.street")} <span className="text-red-500">*</span>
           </p>
           <textarea
             className="w-full h-[60px] px-2 border border-amber-900 outline-0 focus:outline-amber-100 rounded"
-            placeholder="Nhập tên đường"
+            placeholder={t("address.streetPlaceholder")}
             value={addressDetail.street}
             onChange={(e) =>
               setAddressDetail({
@@ -258,11 +260,11 @@ const Address = ({ setIsShowAddAddress }) => {
         </div>
         <div className="flex flex-col gap-2">
           <p className="w-[170px] text-[16px] text-amber-900">
-            Ghi chú
+            {t("address.note")}
           </p>
           <textarea
             className="w-full h-[60px] px-2 border border-amber-900 outline-0 focus:outline-amber-100 rounded"
-            placeholder="Nhập ghi chú thêm (tùy chọn)"
+            placeholder={t("address.notePlaceholder")}
             value={addressDetail.description}
             onChange={(e) =>
               setAddressDetail({
@@ -285,7 +287,7 @@ const Address = ({ setIsShowAddAddress }) => {
             }
           />
           <label htmlFor="isDefault" className="text-[16px] text-amber-900">
-            Địa chỉ mặc định
+            {t("address.isDefault")}
           </label>
         </div>
         <div className="flex gap-2 justify-end">
@@ -293,13 +295,13 @@ const Address = ({ setIsShowAddAddress }) => {
             className="py-2 px-6 border-[#ff6347] text-[#ff6347] hover:bg-[#ff6347] hover:text-white border rounded cursor-pointer"
             onClick={handleCancel}
           >
-            Hủy
+            {t("common:action.cancel")}
           </button>
           <button
             className="py-2 px-4 border-[#2349f6] text-[#2349f6] hover:bg-[#2349f6] hover:text-white border rounded cursor-pointer"
             onClick={handleSaveAddress}
           >
-            Lưu địa chỉ
+            {t("address.save")}
           </button>
         </div>
       </div>

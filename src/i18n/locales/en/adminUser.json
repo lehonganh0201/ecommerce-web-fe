@@ -1,0 +1,123 @@
+{
+  "page": {
+    "title": "User management"
+  },
+  "error": {
+    "withReason": "Error: {{message}} - Reason: {{reason}}",
+    "withReasonMultiline": "Error: {{message}} \n Reason: {{reason}}"
+  },
+  "toast": {
+    "deleteSuccess": "User deleted successfully",
+    "updateSuccess": "User updated successfully",
+    "toggleLockSuccess": "Lock status changed successfully!",
+    "switchedToAll": "Switched to showing all users to reflect the change",
+    "changePasswordSuccess": "Password changed successfully",
+    "passwordMismatch": "Password confirmation does not match!",
+    "assignRoleSuccess": "Role assigned successfully!",
+    "assignRoleFailed": "Failed to assign role!"
+  },
+  "filters": {
+    "searchPlaceholder": "Search users (name, email, ID)...",
+    "exportExcel": "Export to Excel",
+    "statusLabel": "Activation status:",
+    "lockLabel": "Lock status:",
+    "all": "All ({{total}})",
+    "enabled": "Active ({{total}})",
+    "disabled": "Disabled ({{total}})",
+    "unlocked": "Unlocked ({{total}})",
+    "locked": "Locked ({{total}})"
+  },
+  "list": {
+    "id": "ID",
+    "username": "Username",
+    "email": "Email",
+    "phone": "Phone number",
+    "role": "Role",
+    "enabled": "Active",
+    "locked": "Locked",
+    "balance": "Balance",
+    "actions": "Actions",
+    "itemName": "users"
+  },
+  "item": {
+    "locked": "Locked",
+    "unlocked": "Open",
+    "assignRole": "Assign role",
+    "lock": "Lock",
+    "unlock": "Unlock",
+    "changePassword": "Change password"
+  },
+  "pagination": {
+    "next": "Next",
+    "first": "First",
+    "last": "Last",
+    "summary": "Showing <b>{{from}}</b> to <b>{{to}}</b> of <b>{{total}}</b> {{itemName}}",
+    "pageOf": "Page <num>{{page}}</num> / {{total}}",
+    "perPageBefore": "Show",
+    "perPageAfter": "{{itemName}} per page"
+  },
+  "form": {
+    "addTitle": "Add user",
+    "editTitle": "Edit user",
+    "email": "Email",
+    "phone": "Phone number",
+    "dateOfBirth": "Date of birth",
+    "gender": "Gender",
+    "role": "Role",
+    "selectRole": "Select a role",
+    "loadingRoles": "Loading roles...",
+    "enabled": "Active",
+    "avatar": "Avatar"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female",
+    "other": "Other"
+  },
+  "assignRole": {
+    "title": "Assign role to user",
+    "selectLabel": "Select role",
+    "selectPlaceholder": "Select a role",
+    "assigning": "Assigning...",
+    "submit": "Assign role"
+  },
+  "changePassword": {
+    "title": "Change password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "submit": "Change password"
+  },
+  "delete": {
+    "title": "Delete user",
+    "message": "Are you sure you want to delete user <b>{{username}}</b>? This action cannot be undone."
+  },
+  "view": {
+    "title": "User details",
+    "downloadAvatar": "Download avatar",
+    "fullName": "Full name",
+    "phone": "Phone number",
+    "dateOfBirth": "Date of birth",
+    "gender": "Gender",
+    "role": "Role",
+    "enabled": "Active",
+    "locked": "Locked",
+    "balance": "Balance"
+  },
+  "excel": {
+    "noData": "No data to export!",
+    "sheetName": "Users",
+    "fileName": "users",
+    "id": "ID",
+    "username": "Username",
+    "email": "Email",
+    "phone": "Phone number",
+    "firstName": "Family name",
+    "lastName": "Given name",
+    "dateOfBirth": "Date of birth",
+    "gender": "Gender",
+    "role": "Role",
+    "enabled": "Active",
+    "locked": "Locked",
+    "balance": "Balance"
+  }
+}

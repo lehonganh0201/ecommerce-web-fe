@@ -1,8 +1,10 @@
 // src/components/admin/warehouseAdmin/WarehouseListItem.jsx
 import React from "react";
 import { Eye, Edit, Trash2, Package } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const WarehouseListItem = ({ warehouse, onView, onEdit, onDelete, onViewOrders }) => {
+  const { t } = useTranslation("adminWarehouse");
   return (
     <tr className="hover:bg-gray-50">
       <td className="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
@@ -25,7 +27,7 @@ const WarehouseListItem = ({ warehouse, onView, onEdit, onDelete, onViewOrders }
               : "bg-red-100 text-red-800"
           }`}
         >
-          {warehouse.available ? "Có" : "Không"}
+          {warehouse.available ? t("common:action.yes") : t("common:action.no")}
         </span>
       </td>
       <td className="px-4 py-4 whitespace-nowrap text-center text-sm">
@@ -46,28 +48,28 @@ const WarehouseListItem = ({ warehouse, onView, onEdit, onDelete, onViewOrders }
           <button
             onClick={() => onViewOrders(warehouse.id)}
             className="text-blue-600 hover:text-blue-900 p-1"
-            title="Xem đơn hàng"
+            title={t("list.viewOrders")}
           >
             <Package className="h-4 w-4" />
           </button>
           <button
             onClick={() => onView(warehouse)}
             className="text-blue-600 hover:text-blue-900 p-1"
-            title="Xem chi tiết"
+            title={t("common:action.viewDetail")}
           >
             <Eye className="h-4 w-4" />
           </button>
           <button
             onClick={() => onEdit(warehouse)}
             className="text-orange-600 hover:text-orange-900 p-1"
-            title="Sửa"
+            title={t("common:action.edit")}
           >
             <Edit className="h-4 w-4" />
           </button>
           <button
             onClick={() => onDelete(warehouse)}
             className="text-red-600 hover:text-red-900 p-1"
-            title="Xóa"
+            title={t("common:action.delete")}
           >
             <Trash2 className="h-4 w-4" />
           </button>

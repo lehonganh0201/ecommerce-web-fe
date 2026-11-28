@@ -1,0 +1,43 @@
+{
+  "info": {
+    "title": "My profile",
+    "description": "Manage your profile information to keep your account secure",
+    "username": "Username",
+    "firstName": "Last name",
+    "lastName": "First name",
+    "edit": "Edit",
+    "loadError": "Failed to load user information"
+  },
+  "password": {
+    "change": "Change password",
+    "old": "Current password",
+    "oldPlaceholder": "Enter current password",
+    "new": "New password",
+    "newPlaceholder": "Enter new password",
+    "confirm": "Confirm new password",
+    "fillAll": "Please fill in all fields.",
+    "mismatch": "New password and confirmation do not match.",
+    "minLength": "New password must be at least 6 characters.",
+    "success": "Password changed successfully!",
+    "error": "Failed to change password. Please try again."
+  },
+  "avatar": {
+    "choose": "Choose avatar",
+    "uploading": "Uploading...",
+    "hint": "Max size 1MB. Formats: .jpg, .png, .jpeg",
+    "tooLarge": "File is too large! Max size is 1MB.",
+    "invalidType": "Only image files are accepted (.jpg, .png, .jpeg).",
+    "uploadSuccess": "Avatar uploaded successfully!",
+    "uploadError": "Avatar upload failed!"
+  },
+  "orders": {
+    "title": "Order history",
+    "shipping": "Shipping",
+    "delivered": "Delivered",
+    "canceled": "Canceled",
+    "loading": "Loading orders...",
+    "empty": "No orders yet.",
+    "nextPage": "Next",
+    "unknownProduct": "Unknown product"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "header": {
+    "searchPlaceholder": "Tìm kiếm sản phẩm",
+    "favorites": "Yêu thích",
+    "account": "Tài khoản",
+    "profile": "Trang cá nhân",
+    "cart": "Giỏ hàng"
+  },
+  "menu": {
+    "home": "Trang chủ",
+    "news": "Tin tức",
+    "contact": "Liên hệ",
+    "storeSystem": "Hệ thống cửa hàng",
+    "orderLookup": "Kiểm tra đơn hàng",
+    "menu": "Menu"
+  },
+  "promo": {
+    "autumnWinter": "Chào đón bộ sưu tập thu đông 2024",
+    "womenDeals": "Phái đẹp để yêu, vạn deal cưng chiều",
+    "familyWear": "Đồ mặc cả nhà, êm ái cả ngày"
+  },
+  "banner": {
+    "nationwideShipping": "Giao hàng toàn quốc",
+    "cod": "Thanh toán (COD) khi nhận hàng",
+    "freeShipping": "Miễn phí giao hàng",
+    "perPolicy": "Theo chính sách",
+    "returns7Days": "Đổi trả trong 7 ngày",
+    "fromDeliveryDate": "Kể từ ngày giao hàng",
+    "support247": "Hỗ trợ 24/7"
+  },
+  "footer": {
+    "company": "Công ty...",
+    "address": "Địa chỉ: ...",
+    "aboutUs": "Về chúng tôi",
+    "introduction": "Giới thiệu",
+    "products": "Sản phẩm",
+    "customerService": "Dịch vụ khách hàng",
+    "shippingPolicy": "Chính sách vận chuyển",
+    "returnPolicy": "Chính sách đổi trả",
+    "privacy": "Bảo mật khách hàng",
+    "register": "Đăng ký tài khoản"
+  }
+}

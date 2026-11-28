@@ -1,5 +1,6 @@
 /* eslint-disable*/
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import "./Male.scss";
 import Line from "@/components/commons/line/Line";
@@ -12,6 +13,7 @@ import { getAllProducts } from "@/apis/product";
 import { useNavigate } from "react-router-dom";
 
 const Male = () => {
+  const { t } = useTranslation("product");
   const [listProduct, setListProduct] = useState([]);
   const [slidesPerView, setSlidesPerView] = useState(2);
   const navigate = useNavigate();
@@ -98,7 +100,7 @@ const Male = () => {
         </div>
       </div>
       <div data-aos="fade-up" className="male__list">
-        <Line title="BỘ SƯU TẬP NAM" />
+        <Line title={t("collection.male.title")} />
         <div data-aos="fade-up" className="male_container">
           <div className="male_product">
             <div className="male_swiper">
@@ -140,7 +142,7 @@ const Male = () => {
             </div>
             <div className="male_product__button">
               <button onClick={() => navigate("/productsByCategory/3876")}>
-                XEM TẤT CẢ <FaArrowRight />
+                {t("collection.viewAll")} <FaArrowRight />
               </button>
             </div>
           </div>

@@ -3,8 +3,10 @@ import { deleteAddress } from "@/apis/user";
 import React, { useState } from "react";
 import { IoClose } from "react-icons/io5";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 const ConfirmDeleteAddress = ({ deleteAddressData, setDeleteAddressData, onDeleteSuccess }) => {
+  const { t } = useTranslation("order");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleClose = () => {
@@ -17,14 +19,14 @@ const ConfirmDeleteAddress = ({ deleteAddressData, setDeleteAddressData, onDelet
     setIsLoading(true);
     try {
       const response = await deleteAddress(deleteAddressData.id);
-      toast.success("Xóa địa chỉ thành công");
+      toast.success(t("address.deleteSuccess"));
       setDeleteAddressData({ id: null, isShowDeleteAddress: false });
       if (onDeleteSuccess) {
         onDeleteSuccess(); 
       }
     } catch (error) {
       console.error("Error deleting address:", error);
-      toast.error("Xóa địa chỉ thất bại: " + (error.message || "Lỗi không xác định"));
+      toast.error(t("address.deleteError", { message: error.message || t("address.unknownError") }));
     } finally {
       setIsLoading(false);
     }
@@ -35,7 +37,7 @@ const ConfirmDeleteAddress = ({ deleteAddressData, setDeleteAddressData, onDelet
       <div className="w-full flex justify-between items-center mb-4">
         <div></div>
         <div className="text-[20px] text-amber-900 font-bold">
-          Bạn chắc chắn muốn xóa địa chỉ này?
+          {t("address.confirmDelete")}
         </div>
         <IoClose onClick={handleClose} className="text-[20px] cursor-pointer" />
       </div>
@@ -45,14 +47,14 @@ const ConfirmDeleteAddress = ({ deleteAddressData, setDeleteAddressData, onDelet
           disabled={isLoading}
           className="px-[20px] py-[5px] border border-amber-700 text-amber-600 bg-white rounded hover:bg-amber-700 hover:text-white cursor-pointer disabled:opacity-50"
         >
-          Hủy
+          {t("common:action.cancel")}
         </button>
         <button
           onClick={handleAgree}
           disabled={isLoading}
           className="px-[20px] py-[5px] border border-b-blue-600 text-blue-600 bg-white rounded hover:bg-blue-600 hover:text-white cursor-pointer disabled:opacity-50"
         >
-          {isLoading ? "Đang xóa..." : "Đồng ý"}
+          {isLoading ? t("address.deleting") : t("address.agree")}
         </button>
       </div>
     </div>

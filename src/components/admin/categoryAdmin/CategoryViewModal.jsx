@@ -1,7 +1,9 @@
 import { X } from "lucide-react";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const CategoryViewModal = ({ category, onClose, onEdit }) => {
+  const { t } = useTranslation("adminCategory");
   if (!category) return null;
   return (
     <div
@@ -13,7 +15,7 @@ const CategoryViewModal = ({ category, onClose, onEdit }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center p-4 border-b">
-          <h3 className="text-lg font-semibold">Thông tin danh mục</h3>
+          <h3 className="text-lg font-semibold">{t("view.title")}</h3>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600"
@@ -45,7 +47,7 @@ const CategoryViewModal = ({ category, onClose, onEdit }) => {
 
           {category.description && (
             <div className="mb-6">
-              <h4 className="text-sm font-medium text-gray-700 mb-2">Mô tả</h4>
+              <h4 className="text-sm font-medium text-gray-700 mb-2">{t("form.description")}</h4>
               <p className="text-gray-600">{category.description}</p>
             </div>
           )}
@@ -55,13 +57,13 @@ const CategoryViewModal = ({ category, onClose, onEdit }) => {
               onClick={onClose}
               className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 cursor-pointer hover:bg-gray-50"
             >
-              Đóng
+              {t("common:action.close")}
             </button>
             <button
               onClick={() => onEdit(category)}
               className="px-4 py-2 bg-orange-500 text-white rounded-lg cursor-pointer hover:bg-orange-600 duration-200"
             >
-              Sửa danh mục
+              {t("modal.editTitle")}
             </button>
           </div>
         </div>

@@ -1,0 +1,22 @@
+{
+  "widget": {
+    "title": "Shopping assistant",
+    "welcome": "Hi there! Try asking: \"red T-shirt size M under 300k\" or \"where is my order?\"",
+    "inputPlaceholder": "Type your message...",
+    "send": "Send"
+  },
+  "product": {
+    "stock_one": "In stock: {{count}}",
+    "stock_other": "In stock: {{count}}"
+  },
+  "message": {
+    "noContent": "No content",
+    "connectionError": "Could not connect to the chat server",
+    "maxLength": "Messages can be at most {{max}} characters.",
+    "reconnecting": "Reconnecting, please try sending again in a moment.",
+    "loginRequired": "You need to sign in to chat with the assistant."
+  },
+  "api": {
+    "loadHistoryFailed": "Could not load chat history"
+  }
+}

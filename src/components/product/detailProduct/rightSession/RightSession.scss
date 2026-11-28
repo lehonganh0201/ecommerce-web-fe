@@ -76,6 +76,7 @@
     .right-session__type__buttons {
       width: 100%;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
 
@@ -88,14 +89,58 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        gap: 6px;
+        background: #ffffff;
+        transition: border-color 0.15s, color 0.15s;
+
+        img {
+          width: 24px;
+          height: 24px;
+          object-fit: cover;
+          border-radius: 4px;
+          margin-left: -10px;
+        }
+
+        &:hover:not(:disabled) {
+          border-color: #ff6347;
+          color: #ff6347;
+        }
       }
 
-      .active {
+      .active,
+      .active:hover:not(:disabled) {
         background-color: #ff6347;
-        border: none;
+        border-color: #ff6347;
         color: #ffffff;
       }
+
+      .unavailable,
+      button:disabled {
+        color: #b5b5b5;
+        background: #f7f7f7;
+        border-style: dashed;
+        cursor: not-allowed;
+      }
     }
+  }
+
+  .right-session__type--missing {
+    background: #fff5f3;
+    outline: 1px solid #ffb3a5;
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  .right-session__type-error {
+    color: #ee4d2d;
+    font-size: 13px;
+    margin: -4px 0 10px;
+  }
+
+  .right-session__button button:disabled,
+  .right-session__quantity-group__quantity-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .right-session__quantity-group {

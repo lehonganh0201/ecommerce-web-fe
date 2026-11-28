@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 import LayoutAdmin from "./LayoutAdmin";
 import HeaderAdmin from "@/components/admin/HeaderAdmin";
 import { motion } from "framer-motion";
@@ -19,6 +20,7 @@ import {
   uploadImageCategory,
 } from "@/apis/category";
 const CategoryAdminPage = () => {
+  const { t } = useTranslation("adminCategory");
   const [allCate, setAllCate] = useState([]);
   const [categories, setCategories] = useState([]);
   const [showViewModal, setShowViewModal] = useState(false);
@@ -63,7 +65,7 @@ const CategoryAdminPage = () => {
       setHasNext(res.meta.hasNext);
       setHasPrevious(res.meta.hasPrevious);
     } catch (err) {
-      toast.error(`Lỗi: ${err.message} - Nguyên nhân: ${err.name} `);
+      toast.error(t("page.loadError", { message: err.message, reason: err.name }));
       console.log(err);
     }
   };
@@ -131,16 +133,16 @@ const CategoryAdminPage = () => {
           if (imageFile) {
             try {
               await toast.promise(uploadImageCategory(cateId, imageFile), {
-                loading: "Đang upload...",
-                success: "Upload hình ảnh thành công!",
-                error: "Lỗi khi upload hình ảnh!",
+                loading: t("toast.uploading"),
+                success: t("toast.uploadSuccess"),
+                error: t("toast.uploadError"),
               });
             } catch (err) {
               console.error("Upload error:", err);
-              toast.error("Lỗi khi upload hình ảnh!");
+              toast.error(t("toast.uploadError"));
             }
           } else {
-            toast.success("Thêm danh mục thành công!");
+            toast.success(t("toast.createSuccess"));
           }
           setShowFormModal(false);
           getAllCategories(apiPage, itemsPerPage, searchQuery);
@@ -151,13 +153,13 @@ const CategoryAdminPage = () => {
           if (imageFile) {
             try {
               const res = await uploadImageCategory(formData.id, imageFile);
-              toast.success("Cập nhật danh mục và hình ảnh thành công!");
+              toast.success(t("toast.updateWithImageSuccess"));
             } catch (err) {
               console.error("Upload error:", err);
-              toast.error("Lỗi khi upload hình ảnh!");
+              toast.error(t("toast.uploadError"));
             }
           } else {
-            toast.success("Cập nhật danh mục thành công!");
+            toast.success(t("toast.updateSuccess"));
           }
 
           setShowFormModal(false);
@@ -165,19 +167,19 @@ const CategoryAdminPage = () => {
         }
       }
     } catch (err) {
-      toast.error(`LỖI: ${err.message}`);
+      toast.error(t("toast.submitError", { message: err.message }));
     }
   };
   const handleDeleteConfirm = async () => {
     try {
       const res = await deleteCategory(selectedCategory.id);
       if (res.status === 204) {
-        toast.success("Xóa danh mục thành công!");
+        toast.success(t("toast.deleteSuccess"));
         setShowDeleteModal(false);
         getAllCategories(apiPage, itemsPerPage, searchQuery);
       }
     } catch (err) {
-      toast.error(`Lỗi: ${err.message}`);
+      toast.error(t("toast.deleteError", { message: err.message }));
     }
   };
 
@@ -200,7 +202,7 @@ const CategoryAdminPage = () => {
   return (
     <LayoutAdmin>
       <div className="flex-1 overflow-auto relative z-10">
-        <HeaderAdmin title={"Quản lý danh mục"} />
+        <HeaderAdmin title={t("page.title")} />
         <main className="max-w-7xl mx-auto py-6 px-4 lg:px-8">
           <motion.div
             initial={{ opacity: 0, x: 30 }}

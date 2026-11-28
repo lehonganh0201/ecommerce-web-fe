@@ -2,6 +2,7 @@
 import React from "react";
 import WarehouseListItem from "./WarehouseListItem";
 import WarehousePagination from "./WarehousePagination";
+import { useTranslation } from "react-i18next";
 
 const WarehouseList = ({
   warehouses,
@@ -21,6 +22,7 @@ const WarehouseList = ({
   onSort,
   sortConfig,
 }) => {
+  const { t } = useTranslation("adminWarehouse");
   const indexOfLastWarehouse = currentPage * warehousesPerPage;
   const indexOfFirstWarehouse = indexOfLastWarehouse - warehousesPerPage;
   const currentWarehouses = warehouses;
@@ -35,31 +37,31 @@ const WarehouseList = ({
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => onSort("id")}
               >
-                ID {sortConfig.key === "id" && (sortConfig.direction === "ASC" ? "↑" : "↓")}
+                {t("list.id")} {sortConfig.key === "id" && (sortConfig.direction === "ASC" ? "↑" : "↓")}
               </th>
               <th
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => onSort("name")}
               >
-                Tên kho {sortConfig.key === "name" && (sortConfig.direction === "ASC" ? "↑" : "↓")}
+                {t("list.name")} {sortConfig.key === "name" && (sortConfig.direction === "ASC" ? "↑" : "↓")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Địa chỉ
+                {t("list.address")}
               </th>
               <th
                 className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 onClick={() => onSort("maxCapacity")}
               >
-                Dung lượng tối đa {sortConfig.key === "maxCapacity" && (sortConfig.direction === "ASC" ? "↑" : "↓")}
+                {t("list.maxCapacity")} {sortConfig.key === "maxCapacity" && (sortConfig.direction === "ASC" ? "↑" : "↓")}
               </th>
               <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Sẵn có
+                {t("list.available")}
               </th>
               <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Trạng thái
+                {t("list.status")}
               </th>
               <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Hành động
+                {t("list.actions")}
               </th>
             </tr>
           </thead>
@@ -90,7 +92,7 @@ const WarehouseList = ({
         indexOfLastItem={indexOfLastWarehouse}
         hasNext={hasNext}
         hasPrevious={hasPrevious}
-        itemName="kho"
+        itemName={t("list.itemName")}
       />
     </div>
   );

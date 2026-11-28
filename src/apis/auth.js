@@ -1,5 +1,7 @@
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate, axiosPublic } from "@/utils/axios/axiosInstance";
+import { t } from "@/i18n/format";
+import { syncLanguageAfterLogin } from "@/i18n/userLanguage";
 
 export const register = async (data) => {
   try {
@@ -21,7 +23,7 @@ export const register = async (data) => {
     });
   } catch (error) {
     console.log(error);
-    throw new Error("Đăng ký không thành công");
+    throw new Error(t("auth:api.registerFailed"));
   }
 };
 
@@ -36,7 +38,7 @@ export const verifyOTP = async (data) => {
     return response;
   } catch (error) {
     console.log(error);
-    throw new Error("Xác thực OTP thất bại");
+    throw new Error(t("auth:api.verifyOtpFailed"));
   }
 };
 
@@ -51,12 +53,13 @@ export const login = async (data) => {
         password,
       },
     });
-    const { accessToken, refreshToken, fullName, role } = response.data.data;
+    const { accessToken, refreshToken, fullName, role, language } = response.data.data;
     localStorage.setItem("accessToken", accessToken);
     localStorage.setItem("refreshToken", refreshToken);
     localStorage.setItem("fullName", fullName);
     localStorage.setItem("role", role);
     localStorage.removeItem("cart");
+    syncLanguageAfterLogin(language);
     return response.data;
   } catch (error) {
     console.error("Login API error:", JSON.stringify(error, null, 2));
@@ -97,7 +100,7 @@ export const forgotPassword = async (data) => {
     });
   } catch (error) {
     console.log(error);
-    throw new Error("Quên mật khẩu không thành công");
+    throw new Error(t("auth:api.forgotPasswordFailed"));
   }
 };
 
@@ -115,7 +118,7 @@ export const changePassword = async (data) => {
     });
   } catch (error) {
     console.log(error);
-    throw new Error("Đổi mật khẩu không thành công");
+    throw new Error(t("auth:api.changePasswordFailed"));
   }
 };
 

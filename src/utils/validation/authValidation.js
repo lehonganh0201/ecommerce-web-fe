@@ -1,47 +1,48 @@
 /* eslint-disable*/
 import * as Yup from "yup";
+import { t } from "@/i18n/format";
 
 export const registerValidationSchema = Yup.object().shape({
-  firstName: Yup.string().required("Họ không được để trống"),
-  lastName: Yup.string().required("Tên không được để trống"),
+  firstName: Yup.string().required(() => t("auth:validation.firstNameRequired")),
+  lastName: Yup.string().required(() => t("auth:validation.lastNameRequired")),
   email: Yup.string()
-    .email("Địa chỉ email không hợp lệ")
-    .required("Email không được để trống")
-    .max(100, "Email không được quá 100 ký tự"),
+    .email(() => t("auth:validation.emailInvalid"))
+    .required(() => t("auth:validation.emailRequired"))
+    .max(100, () => t("auth:validation.emailMax")),
   phoneNumber: Yup.string()
-    .required("Số điện thoại không được để trống")
+    .required(() => t("auth:validation.phoneRequired"))
     .matches(
       /^(0[0-9]{9})$/,
-      "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0"
+      () => t("auth:validation.phoneInvalid")
     ),
   isMale: Yup.boolean()
-    .required("Giới tính không được để trống")
-    .typeError("Vui lòng chọn giới tính"),
+    .required(() => t("auth:validation.genderRequired"))
+    .typeError(() => t("auth:validation.genderSelect")),
   dateOfBirth: Yup.date()
-    .required("Ngày sinh không được để trống")
-    .max(new Date(), "Ngày sinh không được lớn hơn ngày hiện tại"),
+    .required(() => t("auth:validation.dateOfBirthRequired"))
+    .max(new Date(), () => t("auth:validation.dateOfBirthMax")),
   userName: Yup.string()
-    .required("Tên đăng nhập không được để trống")
-    .min(5, "Tên đăng nhập phải có ít nhất 5 ký tự")
-    .max(20, "Tên đăng nhập không được quá 20 ký tự"),
+    .required(() => t("auth:validation.usernameRequired"))
+    .min(5, () => t("auth:validation.usernameMin"))
+    .max(20, () => t("auth:validation.usernameMax")),
   password: Yup.string()
-    .required("Mật khẩu không được để trống")
-    .min(6, "Mật khẩu phải có ít nhất 6 ký tự")
+    .required(() => t("auth:validation.passwordRequired"))
+    .min(6, () => t("auth:validation.passwordMin"))
     .matches(
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{6,}$/,
-      "Mật khẩu phải chứa ít nhất 1 chữ in hoa, 1 chữ in thường, 1 ký tự đặc biệt"
+      () => t("auth:validation.passwordPattern")
     ),
   confirmPassword: Yup.string()
-    .required("Xác nhận mật khẩu không được để trống")
-    .oneOf([Yup.ref("password"), null], "Mật khẩu không khớp"),
+    .required(() => t("auth:validation.confirmPasswordRequired"))
+    .oneOf([Yup.ref("password"), null], () => t("auth:validation.passwordMismatch")),
 });
 
 export const loginValidationSchema = Yup.object().shape({
   usernameOrEmail: Yup.string()
-    .required("Tên đăng nhập hoặc email không được để trống")
+    .required(() => t("auth:validation.usernameOrEmailRequired"))
     .test(
       "username-or-email",
-      "Phải là tên đăng nhập hợp lệ (5–20 ký tự) hoặc email hợp lệ",
+      () => t("auth:validation.usernameOrEmailInvalid"),
       (value) => {
         if (!value) return false;
         const usernameRegex = /^[a-zA-Z0-9._-]{5,20}$/;
@@ -50,10 +51,10 @@ export const loginValidationSchema = Yup.object().shape({
       }
     ),
   password: Yup.string()
-    .required("Mật khẩu không được để trống")
-    .min(6, "Mật khẩu phải có ít nhất 6 ký tự")
+    .required(() => t("auth:validation.passwordRequired"))
+    .min(6, () => t("auth:validation.passwordMin"))
     .matches(
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{6,}$/,
-      "Mật khẩu phải chứa ít nhất 1 chữ in hoa, 1 chữ in thường, 1 ký tự đặc biệt"
+      () => t("auth:validation.passwordPattern")
     ),
 });

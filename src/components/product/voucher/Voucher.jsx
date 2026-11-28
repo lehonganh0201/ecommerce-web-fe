@@ -5,8 +5,10 @@ import { Autoplay } from "swiper/modules";
 
 import "./Voucher.scss";
 import Line from '@/components/commons/line/Line';
+import { useTranslation } from "react-i18next";
 
 const Voucher = () => {
+  const { t } = useTranslation("product");
   const listVoucher = [
     {
       image:
@@ -54,7 +56,7 @@ const Voucher = () => {
 
   return (
     <div data-aos="fade-up" className="voucher">
-      <Line title="DÀNH RIÊNG CHO BẠN" />
+      <Line title={t("voucher.title")} />
 
       <div data-aos="fade-up" className="swiper-voucher">
         <Swiper

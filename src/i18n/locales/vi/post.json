@@ -1,0 +1,322 @@
+{
+  "status": {
+    "DRAFT": "Nháp",
+    "SCHEDULED": "Hẹn giờ",
+    "PUBLISHED": "Đã đăng",
+    "ARCHIVED": "Lưu trữ"
+  },
+  "excel": {
+    "noData": "Không có dữ liệu để xuất!",
+    "title": "Tiêu đề",
+    "slug": "Đường dẫn",
+    "category": "Danh mục",
+    "tags": "Thẻ",
+    "status": "Trạng thái",
+    "publishedAt": "Ngày đăng",
+    "views": "Lượt xem",
+    "readingTime": "Thời gian đọc (phút)",
+    "featured": "Nổi bật",
+    "author": "Tác giả",
+    "lastModified": "Cập nhật lần cuối",
+    "sheetName": "Bài viết",
+    "fileName": "danh-sach-bai-viet.xlsx"
+  },
+  "taxonomy": {
+    "title": "Danh mục & thẻ bài viết",
+    "tabCategories": "Danh mục",
+    "tabTags": "Thẻ (tag)",
+    "column": {
+      "name": "Tên",
+      "slug": "Đường dẫn",
+      "postCount": "Số bài",
+      "tagName": "Tên thẻ"
+    },
+    "category": {
+      "loadError": "Không tải được danh mục",
+      "nameRequired": "Vui lòng nhập tên danh mục",
+      "saveSuccess": "Đã lưu danh mục",
+      "saveError": "Lưu danh mục thất bại",
+      "deleteSuccess": "Đã xoá danh mục",
+      "deleteError": "Không xoá được danh mục",
+      "namePlaceholder": "Tên danh mục",
+      "slugPlaceholder": "Đường dẫn (để trống để tự sinh)",
+      "descriptionPlaceholder": "Mô tả",
+      "add": "Thêm danh mục",
+      "deleteConfirm": "Xoá danh mục này?",
+      "deleteHasPosts": "Danh mục đang có bài viết, không thể xoá."
+    },
+    "tag": {
+      "loadError": "Không tải được danh sách thẻ",
+      "renameSuccess": "Đã đổi tên thẻ",
+      "renameError": "Không đổi tên được thẻ",
+      "deleteSuccess": "Đã xoá thẻ",
+      "deleteError": "Không xoá được thẻ",
+      "hint": "Thẻ được tạo tự động khi bạn gắn vào bài viết.",
+      "searchPlaceholder": "Tìm thẻ...",
+      "deleteConfirm": "Xoá thẻ này?",
+      "deleteDescription": "Thẻ sẽ bị gỡ khỏi tất cả bài viết."
+    }
+  },
+  "productPicker": {
+    "maxReached": "Tối đa {{max}} sản phẩm",
+    "searchPlaceholder": "Tìm sản phẩm để gắn...",
+    "notFound": "Không tìm thấy sản phẩm"
+  },
+  "seo": {
+    "previewTitle": "Tiêu đề bài viết",
+    "previewDescription": "Mô tả ngắn về bài viết sẽ hiển thị ở kết quả tìm kiếm.",
+    "slugLabel": "Đường dẫn (slug)",
+    "slugPlaceholder": "tu-dong-tao-tu-tieu-de",
+    "slugChecking": "Đang kiểm tra...",
+    "slugAvailable": "Đường dẫn khả dụng",
+    "slugTaken": "Đã được dùng, khi lưu sẽ thành",
+    "metaTitleLabel": "Tiêu đề SEO",
+    "metaTitlePlaceholder": "Để trống sẽ dùng tiêu đề bài viết",
+    "metaDescriptionLabel": "Mô tả SEO",
+    "metaDescriptionPlaceholder": "Để trống sẽ dùng phần tóm tắt",
+    "googlePreview": "Xem trước trên Google",
+    "slugFallback": "duong-dan"
+  },
+  "thumbnail": {
+    "uploadError": "Tải ảnh đại diện thất bại",
+    "alt": "Ảnh đại diện",
+    "remove": "Bỏ ảnh đại diện",
+    "auto": "Tự động: ảnh đầu tiên trong bài",
+    "empty": "Chưa có ảnh. Nếu để trống, ảnh đầu tiên trong bài sẽ được dùng.",
+    "library": "Thư viện",
+    "libraryTitle": "Chọn ảnh đại diện"
+  },
+  "attachment": {
+    "defaultName": "Tệp đính kèm",
+    "dragHandle": "Giữ và kéo để di chuyển",
+    "remove": "Xoá tệp khỏi bài viết"
+  },
+  "figure": {
+    "alignLeft": "Căn trái (chữ bao quanh bên phải)",
+    "alignCenter": "Căn giữa",
+    "alignRight": "Căn phải (chữ bao quanh bên trái)",
+    "dragHandle": "Giữ và kéo để di chuyển ảnh",
+    "width": "Chiều rộng {{width}}",
+    "altToggle": "Mô tả ảnh (alt) - giúp SEO và người dùng khiếm thị",
+    "remove": "Xoá ảnh",
+    "resize": "Kéo để đổi kích thước",
+    "altPlaceholder": "Mô tả nội dung ảnh (alt)...",
+    "captionPlaceholder": "Thêm chú thích ảnh (không bắt buộc)..."
+  },
+  "media": {
+    "title": "Thư viện ảnh",
+    "loadError": "Không tải được thư viện ảnh",
+    "uploadSuccess": "Đã tải ảnh lên",
+    "uploadError": "Tải ảnh lên thất bại",
+    "deleteSuccess": "Đã xoá ảnh",
+    "deleteError": "Không xoá được ảnh",
+    "searchPlaceholder": "Tìm theo tên tệp...",
+    "upload": "Tải ảnh mới",
+    "empty": "Chưa có ảnh nào",
+    "deleteConfirm": "Xoá ảnh này?",
+    "deleteDescription": "Chỉ xoá được ảnh chưa được bài viết nào sử dụng.",
+    "loadMore": "Tải thêm"
+  },
+  "editor": {
+    "placeholder": "Bắt đầu viết nội dung bài viết... (có thể dán hoặc kéo thả ảnh, tệp vào đây)",
+    "upload": {
+      "imageProgress": "Đang tải ảnh \"{{name}}\"... {{percent}}%",
+      "fileProgress": "Đang tải tệp \"{{name}}\"... {{percent}}%",
+      "success": "Đã tải lên \"{{name}}\"",
+      "error": "Tải \"{{name}}\" thất bại"
+    },
+    "toolbar": {
+      "undo": "Hoàn tác (Ctrl+Z)",
+      "redo": "Làm lại (Ctrl+Y)",
+      "bold": "In đậm (Ctrl+B)",
+      "italic": "In nghiêng (Ctrl+I)",
+      "underline": "Gạch chân (Ctrl+U)",
+      "strike": "Gạch ngang",
+      "defaultColor": "Màu mặc định",
+      "textColor": "Màu chữ",
+      "removeHighlight": "Bỏ tô nền",
+      "highlight": "Tô nền chữ",
+      "clearFormat": "Xoá định dạng",
+      "alignLeft": "Căn trái",
+      "alignCenter": "Căn giữa",
+      "alignRight": "Căn phải",
+      "alignJustify": "Căn đều hai bên",
+      "bulletList": "Danh sách chấm",
+      "orderedList": "Danh sách số",
+      "blockquote": "Trích dẫn",
+      "codeBlock": "Khối mã",
+      "horizontalRule": "Đường kẻ ngang",
+      "link": "Chèn / sửa liên kết",
+      "uploadImage": "Tải ảnh lên",
+      "imageLibrary": "Chọn ảnh từ thư viện",
+      "fileLinkSelection": "Tải tệp lên và gắn link vào chữ đang chọn",
+      "attachFile": "Đính kèm tệp (PDF, Word, Excel...)",
+      "youtube": "Chèn video YouTube",
+      "table": "Chèn bảng"
+    },
+    "block": {
+      "paragraph": "Đoạn văn",
+      "heading2": "Tiêu đề lớn",
+      "heading3": "Tiêu đề vừa",
+      "heading4": "Tiêu đề nhỏ"
+    },
+    "table": {
+      "menu": "Thao tác bảng",
+      "addRowAfter": "Thêm hàng bên dưới",
+      "addColumnAfter": "Thêm cột bên phải",
+      "deleteRow": "Xoá hàng",
+      "deleteColumn": "Xoá cột",
+      "toggleHeaderRow": "Bật/tắt hàng tiêu đề",
+      "mergeOrSplit": "Gộp / tách ô",
+      "deleteTable": "Xoá bảng"
+    },
+    "stats": {
+      "words_other": "{{count}} từ",
+      "characters_other": "{{count}} ký tự",
+      "readingTime_other": "{{count}} phút đọc"
+    },
+    "link": {
+      "title": "Liên kết",
+      "apply": "Áp dụng",
+      "placeholder": "https://... hoặc /product/12 (để trống để bỏ liên kết)",
+      "newTab": "Mở trong tab mới"
+    },
+    "youtube": {
+      "invalid": "Link YouTube không hợp lệ",
+      "title": "Chèn video YouTube",
+      "insert": "Chèn"
+    }
+  },
+  "admin": {
+    "title": "Quản lý bài viết",
+    "tab": {
+      "trash": "Thùng rác"
+    },
+    "loadError": "Không tải được danh sách bài viết",
+    "action": {
+      "publish": "Đăng ngay",
+      "archive": "Gỡ bài (lưu trữ)",
+      "draft": "Chuyển về nháp",
+      "trash": "Chuyển vào thùng rác",
+      "restore": "Khôi phục",
+      "viewOnSite": "Xem trên trang",
+      "notPublished": "Bài chưa đăng"
+    },
+    "toast": {
+      "published": "Đã đăng bài viết",
+      "archived": "Đã gỡ bài viết",
+      "drafted": "Đã chuyển về nháp",
+      "trashed": "Đã chuyển vào thùng rác",
+      "restored": "Đã khôi phục bài viết",
+      "deletedForever": "Đã xoá vĩnh viễn"
+    },
+    "column": {
+      "post": "Bài viết",
+      "category": "Danh mục",
+      "tags": "Thẻ",
+      "status": "Trạng thái",
+      "publishedAt": "Ngày đăng",
+      "views": "Lượt xem",
+      "lastModified": "Cập nhật"
+    },
+    "deleteForever": {
+      "title": "Xoá vĩnh viễn bài viết?",
+      "description": "Không thể hoàn tác thao tác này.",
+      "ok": "Xoá vĩnh viễn"
+    },
+    "taxonomyButton": "Danh mục & thẻ",
+    "newPost": "Viết bài mới",
+    "filter": {
+      "searchPlaceholder": "Tìm theo tiêu đề, tóm tắt, đường dẫn...",
+      "category": "Danh mục",
+      "featured": "Nổi bật",
+      "featuredOnly": "Bài nổi bật",
+      "regularOnly": "Bài thường",
+      "dateFormat": "DD/MM/YYYY",
+      "fromDate": "Từ ngày",
+      "toDate": "Đến ngày"
+    },
+    "total_other": "{{count}} bài viết",
+    "emptyTrash": "Thùng rác trống",
+    "empty": "Chưa có bài viết nào"
+  },
+  "editorPage": {
+    "backup": {
+      "title": "Khôi phục nội dung chưa lưu?",
+      "content": "Có nội dung soạn lúc {{time}} chưa được lưu lên máy chủ.",
+      "ok": "Khôi phục",
+      "cancel": "Bỏ qua"
+    },
+    "loadError": "Không tải được bài viết",
+    "saveError": "Lưu bài viết thất bại",
+    "validation": {
+      "titleRequired": "Vui lòng nhập tiêu đề bài viết",
+      "contentRequired": "Bài viết cần có nội dung trước khi đăng",
+      "uploading": "Đang tải ảnh/tệp lên, vui lòng đợi trong giây lát"
+    },
+    "toast": {
+      "published": "Đã đăng bài viết",
+      "scheduled": "Đã hẹn giờ đăng lúc {{time}}",
+      "draftSaved": "Đã lưu nháp",
+      "archived": "Đã gỡ bài viết",
+      "saved": "Đã lưu thay đổi"
+    },
+    "conflict": {
+      "title": "Bài viết đã được cập nhật ở nơi khác",
+      "content": "Có người (hoặc một tab khác) vừa lưu bài viết này. Bạn muốn ghi đè bằng nội dung đang soạn hay tải lại bản mới nhất?",
+      "ok": "Ghi đè bằng nội dung của tôi",
+      "cancel": "Tải lại bản mới nhất"
+    },
+    "leave": {
+      "title": "Rời trang khi chưa lưu?",
+      "content": "Các thay đổi chưa lưu vẫn được giữ tạm trên trình duyệt này và có thể khôi phục khi mở lại bài.",
+      "ok": "Rời trang",
+      "cancel": "Ở lại"
+    },
+    "trash": {
+      "title": "Chuyển bài viết vào thùng rác?",
+      "content": "Bài viết sẽ bị ẩn khỏi trang web, có thể khôi phục trong mục Thùng rác."
+    },
+    "action": {
+      "updateSchedule": "Cập nhật lịch đăng",
+      "schedule": "Hẹn giờ đăng",
+      "publish": "Đăng bài",
+      "saveDraft": "Lưu nháp"
+    },
+    "saveStatus": {
+      "uploading": "Đang tải tệp lên...",
+      "dirty": "Có thay đổi chưa lưu",
+      "savedAt": "Đã lưu lúc {{time}}",
+      "timeFormat": "HH:mm DD/MM",
+      "new": "Bài viết mới"
+    },
+    "back": "Bài viết",
+    "scheduledAt": "Đăng lúc {{time}}",
+    "settings": "Thiết lập",
+    "preview": "Xem trước",
+    "titlePlaceholder": "Tiêu đề bài viết",
+    "card": {
+      "publish": "Đăng bài",
+      "thumbnail": "Ảnh đại diện",
+      "taxonomy": "Danh mục & thẻ",
+      "summary": "Tóm tắt",
+      "seo": "SEO",
+      "products": "Sản phẩm trong bài"
+    },
+    "publish": {
+      "timeLabel": "Thời điểm đăng",
+      "dateTimeFormat": "HH:mm DD/MM/YYYY",
+      "timePlaceholder": "Đăng ngay khi bấm Đăng bài",
+      "timeHint": "Chọn thời điểm trong tương lai để hẹn giờ đăng tự động.",
+      "featured": "Bài viết nổi bật"
+    },
+    "taxonomy": {
+      "manage": "Quản lý",
+      "categoryPlaceholder": "Chọn danh mục",
+      "tagsPlaceholder": "Nhập thẻ rồi nhấn Enter"
+    },
+    "summaryPlaceholder": "Để trống sẽ tự lấy đoạn đầu của bài viết",
+    "slugRedirectHint": "Đổi đường dẫn của bài đã đăng: link cũ vẫn tự chuyển tới link mới.",
+    "previewTitle": "Xem trước bài viết"
+  }
+}
