@@ -1,8 +1,7 @@
 import Aos from "aos";
-import React, { useEffect } from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import "aos/dist/aos.css";
 import { Toaster } from "react-hot-toast";
-import { ToastContainer } from "react-toastify";
 import { useRoutes } from "react-router-dom";
 import { ConfigProvider } from "antd";
 import antdViVN from "antd/locale/vi_VN";
@@ -11,13 +10,9 @@ import { useTranslation } from "react-i18next";
 import Home from "./pages/home/Home";
 import Auth from "./pages/auth/Auth";
 import VerifyOTP from "./components/auth/verifyOTP/VerifyOTP";
-import CategoryAdminPage from "./pages/admin/CategoryAdminPage";
-import ProductAdminPage from "./pages/admin/ProductAdminPage";
-import ProductEditorPage from "./pages/admin/ProductEditorPage";
 import ContactPage from "./pages/contact/ContactPage";
 import BlogList from "./components/blog/BlogList";
 import BlogDetail from "./components/blog/BlogDetail";
-import MarketSystemPage from "./pages/market-system/MarketSystemPage";
 import SearchResultPage from "./pages/blog/SearchResultPage";
 import DetailProduct from "./pages/product/DetailProduct/DetailProduct";
 import ProductsByCategory from "./pages/productsByCategory/ProductsByCategory";
@@ -29,12 +24,24 @@ import Search from "./pages/product/search/Search";
 import Order from "./pages/order/Order";
 import ProtectedRoute from "./components/auth/protectedRoute/ProtectedRoute";
 import ChatWidget from "./components/chat/chatWidget/ChatWidget";
-import OrderAdminPage from "./pages/admin/OrderAdminPage";
-import UserAdminPage from "./pages/admin/UserAdminPage";
-import WarehouseAdminPage from "./pages/admin/WarehouseAdminPage";
-import DashboardAdminPage from "./pages/admin/DashboardAdminPage";
-import PostAdminPage from "./pages/admin/PostAdminPage";
-import PostEditorPage from "./pages/admin/PostEditorPage";
+
+// Trang quản trị (antd table, recharts, Tiptap, xlsx) và bản đồ chỉ tải khi cần, khách mua hàng không phải tải chúng.
+const CategoryAdminPage = lazy(() => import("./pages/admin/CategoryAdminPage"));
+const ProductAdminPage = lazy(() => import("./pages/admin/ProductAdminPage"));
+const ProductEditorPage = lazy(() => import("./pages/admin/ProductEditorPage"));
+const OrderAdminPage = lazy(() => import("./pages/admin/OrderAdminPage"));
+const UserAdminPage = lazy(() => import("./pages/admin/UserAdminPage"));
+const WarehouseAdminPage = lazy(() => import("./pages/admin/WarehouseAdminPage"));
+const DashboardAdminPage = lazy(() => import("./pages/admin/DashboardAdminPage"));
+const PostAdminPage = lazy(() => import("./pages/admin/PostAdminPage"));
+const PostEditorPage = lazy(() => import("./pages/admin/PostEditorPage"));
+const MarketSystemPage = lazy(() => import("./pages/market-system/MarketSystemPage"));
+
+const PageFallback = () => (
+  <div className="flex items-center justify-center min-h-[50vh]" aria-busy="true">
+    <div className="w-10 h-10 border-4 border-gray-200 border-t-[#ff6347] rounded-full animate-spin" />
+  </div>
+);
 
 function App() {
   // Re-render toàn app khi đổi ngôn ngữ (antd locale, các nhãn lấy từ getter)
@@ -80,7 +87,11 @@ function App() {
     },
     {
       path: "/profile",
-      element: <Profile />,
+      element: (
+        <ProtectedRoute>
+          <Profile />
+        </ProtectedRoute>
+      ),
     },
     {
       path: "/references",
@@ -205,16 +216,17 @@ function App() {
   ]);
   return (
     <ConfigProvider locale={i18n.resolvedLanguage === "en" ? antdEnUS : antdViVN}>
-      <ToastContainer />
       <Toaster
         position="top-center"
         reverseOrder={false}
         toastOptions={{
-          duration: 980,
+          // Đủ lâu để đọc hết câu; lỗi giữ lâu hơn vì thường cần làm theo
+          duration: 3000,
+          error: { duration: 5000 },
         }}
         limit={10}
       />
-      {routes}
+      <Suspense fallback={<PageFallback />}>{routes}</Suspense>
       <ChatWidget />
     </ConfigProvider>
   );

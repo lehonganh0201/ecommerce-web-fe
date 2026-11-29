@@ -88,7 +88,6 @@ axiosPrivate.interceptors.response.use(
         // FIX: Lưu token mới vào localStorage
         localStorage.setItem("accessToken", accessToken);
 
-        console.log("New accessToken saved to localStorage:", accessToken.substring(0, 20) + "...");  // DEBUG: Log partial token
 
         // Set header cho requests sau
         axiosPrivate.defaults.headers.common["Authorization"] = "Bearer " + accessToken;
@@ -99,13 +98,15 @@ axiosPrivate.interceptors.response.use(
         // Retry original request
         return axiosPrivate(originalRequest);
       } catch (error) {
-        // FAIL: Clear storage và redirect (uncomment để dùng)
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
-        localStorage.removeItem("role");
-        localStorage.removeItem("fullName");
-        // window.location.href = "/auth";
+        // Refresh token hết hạn / bị thu hồi (đăng xuất, đổi mật khẩu, bị khoá): phiên đã kết thúc.
+        const hadSession = Boolean(localStorage.getItem("refreshToken"));
+        ["accessToken", "refreshToken", "role", "fullName"].forEach((key) => localStorage.removeItem(key));
         processQueue(error, null);
+        if (hadSession && !window.location.pathname.startsWith("/auth")) {
+          // Về trang đăng nhập rồi quay lại đúng trang đang xem sau khi đăng nhập
+          const back = encodeURIComponent(window.location.pathname + window.location.search);
+          window.location.href = `/auth?expired=1&redirect=${back}`;
+        }
         return Promise.reject(error);
       } finally {
         isRefreshing = false;

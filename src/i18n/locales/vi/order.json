@@ -53,11 +53,19 @@
     "eWallet": "Ví điện tử",
     "momo": "Phương thức thanh toán qua MoMo",
     "vnpay": "Phương thức thanh toán qua VNPAY",
-    "unknown": "Phương thức thanh toán không xác định"
+    "unknown": "Phương thức thanh toán không xác định",
+    "eWalletMomo": "Ví MoMo",
+    "bankVnpay": "Thẻ ATM / Internet Banking (VNPAY)",
+    "balance": "Số dư tài khoản",
+    "balanceAvailable": "Số dư hiện có: {{amount}}",
+    "balanceNotEnough": "Không đủ số dư cho đơn này"
   },
   "paymentStatus": {
     "paid": "Đã thanh toán",
-    "unpaid": "Chưa thanh toán"
+    "unpaid": "Chưa thanh toán",
+    "failed": "Thanh toán thất bại",
+    "refunded": "Đã hoàn tiền vào số dư",
+    "codPending": "Thanh toán khi nhận hàng"
   },
   "payment": {
     "resultTitle": "Kết quả thanh toán",
@@ -77,7 +85,20 @@
     "address": "Địa chỉ: {{address}}",
     "unknown": "Không xác định",
     "orderTotal": "Tổng đơn: {{amount}}",
-    "variant": "Phân loại:"
+    "variant": "Phân loại:",
+    "cancel": "Huỷ đơn",
+    "cancelling": "Đang huỷ...",
+    "cancelConfirmTitle": "Huỷ đơn hàng {{code}}?",
+    "cancelConfirmBody": "Sản phẩm sẽ được trả lại kho. Thao tác này không thể hoàn tác.",
+    "cancelConfirmRefund": "Đơn đã thanh toán {{amount}}: số tiền sẽ được hoàn vào số dư tài khoản của bạn.",
+    "cancelConfirmOk": "Huỷ đơn",
+    "cancelConfirmKeep": "Giữ đơn",
+    "cancelSuccess": "Đã huỷ đơn hàng.",
+    "timelinePlaced": "Đã đặt",
+    "timelineProcessing": "Đang xử lý",
+    "timelineShipped": "Đang giao",
+    "timelineDelivered": "Đã giao",
+    "awaitingPayment": "Đơn đang chờ thanh toán online. Nếu không thanh toán trong 30 phút, đơn sẽ tự huỷ."
   },
   "status": {
     "pending": "Chờ xác nhận",

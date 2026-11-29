@@ -54,11 +54,19 @@
     "eWallet": "E-wallet",
     "momo": "Pay with MoMo",
     "vnpay": "Pay with VNPAY",
-    "unknown": "Unknown payment method"
+    "unknown": "Unknown payment method",
+    "eWalletMomo": "MoMo e-wallet",
+    "bankVnpay": "ATM card / Internet Banking (VNPAY)",
+    "balance": "Account balance",
+    "balanceAvailable": "Available balance: {{amount}}",
+    "balanceNotEnough": "Not enough balance for this order"
   },
   "paymentStatus": {
     "paid": "Paid",
-    "unpaid": "Unpaid"
+    "unpaid": "Unpaid",
+    "failed": "Payment failed",
+    "refunded": "Refunded to balance",
+    "codPending": "Pay on delivery"
   },
   "payment": {
     "resultTitle": "Payment result",
@@ -78,7 +86,20 @@
     "address": "Address: {{address}}",
     "unknown": "Unknown",
     "orderTotal": "Order total: {{amount}}",
-    "variant": "Variant:"
+    "variant": "Variant:",
+    "cancel": "Cancel order",
+    "cancelling": "Cancelling...",
+    "cancelConfirmTitle": "Cancel order {{code}}?",
+    "cancelConfirmBody": "The items will be returned to stock. This cannot be undone.",
+    "cancelConfirmRefund": "This order was paid ({{amount}}): the amount will be refunded to your account balance.",
+    "cancelConfirmOk": "Cancel order",
+    "cancelConfirmKeep": "Keep order",
+    "cancelSuccess": "Order cancelled.",
+    "timelinePlaced": "Placed",
+    "timelineProcessing": "Processing",
+    "timelineShipped": "Shipping",
+    "timelineDelivered": "Delivered",
+    "awaitingPayment": "Waiting for online payment. Unpaid orders are cancelled automatically after 30 minutes."
   },
   "status": {
     "pending": "Awaiting confirmation",

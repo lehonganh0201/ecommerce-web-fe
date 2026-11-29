@@ -39,7 +39,8 @@
     "ratingRequired": "Vui lòng chọn số sao đánh giá từ 1 đến 5",
     "contentRequired": "Vui lòng nhập nội dung đánh giá",
     "submitSuccess": "Đánh giá đã được gửi thành công!",
-    "submitError": "Có lỗi xảy ra khi gửi đánh giá. Vui lòng thử lại!"
+    "submitError": "Có lỗi xảy ra khi gửi đánh giá. Vui lòng thử lại!",
+    "contentTooLong": "Nội dung đánh giá tối đa 2000 ký tự"
   },
   "error": {
     "system": "Lỗi hệ thống",
@@ -154,5 +155,19 @@
     "color": "Màu sắc",
     "size": "Kích cỡ",
     "material": "Chất liệu"
+  },
+  "reviews": {
+    "filterAll": "Tất cả",
+    "filterStar_other": "{{star}} Sao ({{count}})",
+    "filterImage_other": "Có hình ảnh ({{count}})",
+    "filterLabel": "Lọc đánh giá",
+    "outOf5": "trên 5",
+    "total_other": "{{count}} đánh giá",
+    "variant": "Phân loại hàng:",
+    "noMatch": "Không có đánh giá phù hợp với bộ lọc",
+    "loadFailed": "Không tải được đánh giá",
+    "loadMore": "Xem thêm đánh giá",
+    "loading": "Đang tải...",
+    "canReviewHint": "Bạn đã nhận sản phẩm này. Hãy chia sẻ cảm nhận của bạn!"
   }
 }

@@ -19,7 +19,11 @@
     "mismatch": "New password and confirmation do not match.",
     "minLength": "New password must be at least 6 characters.",
     "success": "Password changed successfully!",
-    "error": "Failed to change password. Please try again."
+    "error": "Failed to change password. Please try again.",
+    "pattern": "The new password needs an uppercase letter, a lowercase letter, a digit and a special character (@$!%*?&), at least 6 characters.",
+    "sameAsOld": "The new password must differ from the current one.",
+    "successRelogin": "Password changed! Please sign in again with your new password.",
+    "saving": "Saving..."
   },
   "avatar": {
     "choose": "Choose avatar",
@@ -38,6 +42,8 @@
     "loading": "Loading orders...",
     "empty": "No orders yet.",
     "nextPage": "Next",
-    "unknownProduct": "Unknown product"
+    "unknownProduct": "Unknown product",
+    "awaitingPayment": "Awaiting payment",
+    "processing": "Processing"
   }
 }

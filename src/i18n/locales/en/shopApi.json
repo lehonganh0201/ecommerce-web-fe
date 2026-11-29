@@ -4,7 +4,8 @@
     "fetchFailed": "Failed to load orders",
     "fetchConfirmedFailed": "Failed to load confirmed order",
     "fetchByReferenceFailed": "Failed to load order by reference code",
-    "updateStatusFailed": "Failed to update status"
+    "updateStatusFailed": "Failed to update status",
+    "cancelFailed": "Could not cancel the order"
   },
   "cart": {
     "fetchFailed": "Failed to load cart items",

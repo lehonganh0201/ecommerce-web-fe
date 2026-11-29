@@ -7,7 +7,11 @@
       "fullName": "Full name",
       "phone": "Phone",
       "content": "Message",
-      "submit": "Send"
+      "submit": "Send",
+      "sent": "Message sent! We will reply by email as soon as possible.",
+      "sending": "Sending...",
+      "failed": "Could not send your message, please try again.",
+      "invalidPhone": "Invalid phone number (starts with 0 or +84, 10-11 digits)."
     }
   },
   "references": {

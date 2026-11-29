@@ -39,7 +39,8 @@
     "ratingRequired": "Please select a rating from 1 to 5 stars",
     "contentRequired": "Please enter your review",
     "submitSuccess": "Your review has been submitted!",
-    "submitError": "Something went wrong while submitting your review. Please try again!"
+    "submitError": "Something went wrong while submitting your review. Please try again!",
+    "contentTooLong": "A review can be at most 2000 characters"
   },
   "error": {
     "system": "System error",
@@ -157,5 +158,22 @@
     "color": "Colour",
     "size": "Size",
     "material": "Material"
+  },
+  "reviews": {
+    "filterAll": "All",
+    "filterStar_one": "{{star}} Star ({{count}})",
+    "filterStar_other": "{{star}} Star ({{count}})",
+    "filterImage_one": "With photos ({{count}})",
+    "filterImage_other": "With photos ({{count}})",
+    "filterLabel": "Filter reviews",
+    "outOf5": "out of 5",
+    "total_one": "{{count}} review",
+    "total_other": "{{count}} reviews",
+    "variant": "Variation:",
+    "noMatch": "No reviews match this filter",
+    "loadFailed": "Could not load reviews",
+    "loadMore": "Show more reviews",
+    "loading": "Loading...",
+    "canReviewHint": "You have received this product. Share what you think!"
   }
 }

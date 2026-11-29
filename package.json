@@ -44,7 +44,6 @@
     "react-leaflet": "^5.0.0",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.9.5",
-    "react-toastify": "^11.0.5",
     "recharts": "^3.4.1",
     "sass": "^1.93.2",
     "sockjs-client": "^1.6.1",

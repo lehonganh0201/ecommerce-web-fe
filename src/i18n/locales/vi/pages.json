@@ -7,7 +7,11 @@
       "fullName": "Họ và tên",
       "phone": "Điện thoại",
       "content": "Nội dung",
-      "submit": "Gửi thông tin"
+      "submit": "Gửi thông tin",
+      "sent": "Đã gửi liên hệ! Chúng tôi sẽ phản hồi qua email sớm nhất.",
+      "sending": "Đang gửi...",
+      "failed": "Gửi liên hệ không thành công, vui lòng thử lại.",
+      "invalidPhone": "Số điện thoại không hợp lệ (bắt đầu bằng 0 hoặc +84, 10-11 số)."
     }
   },
   "references": {

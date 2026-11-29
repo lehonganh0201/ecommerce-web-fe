@@ -4,7 +4,8 @@
     "fetchFailed": "Lấy đơn hàng không thành công",
     "fetchConfirmedFailed": "Lấy đơn hàng đã xác nhận không thành công",
     "fetchByReferenceFailed": "Lấy đơn hàng theo mã tham chiếu không thành công",
-    "updateStatusFailed": "Cập nhật trạng thái không thành công"
+    "updateStatusFailed": "Cập nhật trạng thái không thành công",
+    "cancelFailed": "Huỷ đơn hàng không thành công"
   },
   "cart": {
     "fetchFailed": "Lấy danh sách sản phẩm trong giỏ hàng không thành công",
