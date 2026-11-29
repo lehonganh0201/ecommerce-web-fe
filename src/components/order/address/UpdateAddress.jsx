@@ -2,7 +2,7 @@
 import { getAddressesById, getDistricts, getProvinces, getWards, updateAddress } from "@/apis/user";
 import React, { useEffect, useState } from "react";
 import { IoClose } from "react-icons/io5";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 
 const UpdateAddress = ({ editAddress, setEditAddress }) => {

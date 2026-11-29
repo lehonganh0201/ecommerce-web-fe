@@ -15,12 +15,12 @@
     }
     &-menu {
       display: flex;
+      flex-wrap: wrap; // 6 tab: xuống dòng trên màn hình hẹp thay vì bị bóp chữ
       justify-content: space-between;
       align-items: center;
-      // background-color: #ff6347;
 
       & p {
-        width: 100%;
+        flex: 1 1 140px;
         padding: 10px 0px;
         text-align: center;
         border: 1px solid #ccc;

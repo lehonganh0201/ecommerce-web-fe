@@ -1,6 +1,7 @@
 import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate } from "@/utils/axios/axiosInstance";
 import { t } from "@/i18n/format";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 export const createdOrder = async (data) => {
   try {
@@ -18,20 +19,17 @@ export const createdOrder = async (data) => {
   }
 };
 
-export const getOrderByOrderType = async (orderType, paginationParams = {}) => {
+/**
+ * Đơn hàng của tôi. `status` là trạng thái backend (OrderStatus), có thể nhiều giá trị cách nhau dấu phẩy,
+ * ví dụ "PROCESSING,PENDING_ASSIGNMENT". Bỏ trống = tất cả.
+ */
+export const getOrderByOrderType = async (status, paginationParams = {}) => {
   try {
-    const statusMap = {
-      PENDING: "PROCESSING",
-      SHIPPED: "DELIVERED",
-      CANCELED: "CANCELED",
-    };
-    const status = orderType ? statusMap[orderType] || orderType : null;
-
     const response = await request(axiosPrivate, {
       method: "GET",
       url: "/orders/me",
       params: {
-        status,
+        status: status || undefined,
         ...paginationParams,
       },
     });
@@ -42,17 +40,15 @@ export const getOrderByOrderType = async (orderType, paginationParams = {}) => {
   }
 };
 
-export const getConfirmedOrder = async (params) => {
+/** Khách tự huỷ đơn (chỉ khi chưa giao cho vận chuyển). Đơn đã thanh toán được hoàn tiền vào số dư. */
+export const cancelMyOrder = async (orderId) => {
   try {
-    const response = await request(axiosPrivate, {
-      method: "GET",
-      url: `/orders/confirm?${params}`,
+    await request(axiosPrivate, {
+      method: "DELETE",
+      url: `/orders/${orderId}`,
     });
-
-    return response.data;
   } catch (error) {
-    console.log("Error fetching confirmed orders:", error);
-    throw new Error(t("shopApi:order.fetchConfirmedFailed"));
+    throw new Error(getApiErrorMessage(error, t("shopApi:order.cancelFailed")));
   }
 };
 
@@ -113,7 +109,8 @@ export const updateStatus = async (data) => {
     });
   } catch (error) {
     console.error("Lỗi ở cập nhật trạng thái:", error);
-    throw new Error(t("shopApi:order.updateStatusFailed"));
+    // VD: "Không thể chuyển đơn hàng sang trạng thái này...", "Đơn hàng chưa được thanh toán..."
+    throw new Error(getApiErrorMessage(error, t("shopApi:order.updateStatusFailed")));
   }
 };
 

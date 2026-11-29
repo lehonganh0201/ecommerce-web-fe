@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { GrFormPrevious } from "react-icons/gr";
 import { useNavigate } from "react-router-dom";
 import { createdOrder } from "@/apis/order";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { getProductsInCart } from "@/apis/cart";
 import { setOrderList, setPrice as setStorePrice, setQuantityOfCart } from "@/store/orderSlice";
 import { refreshItems } from "@/utils/product/cartItems";
@@ -39,7 +39,7 @@ const RightOrder = ({ orderInformation, setOrderInformation }) => {
           .filter((item) => item.available)
           .map((item) => ({ ...item, quantity: Math.min(item.quantity, item.stock) }));
         if (purchasable.length < selectedProductsFromStore.length) {
-          toast.warn(t("checkout.someUnavailable"));
+          toast(t("checkout.someUnavailable"), { icon: "⚠️" });
         }
         setProducts(purchasable);
         setPrice(sumPrice(purchasable));

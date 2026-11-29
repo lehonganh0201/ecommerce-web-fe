@@ -9,7 +9,9 @@ import vnpayIcon from "@/assets/images/vnpayIcon.png";
 import { FaPencilAlt } from "react-icons/fa";
 import { ImBin } from "react-icons/im";
 import "./LeftOrder.scss";
-import { getAddresses } from "@/apis/user";
+import { getAddresses, getMe } from "@/apis/user";
+import { formatCurrency } from "@/i18n/format";
+import { MdAccountBalanceWallet } from "react-icons/md";
 import { useTranslation } from "react-i18next";
 
 const LeftOrder = ({
@@ -26,6 +28,14 @@ const LeftOrder = ({
   const [addresses, setAddresses] = useState([]);
   const [addressOrder, setAddressOrder] = useState([]);
   const fullName = localStorage.getItem("fullName");
+  const [balance, setBalance] = useState(null);
+
+  // Số dư dùng cho phương thức "Số dư tài khoản" (tiền hoàn từ đơn đã huỷ cũng nằm ở đây)
+  useEffect(() => {
+    getMe()
+      .then((response) => setBalance(Number(response?.data?.balance ?? 0)))
+      .catch(() => setBalance(null));
+  }, []);
 
   useEffect(() => {
     const fetchAddresses = async () => {
@@ -144,7 +154,7 @@ const LeftOrder = ({
             }
           />
           <div className="leftOrder__payment-item-info">
-            <img src={cod} />
+            <img src={cod} alt="" />
             <div className="leftOrder__payment-item-info-detail">
               <p className="title">{t("paymentMethod.cod")}</p>
               <div className="detailt-item">
@@ -169,9 +179,9 @@ const LeftOrder = ({
             }
           />
           <div className="leftOrder__payment-item-info">
-            <img src={vnpay} />
+            <img src={vnpay} alt="" />
             <div className="leftOrder__payment-item-info-detail">
-              <p className="title">{t("paymentMethod.eWallet")}</p>
+              <p className="title">{t("paymentMethod.bankVnpay")}</p>
               <div className="detailt-item">
                 <p>VN PAY</p>
                 <img src={vnpayIcon} />
@@ -192,12 +202,41 @@ const LeftOrder = ({
             }
           />
           <div className="leftOrder__payment-item-info">
-            <img src={momo} />
+            <img src={momo} alt="" />
             <div className="leftOrder__payment-item-info-detail">
-              <p className="title">{t("paymentMethod.eWallet")}</p>
+              <p className="title">{t("paymentMethod.eWalletMomo")}</p>
               <div className="detailt-item">
                 <p>Momo</p>
                 <img src={momoIcon} />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={`leftOrder__payment-item ${balance !== null && balance <= 0 ? "opacity-50" : ""}`}>
+          <input
+            type="radio"
+            name="payment"
+            disabled={balance !== null && balance <= 0}
+            checked={orderInformation.paymentMethod === "ON_SITE"}
+            onChange={() =>
+              setOrderInformation({
+                ...orderInformation,
+                paymentMethod: "ON_SITE",
+              })
+            }
+          />
+          <div className="leftOrder__payment-item-info">
+            <MdAccountBalanceWallet className="text-[#ff6347]" size={48} aria-hidden="true" />
+            <div className="leftOrder__payment-item-info-detail">
+              <p className="title">{t("paymentMethod.balance")}</p>
+              <div className="detailt-item">
+                <p>
+                  {balance === null
+                    ? "…"
+                    : balance > 0
+                      ? t("paymentMethod.balanceAvailable", { amount: formatCurrency(balance) })
+                      : t("paymentMethod.balanceNotEnough")}
+                </p>
               </div>
             </div>
           </div>

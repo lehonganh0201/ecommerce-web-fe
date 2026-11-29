@@ -2,7 +2,7 @@
 import { deleteAddress } from "@/apis/user";
 import React, { useState } from "react";
 import { IoClose } from "react-icons/io5";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 
 const ConfirmDeleteAddress = ({ deleteAddressData, setDeleteAddressData, onDeleteSuccess }) => {

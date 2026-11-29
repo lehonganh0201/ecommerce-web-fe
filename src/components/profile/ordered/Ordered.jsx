@@ -14,25 +14,23 @@ const Ordered = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [hasNext, setHasNext] = useState(false);
+  // Tăng lên để tải lại danh sách (ví dụ sau khi huỷ đơn)
+  const [reloadKey, setReloadKey] = useState(0);
 
-  const getStatusFromOrderType = (type) => {
-    switch (type) {
-      case "PENDING":
-        return "PROCESSING";
-      case "SHIPPED":
-        return "DELIVERED"; 
-      case "CANCELED":
-        return "CANCELED";
-      default:
-        return null;
-    }
-  };
+  /** Tab -> trạng thái backend (nhiều trạng thái cách nhau dấu phẩy). */
+  const TABS = [
+    { key: "", label: t("common:status.all") },
+    { key: "PENDING", label: t("orders.awaitingPayment") },
+    { key: "PROCESSING,PENDING_ASSIGNMENT", label: t("orders.processing") },
+    { key: "SHIPPED", label: t("orders.shipping") },
+    { key: "DELIVERED", label: t("orders.delivered") },
+    { key: "CANCELLED", label: t("orders.canceled") },
+  ];
 
   useEffect(() => {
     const fetchOrders = async () => {
       setLoading(true);
       try {
-        const status = getStatusFromOrderType(orderType);
         const response = await getOrderByOrderType(orderType || null, { page: currentPage, size: 10 });
         const { data: ordersData = [], meta = {} } = response || {};
 
@@ -52,7 +50,6 @@ const Ordered = () => {
                       const detail = await getProductByVariantId(item.variantId);
                       const product = await getProductById(detail?.data?.productId);
 
-                      console.log("Fetched product detail:", product);
                       return {
                         ...item,
                         productName: product?.data?.name,
@@ -78,7 +75,6 @@ const Ordered = () => {
         );
 
         setOrders(updatedOrders);
-        console.log("Fetched orders:", updatedOrders);
       } catch (error) {
         console.error("Error fetching orders:", error);
         setOrders([]);
@@ -90,7 +86,7 @@ const Ordered = () => {
     if (orderType !== undefined) { 
       fetchOrders();
     }
-  }, [orderType, currentPage]);
+  }, [orderType, currentPage, reloadKey]);
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
@@ -125,57 +121,43 @@ const Ordered = () => {
     <div className="ordered" data-aos="fade-left">
       <div className="ordered__container">
         <h1 className="ordered__container-title">{t("orders.title")}</h1>
-        <div className="ordered__container-menu">
-          <p
-            onClick={() => {
-              setOrderType("");
-              setCurrentPage(0);
-            }}
-            className={`${orderType === "" ? "bg-[#7d2111]" : "bg-[#ff6347]"}`}
-          >
-            {t("common:status.all")}
-          </p>
-          <p
-            onClick={() => {
-              setOrderType("PENDING");
-              setCurrentPage(0);
-            }}
-            className={`${
-              orderType === "PENDING" ? "bg-[#7d2111]" : "bg-[#ff6347]"
-            }`}
-          >
-            {t("orders.shipping")}
-          </p>
-          <p
-            onClick={() => {
-              setOrderType("SHIPPED");
-              setCurrentPage(0);
-            }}
-            className={`${
-              orderType === "SHIPPED" ? "bg-[#7d2111]" : "bg-[#ff6347]"
-            }`}
-          >
-            {t("orders.delivered")}
-          </p>
-          <p
-            onClick={() => {
-              setOrderType("CANCELED");
-              setCurrentPage(0);
-            }}
-            className={`${
-              orderType === "CANCELED" ? "bg-[#7d2111]" : "bg-[#ff6347]"
-            }`}
-          >
-            {t("orders.canceled")}
-          </p>
+        <div className="ordered__container-menu" role="tablist">
+          {TABS.map((tab) => (
+            <p
+              key={tab.key || "all"}
+              role="tab"
+              aria-selected={orderType === tab.key}
+              onClick={() => {
+                setOrderType(tab.key);
+                setCurrentPage(0);
+              }}
+              className={`${orderType === tab.key ? "bg-[#7d2111]" : "bg-[#ff6347]"}`}
+            >
+              {tab.label}
+            </p>
+          ))}
         </div>
         {loading ? (
-          <p className="ordered__container-loading">{t("orders.loading")}</p>
+          <div className="w-full flex flex-col gap-5 mt-5" aria-busy="true">
+            {[0, 1].map((i) => (
+              <div key={i} className="shadow-lg rounded-lg p-4 animate-pulse">
+                <div className="h-4 bg-gray-200 rounded w-1/4 mb-4" />
+                <div className="flex gap-4">
+                  <div className="w-[100px] h-[100px] bg-gray-200 rounded-lg" />
+                  <div className="flex-1 space-y-3">
+                    <div className="h-4 bg-gray-200 rounded w-2/3" />
+                    <div className="h-4 bg-gray-200 rounded w-1/3" />
+                  </div>
+                </div>
+              </div>
+            ))}
+            <span className="sr-only">{t("orders.loading")}</span>
+          </div>
         ) : orders.length > 0 ? (
           <>
             <div className="w-full h-auto flex flex-col gap-5 mt-5">
               {orders.map((order) => (
-                <OrderedItem item={order} key={order.id} /> 
+                <OrderedItem item={order} key={order.id} onChanged={() => setReloadKey((k) => k + 1)} />
               ))}
             </div>
             {renderPagination()}
