@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { getErrorMessage } from "@/utils/post/postHelpers";
 import { useTranslation } from "react-i18next";
 import LayoutAdmin from "./LayoutAdmin";
 import HeaderAdmin from "@/components/admin/HeaderAdmin";
@@ -120,6 +121,9 @@ const CategoryAdminPage = () => {
     setShowDeleteModal(true);
   };
 
+  // Hiện lý do thật từ backend (sai định dạng ảnh, quá dung lượng...) thay vì thông báo chung
+  const uploadErrorMessage = (err) => getErrorMessage(err, t("toast.uploadError"));
+
   const handleFormSubmit = async (formData, imageFile) => {
     try {
       const data = new FormData();
@@ -135,11 +139,10 @@ const CategoryAdminPage = () => {
               await toast.promise(uploadImageCategory(cateId, imageFile), {
                 loading: t("toast.uploading"),
                 success: t("toast.uploadSuccess"),
-                error: t("toast.uploadError"),
+                error: (err) => uploadErrorMessage(err),
               });
             } catch (err) {
               console.error("Upload error:", err);
-              toast.error(t("toast.uploadError"));
             }
           } else {
             toast.success(t("toast.createSuccess"));
@@ -156,7 +159,7 @@ const CategoryAdminPage = () => {
               toast.success(t("toast.updateWithImageSuccess"));
             } catch (err) {
               console.error("Upload error:", err);
-              toast.error(t("toast.uploadError"));
+              toast.error(uploadErrorMessage(err));
             }
           } else {
             toast.success(t("toast.updateSuccess"));

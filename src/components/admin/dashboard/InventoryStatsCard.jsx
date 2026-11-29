@@ -59,7 +59,10 @@ const InventoryStatsCard = ({ inventoryStats }) => {
               {lowStockVariants.map((variant, index) => (
                 <tr key={index} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{variant.sku}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{variant.productName}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {variant.productName}
+                    {variant.variantLabel && <div className="text-xs text-gray-500">{variant.variantLabel}</div>}
+                  </td>
                   <td className={`px-6 py-4 whitespace-nowrap text-sm font-medium text-right ${variant.stockQuantity <= 0 ? 'text-red-600' : 'text-gray-900'}`}>
                     {variant.stockQuantity}
                   </td>

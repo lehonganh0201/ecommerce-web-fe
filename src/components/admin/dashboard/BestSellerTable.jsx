@@ -53,7 +53,10 @@ const BestSellerTable = ({ bestSellingVariants }) => {
               return (
                 <tr key={index} className="hover:bg-gray-50">
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{variant.variantSku}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{variant.productName}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {variant.productName}
+                    {variant.variantLabel && <div className="text-xs text-gray-500">{variant.variantLabel}</div>}
+                  </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{variant.totalQuantity.toLocaleString()}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{formatCurrency(variantRev)}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-right">{variant.percentage.toFixed(1)}%</td>

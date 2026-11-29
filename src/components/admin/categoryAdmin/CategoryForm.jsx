@@ -46,6 +46,7 @@ const CategoryForm = ({
 				<div>
 					<input
 						type="file"
+						accept="image/jpeg,image/png,image/webp,image/gif"
 						onChange={handleFileChange}
 						className="flex-1"
 					/>

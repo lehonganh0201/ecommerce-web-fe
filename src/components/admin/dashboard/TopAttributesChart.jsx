@@ -4,6 +4,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } fro
 import { Settings, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "@/i18n/format";
+import { optionLabel } from "@/utils/product/optionLabel";
 
 const TopAttributesChart = ({ topAttributes }) => {
   const { t } = useTranslation("dashboard");
@@ -11,7 +12,7 @@ const TopAttributesChart = ({ topAttributes }) => {
 
   // Data cho BarChart (sử dụng variantCount cho bar height, % trong tooltip)
   const chartData = attributes.map((attr, index) => ({
-    attributeName: attr.attributeName || "Unknown",
+    attributeName: attr.attributeName ? optionLabel(attr.attributeName) : "Unknown",
     attributeValue: attr.attributeValue || "N/A",
     variantCount: attr.variantCount || 0,
     percentage: attr.percentage || 0,
