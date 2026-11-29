@@ -9,7 +9,7 @@ import "./RightSession.scss";
 import { formatCurrency } from "@/i18n/format";
 import { useTranslation } from "react-i18next";
 import { addToCart } from "@/apis/cart";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -110,7 +110,7 @@ const RightSession = ({ product, onPreviewImage }) => {
       updatedLikeProducts = likeProducts.filter(
         (item) => item.id !== product.id
       );
-      toast.info(t("detail.removedFromWishlist"));
+      toast(t("detail.removedFromWishlist"), { icon: "ℹ️" });
     } else {
       updatedLikeProducts = [...likeProducts, product];
       toast.success(t("detail.addedToWishlist"));

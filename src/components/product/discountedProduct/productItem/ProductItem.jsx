@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import "./ProductItem.scss";
 import axios from "axios";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { addToCart } from "@/apis/cart";
 import { getVariantsByProductId } from "@/apis/variant";
 import { useDispatch, useSelector } from "react-redux";
@@ -54,7 +54,7 @@ const ProductItem = ({ product, onLikeChange }) => {
     localStorage.setItem(LIKE_KEY, JSON.stringify(updated));
     setLikeProducts(updated);
     window.dispatchEvent(new Event("likeProductsChanged"));
-    if (liked) toast.info(t("detail.removedFromWishlist"));
+    if (liked) toast(t("detail.removedFromWishlist"), { icon: "ℹ️" });
     else toast.success(t("detail.addedToWishlist"));
     onLikeChange?.(product, !liked);
   };
@@ -64,7 +64,7 @@ const ProductItem = ({ product, onLikeChange }) => {
     if (outOfStock || adding) return;
 
     if (hasOptions) {
-      toast.info(t("item.selectVariantFirst"));
+      toast(t("item.selectVariantFirst"), { icon: "ℹ️" });
       navigate(`/product/${product.id}`);
       return;
     }

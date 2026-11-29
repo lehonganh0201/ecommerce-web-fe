@@ -4,14 +4,14 @@ import { t } from "@/i18n/format";
 
 export const getReviewsByProductId = async (data) => {
   try {
-    const { productId, page, size, sort, direction, minRating, maxRating } =
+    const { productId, page, size, sort, direction, minRating, maxRating, hasImage } =
       data;
     const response = await request(axiosPublic, {
       url: `/reviews/product/${productId}?page=${page ?? "0"}&size=${
         size ?? "20"
       }${sort ? `&sort=${sort}` : ""}&direction=${direction ?? "desc"}${
         minRating ? `&minRating=${minRating}` : ""
-      }${maxRating ? `&maxRating=${maxRating}` : ""}`,
+      }${maxRating ? `&maxRating=${maxRating}` : ""}${hasImage ? "&hasImage=true" : ""}`,
 
       method: "GET",
     });
@@ -51,6 +51,11 @@ export const createReview = async (formData) => {
     return response.data;
   } catch (error) {
     console.error("Lỗi tạo đánh giá:", error);
-    throw new Error(t("shopApi:review.createFailed"));
+    // Giữ lý do từ backend (chưa nhận hàng, đã đánh giá...) để báo cho khách.
+    const reason = typeof error?.errors === "string" ? error.errors : error?.response?.data?.errors;
+    const message = typeof reason === "string" && reason ? reason : t("shopApi:review.createFailed");
+    const wrapped = new Error(message);
+    wrapped.status = error?.status ?? error?.response?.status;
+    throw wrapped;
   }
 };

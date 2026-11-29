@@ -1,79 +1,24 @@
-/* eslint-disable */
 import React, { useEffect, useState } from "react";
-import { FaStar, FaRegStar, FaRegStarHalfStroke } from "react-icons/fa6";
 
 import "./InformationDetail.scss";
-import axios from "axios";
-import { getAvgRatingByProductId, getReviewsByProductId } from "@/apis/review";
 import { getVariantsByProductId } from "@/apis/variant";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { formatCurrency } from "@/i18n/format";
 import { optionLabel } from "@/utils/product/optionLabel";
-
-// const [ratingAvgRes, reviewsRes] = await Promise.all([
-//   // getAvgRatingByProductId(product.id),
-//   getReviewsByProductId(reviewParams),
-// ]);
+import ProductReviews from "../reviews/ProductReviews";
 
 const InformationDetail = ({
   product,
   setIsShowAddComment,
-  isShowAddComment,
+  reviewVersion = 0,
 }) => {
   const { t } = useTranslation("product");
   const [typeMenu, setTypeMenu] = useState("info");
-  const [rate, setRate] = useState(0);
-  const [comments, setComments] = useState({
-    averageRating: 0,
-    reviews: [],
-    totalReviews: 0, // Đảm bảo có field này nếu API trả về
-  });
   const [variants, setVariants] = useState([]);
 
   const navigate = useNavigate();
-  useEffect(() => {
-    const fetchRateAndComments = async () => {
-      try {
-        const reviewParams = {
-          productId: BigInt(product.id),
-          page: 0,
-          size: 20,
-          sort: "createdAt",
-          direction: "desc",
-        };
-
-        const res = await getReviewsByProductId(reviewParams);
-        // setRate(ratingAvgRes.data.averageRating || 0);
-        console.log("API response:", res); // Kiểm tra dữ liệu API
-        setComments({
-          averageRating: res.data?.averageRating || 0,
-          reviews: res.data?.reviews || [],
-          totalReviews: res.data?.totalReviews || 0,
-        });
-        setRate(res.data?.averageRating || 0);
-
-        console.log("Fetched comments:", comments);
-      } catch (error) {
-        if (axios.isAxiosError(error) && error.response) {
-          switch (error.response.status) {
-            case 500:
-              toast.error(t("error.system"));
-              break;
-            case 404:
-              toast.error(t("error.notFound"));
-              break;
-            default:
-              toast.error(t("error.connection"));
-          }
-        }
-      }
-    };
-
-    fetchRateAndComments();
-  }, [product, isShowAddComment]);
-
   // LẤY LIST VARIANTS
   useEffect(() => {
     const fetchVariants = async () => {
@@ -92,11 +37,6 @@ const InformationDetail = ({
   // console.log(variants);
   // console.log("review", comments.reviews);
 
-  useEffect(() => {
-    if (comments && comments.averageRating != null) {
-      setRate(comments.averageRating);
-    }
-  }, [comments]);
   const handleClickAddComment = () => {
     const accessToken = localStorage.getItem("accessToken");
     if (!accessToken) {
@@ -170,108 +110,14 @@ const InformationDetail = ({
         </div>
       )}
 
-      {typeMenu === "comment" &&
-        (comments.reviews.length === 0 ? (
-          <div data-aos="fade-up" className="comment__no">
-            {t("detail.noReviews")}
-            {shouldShowAddCommentButton && (
-              <div className="comment__have__write">
-                <button onClick={handleClickAddComment}>{t("detail.writeReview")}</button>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div data-aos="fade-up" className="comment__have">
-            {/* <h1>{product.name}</h1>
-            <h1>{product.id}</h1> */}
-            <div className="comment__have__rate">
-              {/* <div className="comment__have__rate__star">
-                <span className="comment__have__rate-number">{rate}</span>
-                <span>
-                  {Array.from({ length: Math.floor(rate) }, (_, i) => (
-                    <FaStar key={i} />
-                  ))}
-                  {rate % 1 !== 0 && <FaRegStarHalfStroke />}
-                  {Array.from({ length: 5 - Math.ceil(rate) }, (_, i) => (
-                    <FaRegStar key={i} />
-                  ))}
-                </span>
-              </div> */}
-              <div className="comment__have__rate__star">
-                <span className="comment__have__rate-number">{rate}</span>
-                <span>
-                  {/* Sao đầy */}
-                  {Array.from({ length: Math.floor(rate) }, (_, i) => (
-                    <FaStar key={`full-${i}`} />
-                  ))}
-                  {/* Sao nửa nếu có */}
-                  {rate % 1 !== 0 && <FaRegStarHalfStroke key="half" />}
-                  {/* Sao rỗng */}
-                  {Array.from({ length: 5 - Math.ceil(rate) }, (_, i) => (
-                    <FaRegStar key={`empty-${i}`} />
-                  ))}
-                </span>
-              </div>
-              <div className="comment__have__rate-count">
-                <span>{comments.totalReviews || comments.reviews.length}</span>{" "}
-                {t("detail.reviewCount", { count: comments.totalReviews || comments.reviews.length })}
-              </div>
-            </div>
-            <div className="comment__have__list">
-              {comments.reviews.map((comment, index) => (
-                <div className="comment__have__item" key={index}>
-                  <img
-                    src={comment.avatar || "/person.png"}
-                    alt={comment.name || ""}
-                  />
-                  <div className="comment__have__item-content">
-                    <p className="name">{comment.fullName}</p>
-                    <div className="rating">
-                      {Array.from({ length: comment.rating }, (_, i) => (
-                        <FaStar key={i} />
-                      ))}
-                      {Array.from({ length: 5 - comment.rating }, (_, i) => (
-                        <FaRegStar key={i} />
-                      ))}
-                    </div>
-                    <p className="content">{comment.comment}</p>
-                    {/* Phần hiển thị ảnh đánh giá nếu có */}
-                    {comment.image && (
-                      <div className="comment__review-image">
-                        <img
-                          src={comment.image}
-                          alt={t("detail.reviewImageAlt")}
-                          className="review-image"
-                        />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-            {shouldShowAddCommentButton && (
-              <div className="comment__have__write">
-                <button onClick={handleClickAddComment}>{t("detail.writeReview")}</button>
-              </div>
-            )}
-          </div>
-        ))}
-      {/* {typeMenu === "comment" && (
-        <>
-          {comments.length > 0 ? (
-            comments.map((review) => (
-              <div key={review.id}>
-                <p>{review.comment}</p>
-                <p>Rating: {review.rating}</p>
-                <p>By: {review.fullName}</p>
-              </div>
-            ))
-          ) : (
-            <p>Chưa có đánh giá nào</p>
-          )}
-        </>
-      )} */}
-
+      {typeMenu === "comment" && (
+        <ProductReviews
+          productId={product?.id}
+          canReview={shouldShowAddCommentButton}
+          onWriteReview={handleClickAddComment}
+          refreshKey={reviewVersion}
+        />
+      )}
       {typeMenu === "exchangePolicy" && (
         <div data-aos="fade-up" className="exchangePolicy">
           <div className="policy-item">

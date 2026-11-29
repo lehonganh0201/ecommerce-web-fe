@@ -1,0 +1,165 @@
+// Đánh giá sản phẩm kiểu Shopee
+.product-reviews {
+  width: 100%;
+  margin-top: 20px;
+
+  &__summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 24px;
+    background: #fffbf8;
+    border: 1px solid #f9ede5;
+    border-radius: 8px;
+  }
+
+  &__score {
+    min-width: 140px;
+    text-align: center;
+    color: #ee4d2d;
+
+    &-number {
+      font-size: 30px;
+      font-weight: 600;
+    }
+
+    &-max {
+      font-size: 16px;
+      margin-left: 4px;
+    }
+
+    &-count {
+      color: #757575;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+  }
+
+  &__stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #ee4d2d;
+    font-size: 15px;
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+
+    button {
+      min-width: 96px;
+      padding: 6px 12px;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 2px;
+      background: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+
+      &.active {
+        border-color: #ee4d2d;
+        color: #ee4d2d;
+      }
+    }
+  }
+
+  &__write {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #f5f8ff;
+    border-radius: 6px;
+    font-size: 14px;
+
+    button {
+      padding: 8px 18px;
+      border: none;
+      border-radius: 4px;
+      background: #ff6347;
+      color: #ffffff;
+      cursor: pointer;
+    }
+  }
+
+  &__empty {
+    padding: 40px 0;
+    text-align: center;
+    color: #757575;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    display: flex;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+  }
+
+  &__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &__meta {
+    color: #757575;
+    font-size: 12px;
+    margin: 4px 0 8px;
+  }
+
+  &__comment {
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-line;
+    word-break: break-word;
+  }
+
+  &__image img {
+    width: 96px;
+    height: 96px;
+    margin-top: 8px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  &__more {
+    text-align: center;
+    margin-top: 16px;
+
+    button {
+      padding: 8px 24px;
+      border: 1px solid #ff6347;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #ff6347;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+    }
+  }
+}

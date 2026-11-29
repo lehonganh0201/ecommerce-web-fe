@@ -11,74 +11,63 @@ import { getReviewsByProductId } from "@/apis/review";
 
 const Comment = () => {
   const { t } = useTranslation("product");
-  const [reviews, setReviews] = useState([]);
   const [products, setProducts] = useState([]);
 
-  // Fetch comments by product ID
-  const fetchComments = async (productId) => {
-    try {
-      const data = { productId };
-      const response = await getReviewsByProductId(data);
-      return response.data.content;
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  // Fetch all products and reviews
+  // Trang chủ: lấy các sản phẩm bán chạy, mỗi sản phẩm vài đánh giá tốt (4–5 sao) mới nhất.
   useEffect(() => {
+    let cancelled = false;
     const fetchReviews = async () => {
       try {
-        const data = {
-          sortedBy: "basePrice",
-          sortDirection: "asc",
+        const response = await getAllProducts({
+          sortedBy: "totalSold",
+          sortDirection: "desc",
           page: 0,
           size: 10,
           status: "true",
-        };
+        });
+        // getAllProducts trả về phần thân API: { data: [...sản phẩm], meta }
+        const productList = Array.isArray(response?.data) ? response.data : [];
 
-        const response = await getAllProducts(data);
-        const productList = response.data.data || [];
-
-        // Get reviews for each product
         const listReview = await Promise.all(
           productList.map(async (product) => {
-            const commentsRaw = await fetchComments(product.id);
-            const comments = commentsRaw.map((comment) => ({
-              name: comment.fullName,
-              comment: comment.comment,
-              rating: Math.min(5, comment.rating),
-              avatar:
-                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm4Cp0JO-s03hFKGZ2WgyO4luH1JSSzcB0ZA&s",
-            }));
-
-            return {
-              product: {
-                name: product?.name,
-                image: product?.images?.length > 0 ? product?.images : ["", ""],
-                canReview: product?.canReview || false,
-              },
-              comments,
-            };
+            try {
+              const res = await getReviewsByProductId({ productId: product.id, page: 0, size: 5, minRating: 4 });
+              const comments = (res?.data?.reviews || []).map((review) => ({
+                name: review.fullName,
+                comment: review.comment,
+                rating: Math.min(5, Math.max(0, review.rating || 0)),
+                avatar: "/person.png",
+              }));
+              return {
+                product: {
+                  name: product.name,
+                  images: (product.images || []).map((image) => image.image).filter(Boolean),
+                },
+                comments,
+              };
+            } catch {
+              return { product: { name: product.name, images: [] }, comments: [] };
+            }
           })
         );
 
-        // Filter out products with reviews and sort by the number of reviews
-        const filteredReviews = listReview.filter(
-          (review) => review.comments.length > 0
-        );
-        filteredReviews.sort(
-          (a, b) => b.comments.length - a.comments.length
-        );
-
-        setProducts(filteredReviews.slice(0, 5));
+        const withReviews = listReview
+          .filter((item) => item.comments.length > 0)
+          .sort((a, b) => b.comments.length - a.comments.length);
+        if (!cancelled) setProducts(withReviews.slice(0, 5));
       } catch (error) {
         console.log(error);
       }
     };
 
     fetchReviews();
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
+  // Chưa có đánh giá nào thì ẩn hẳn khối, không để một khung trống trên trang chủ.
+  if (products.length === 0) return null;
 
   return (
     <div className="comment">
@@ -93,14 +82,16 @@ const Comment = () => {
         {products.map((review, index) => (
           <SwiperSlide className="swiper-reviews__item" key={index}>
             <div className="swiper-reviews__item-image">
-              <img
-                src={review.product.image[0].imageUrl}
-                alt={review.product.name}
-                className="swiper-reviews__item-img"
-              />
-              {review.product.image[1] && (
+              {review.product.images[0] && (
                 <img
-                  src={review.product.image[1]}
+                  src={review.product.images[0]}
+                  alt={review.product.name}
+                  className="swiper-reviews__item-img"
+                />
+              )}
+              {review.product.images[1] && (
+                <img
+                  src={review.product.images[1]}
                   alt={review.product.name}
                   className="swiper-reviews__item-img image2"
                 />

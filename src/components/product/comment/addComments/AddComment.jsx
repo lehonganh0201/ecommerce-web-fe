@@ -4,7 +4,7 @@ import { IoMdClose } from "react-icons/io";
 import { IoSend } from "react-icons/io5";
 import { FaStar } from "react-icons/fa6";
 import { createReview } from "@/apis/review";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 
 const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
@@ -38,12 +38,17 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
   }, [previewUrl]);
 
   const handleAddComment = async () => {
+    if (isSubmitting) return; // icon SVG không có disabled thật, chặn gửi hai lần ở đây
     if (rating < 1 || rating > 5) {
       toast.error(t("review.ratingRequired"));
       return;
     }
     if (comment.trim() === "") {
       toast.error(t("review.contentRequired"));
+      return;
+    }
+    if (comment.trim().length > 2000) {
+      toast.error(t("review.contentTooLong"));
       return;
     }
 
@@ -74,7 +79,8 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
       
     } catch (error) {
       console.error("Lỗi khi gửi đánh giá:", error);
-      toast.error(t("review.submitError"));
+      // VD: "Bạn chỉ có thể đánh giá sau khi nhận hàng", "Bạn đã đánh giá sản phẩm này"
+      toast.error(error?.message || t("review.submitError"));
     } finally {
       setIsSubmitting(false);
     }
@@ -146,6 +152,8 @@ const AddComment = ({ setIsShowAddComment, productId, onReviewSubmitted }) => {
             placeholder={t("review.contentPlaceholder")}
             type="text"
             onChange={(e) => setComment(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && handleAddComment()}
+            maxLength={2000}
             value={comment}
             className="w-full h-[50px] px-[10px] border border-gray-200 rounded-[5px] shadow-lg outline-none focus:outline-blue-200 focus:ring-1"
           />

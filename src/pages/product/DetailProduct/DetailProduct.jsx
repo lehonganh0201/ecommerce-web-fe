@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import InformationDetail from "@/components/product/detailProduct/informationDetail/InformationDetail";
 import Layout from "@/components/commons/layout/Layout";
 import TitleRouter from "@/components/product/titleRouter/TitleRouter";
@@ -20,6 +20,19 @@ const DetailProduct = () => {
   const [isShowAddComment, setIsShowAddComment] = useState(false);
   // Ảnh của phân loại đang chọn (nhóm 1), hiển thị đè lên ảnh chính.
   const [previewImage, setPreviewImage] = useState(null);
+  // Tăng sau mỗi lần gửi đánh giá để danh sách đánh giá tải lại.
+  const [reviewVersion, setReviewVersion] = useState(0);
+
+  // Gửi đánh giá xong: lấy lại sản phẩm (canReview về false, điểm trung bình mới) mà không hiện màn hình chờ.
+  const handleReviewSubmitted = async () => {
+    setReviewVersion((version) => version + 1);
+    try {
+      const response = await getProductById(productId);
+      setProduct(response.data);
+    } catch {
+      // Giữ dữ liệu cũ nếu tải lại thất bại.
+    }
+  };
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -69,7 +82,7 @@ const DetailProduct = () => {
             <InformationDetail
               product={product}
               setIsShowAddComment={setIsShowAddComment}
-              isShowAddComment={isShowAddComment}
+              reviewVersion={reviewVersion}
             />
           </Layout>
           {isShowAddComment && (
@@ -82,6 +95,7 @@ const DetailProduct = () => {
                 <AddComment
                   setIsShowAddComment={setIsShowAddComment}
                   productId={productId}
+                  onReviewSubmitted={handleReviewSubmitted}
                 />
               </div>
             </div>
