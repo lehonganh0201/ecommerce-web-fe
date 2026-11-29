@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
+import toast from "react-hot-toast";
+import { sendContactMessage } from "@/apis/contact";
 import Layout from "../../components/commons/layout/Layout";
 import { FaChevronRight } from "react-icons/fa6";
 import { IoMdMail } from "react-icons/io";
@@ -10,6 +12,30 @@ import {motion} from 'framer-motion'
 const ContactPage = () => {
 	const { t } = useTranslation("pages");
 	const navigate = useNavigate();
+	const emptyForm = { fullName: "", email: "", phoneNumber: "", content: "" };
+	const [form, setForm] = useState(emptyForm);
+	const [sending, setSending] = useState(false);
+
+	const update = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
+
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		if (sending) return;
+		if (!/^(\+84|0)\d{9,10}$/.test(form.phoneNumber.trim())) {
+			toast.error(t("contact.form.invalidPhone"));
+			return;
+		}
+		setSending(true);
+		try {
+			await sendContactMessage(form);
+			toast.success(t("contact.form.sent"));
+			setForm(emptyForm);
+		} catch (error) {
+			toast.error(error.message);
+		} finally {
+			setSending(false);
+		}
+	};
 	return (
 		<Layout>
 			<motion.div
@@ -102,34 +128,49 @@ const ContactPage = () => {
 								></iframe>
 							</div>
 
-							<form className="space-y-4">
+							<form className="space-y-4" onSubmit={handleSubmit}>
 								<input
 									type="text"
 									required
+									maxLength={100}
+									value={form.fullName}
+									onChange={update("fullName")}
+									aria-label={t("contact.form.fullName")}
 									placeholder={t("contact.form.fullName")}
 									className="w-full bg-gray-50 border border-gray-300 px-4 py-3 rounded-md focus:ring-0 focus:outline-none placeholder-gray-400"
 								/>
 								<input
 									type="email"
 									required
-									pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+									maxLength={100}
+									value={form.email}
+									onChange={update("email")}
+									aria-label="Email"
 									placeholder="Email"
 									className="w-full bg-gray-50 border border-gray-300 px-4 py-3 rounded-md focus:ring-0 focus:outline-none placeholder-gray-400"
 								/>
 								<input
 									type="tel"
 									required
+									value={form.phoneNumber}
+									onChange={update("phoneNumber")}
+									aria-label={t("contact.form.phone")}
 									placeholder={t("contact.form.phone")}
 									className="w-full bg-gray-50 border border-gray-300 px-4 py-3 rounded-md focus:ring-0 focus:outline-none placeholder-gray-400"
 								/>
 								<textarea
 									rows={6}
+									required
+									maxLength={2000}
+									value={form.content}
+									onChange={update("content")}
+									aria-label={t("contact.form.content")}
 									placeholder={t("contact.form.content")}
 									className="w-full bg-gray-50 border border-gray-300 px-4 py-3 rounded-md focus:ring-0 focus:outline-none placeholder-gray-400"
 								></textarea>
 								<div>
-									<button type="submit" className="px-6 py-3 cursor-pointer text-white bg-[#FF6347] rounded-md hover:bg-white hover:text-[#FF6347] hover:border-[#ff6347] border border-transparent hover:border duration-200">
-										{t("contact.form.submit")}
+									<button type="submit" disabled={sending} className="disabled:opacity-60 disabled:cursor-not-allowed px-6 py-3 cursor-pointer text-white bg-[#FF6347] rounded-md hover:bg-white hover:text-[#FF6347] hover:border-[#ff6347] border border-transparent hover:border duration-200">
+										{sending ? t("contact.form.sending") : t("contact.form.submit")}
 									</button>
 								</div>
 							</form>
