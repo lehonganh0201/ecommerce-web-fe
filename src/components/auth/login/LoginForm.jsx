@@ -1,13 +1,13 @@
 /* eslint-disable */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import axios from "axios";
 import { toast } from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { getApiErrorMessage } from "@/utils/apiError";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { FaRegEye, FaEyeSlash } from "react-icons/fa";
-import { FcGoogle } from "react-icons/fc";
 import { loginValidationSchema } from "@/utils/validation/authValidation";
 import ForgotPassword from "../forgotPassword/ForgotPassword";
 
@@ -19,6 +19,16 @@ const LoginForm = ({ setIsLogin }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [isFogotPassword, setIsForgotPassword] = useState(false);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  // Chỉ nhận đường dẫn nội bộ ("/..."), tránh open redirect sang trang khác
+  const redirectParam = searchParams.get("redirect");
+  const redirectTo = redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//") ? redirectParam : null;
+
+  useEffect(() => {
+    if (searchParams.get("expired") === "1") {
+      toast.error(t("error.sessionExpired"), { id: "session-expired" });
+    }
+  }, [searchParams, t]);
 
   const initiateValues = {
     usernameOrEmail: "",
@@ -35,39 +45,35 @@ const LoginForm = ({ setIsLogin }) => {
       // const user = await getMe();
       // localStorage.setItem("fullName", user.data.fullName);
 
-      console.log(response)
-      if (response?.data.role === "ROLE_ADMIN") {
+      if (redirectTo) {
+        navigate(redirectTo);
+      } else if (response?.data.role === "ROLE_ADMIN") {
         navigate("/admin/");
       } else {
         navigate("/");
       }
       toast.success(t("login.success"));
     } catch (error) {
-      console.error("Full login error:", JSON.stringify(error, null, 2));
-      console.error("Is Axios error:", axios.isAxiosError(error));
-      console.error("Error response:", error.response);
-      console.error("Error response data:", error.response?.data);
-      console.error("Error message:", error.message);
+      console.error("Login error:", error?.response?.status, error?.message);
 
       if (axios.isAxiosError(error) && error.response) {
         const { status, data } = error.response;
         switch (status) {
           case 400:
-            toast.error(
-              data.message || t("error.invalidData")
-            );
+            toast.error(getApiErrorMessage(error, t("error.invalidData")));
             break;
           case 401:
-            toast.error(t("error.wrongCredentials"));
+            // Backend phân biệt: sai tài khoản/mật khẩu hay tài khoản chưa kích hoạt / bị khoá
+            toast.error(getApiErrorMessage(error, t("error.wrongCredentials")));
             break;
           case 403:
-            toast.error(t("error.accountLocked"));
+            toast.error(getApiErrorMessage(error, t("error.accountLocked")));
             break;
           case 404:
             toast.error(t("error.accountNotExist"));
             break;
           case 429:
-            toast.error(t("error.tooManyAttempts"));
+            toast.error(getApiErrorMessage(error, t("error.tooManyAttempts")));
             break;
           case 500:
             toast.error(t("error.systemRetry"));
@@ -108,14 +114,6 @@ const LoginForm = ({ setIsLogin }) => {
     }
   };
 
-  const handleLoginWithGoogle = async () => {
-    try {
-      const response = await loginWithGoogle();
-      window.open(response.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
   return (
     <div data-aos="fade-right" className={`login `}>
       <h1>{t("login.title")}</h1>
@@ -179,16 +177,16 @@ const LoginForm = ({ setIsLogin }) => {
               >
                 {t("login.forgotPassword")}
               </p>
+              {/* Tài khoản đã đăng ký nhưng chưa nhập OTP: vào trang kích hoạt, có thể gửi lại mã */}
+              <p
+                className="p_forgotPassword"
+                onClick={() => navigate("/verifyOTP")}
+              >
+                {t("login.activateAccount")}
+              </p>
               {isFogotPassword && (
                 <ForgotPassword setIsForgotPassword={setIsForgotPassword} />
               )}
-              <p>{t("login.or")}</p>
-              <div className="login-gg">
-                <button>
-                  <FcGoogle />
-                  <p>{t("login.withGoogle")}</p>
-                </button>
-              </div>
             </Form>
           )}
         </Formik>

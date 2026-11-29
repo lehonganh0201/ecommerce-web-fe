@@ -2,6 +2,12 @@
 import * as Yup from "yup";
 import { t } from "@/i18n/format";
 
+/**
+ * Giống hệt RegexConstant.PASSWORD_PATTERN ở backend: ít nhất 6 ký tự, có chữ thường, chữ hoa, chữ số
+ * và một ký tự đặc biệt trong @$!%*?& (chỉ dùng các ký tự đó).
+ */
+export const PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
+
 export const registerValidationSchema = Yup.object().shape({
   firstName: Yup.string().required(() => t("auth:validation.firstNameRequired")),
   lastName: Yup.string().required(() => t("auth:validation.lastNameRequired")),
@@ -29,7 +35,7 @@ export const registerValidationSchema = Yup.object().shape({
     .required(() => t("auth:validation.passwordRequired"))
     .min(6, () => t("auth:validation.passwordMin"))
     .matches(
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{6,}$/,
+      PASSWORD_PATTERN,
       () => t("auth:validation.passwordPattern")
     ),
   confirmPassword: Yup.string()
@@ -45,16 +51,12 @@ export const loginValidationSchema = Yup.object().shape({
       () => t("auth:validation.usernameOrEmailInvalid"),
       (value) => {
         if (!value) return false;
-        const usernameRegex = /^[a-zA-Z0-9._-]{5,20}$/;
+        // Cùng giới hạn với đăng ký ở backend (3-50 ký tự)
+        const usernameRegex = /^[a-zA-Z0-9._-]{3,50}$/;
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return usernameRegex.test(value) || emailRegex.test(value);
       }
     ),
-  password: Yup.string()
-    .required(() => t("auth:validation.passwordRequired"))
-    .min(6, () => t("auth:validation.passwordMin"))
-    .matches(
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{6,}$/,
-      () => t("auth:validation.passwordPattern")
-    ),
+  // Đăng nhập chỉ cần nhập mật khẩu; quy tắc độ mạnh chỉ áp dụng khi tạo / đổi mật khẩu
+  password: Yup.string().required(() => t("auth:validation.passwordRequired")),
 });

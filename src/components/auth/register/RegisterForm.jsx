@@ -1,13 +1,11 @@
 /* eslint-disable */
 import React, { useState } from "react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import { toast } from "react-toastify";
-import axios from "axios";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 
 import { FaRegEye, FaEyeSlash } from "react-icons/fa";
 import { registerValidationSchema } from "@/utils/validation/authValidation";
-import { FcGoogle } from "react-icons/fc";
 
 import "./RegisterForm.scss";
 import { register } from "@/apis/auth";
@@ -49,19 +47,8 @@ const RegisterForm = ({ setIsLogin }) => {
       navigate("/verifyOTP", { state: { email: data.email } });
       setIsLogin(true);
     } catch (error) {
-      if (axios.isAxiosError(error) && error.response) {
-        switch (error.response.status) {
-          case 500:
-            toast.error(t("error.system"));
-            break;
-          case 400:
-            toast.error(t("error.accountExists"));
-            break;
-          default:
-            toast.error(t("error.checkConnection"));
-        }
-      }
-      console.log(error);
+      // register() ném Error mang câu lỗi backend (trùng email/tên đăng nhập, dữ liệu sai...)
+      toast.error(error.message || t("error.checkConnection"));
     }
   };
 
@@ -245,13 +232,6 @@ const RegisterForm = ({ setIsLogin }) => {
                 {t("register.haveAccount")}{" "}
                 <span onClick={() => setIsLogin(true)}>{t("login.title")}</span>
               </p>
-              <p>{t("login.or")}</p>
-              <div className="login-gg">
-                <button>
-                  <FcGoogle />
-                  <p>{t("login.withGoogle")}</p>
-                </button>
-              </div>
             </Form>
           )}
         </Formik>

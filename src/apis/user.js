@@ -2,6 +2,7 @@ import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate, axiosPublic } from "@/utils/axios/axiosInstance";
 import axios from "axios";
 import { t } from "@/i18n/format";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 export const getMe = async () => {
   try {
@@ -259,5 +260,22 @@ export const changeUserPassword = async (id, requestBody) => {
   } catch (error) {
     console.error("Lỗi khi đổi mật khẩu:", error);
     throw new Error(t("api:user.changePasswordFailed"));
+  }
+};
+/**
+ * Người dùng tự đổi mật khẩu (cần mật khẩu hiện tại). Backend thu hồi mọi phiên đăng nhập sau khi đổi,
+ * nên phía gọi phải đăng xuất và đưa người dùng về trang đăng nhập.
+ */
+export const changeMyPassword = async ({ oldPassword, newPassword }) => {
+  try {
+    const response = await request(axiosPrivate, {
+      url: "/users/reset-password",
+      method: "PUT",
+      data: { oldPassword, newPassword },
+    });
+    return response.data;
+  } catch (error) {
+    // Sai mật khẩu hiện tại, mật khẩu mới trùng cũ, không đúng quy tắc... đều có câu riêng từ backend
+    throw new Error(getApiErrorMessage(error, t("api:user.changePasswordFailed")));
   }
 };

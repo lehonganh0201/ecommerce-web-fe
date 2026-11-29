@@ -2,6 +2,7 @@ import { request } from "@/utils/axios/axios-http";
 import { axiosPrivate, axiosPublic } from "@/utils/axios/axiosInstance";
 import { t } from "@/i18n/format";
 import { syncLanguageAfterLogin } from "@/i18n/userLanguage";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 export const register = async (data) => {
   try {
@@ -23,7 +24,7 @@ export const register = async (data) => {
     });
   } catch (error) {
     console.log(error);
-    throw new Error(t("auth:api.registerFailed"));
+    throw new Error(getApiErrorMessage(error, t("auth:api.registerFailed")));
   }
 };
 
@@ -38,7 +39,7 @@ export const verifyOTP = async (data) => {
     return response;
   } catch (error) {
     console.log(error);
-    throw new Error(t("auth:api.verifyOtpFailed"));
+    throw new Error(getApiErrorMessage(error, t("auth:api.verifyOtpFailed")));
   }
 };
 
@@ -97,7 +98,6 @@ export const login = async (data) => {
 export const refreshToken = async () => {
   try {
     const refresh_token = localStorage.getItem("refreshToken");
-    console.log("Refresh token called:", refresh_token);
     if (!refresh_token) throw new Error("No refresh token found");
 
     const response = await request(axiosPublic, {
@@ -127,7 +127,7 @@ export const forgotPassword = async (data) => {
     });
   } catch (error) {
     console.log(error);
-    throw new Error(t("auth:api.forgotPasswordFailed"));
+    throw new Error(getApiErrorMessage(error, t("auth:api.forgotPasswordFailed")));
   }
 };
 
@@ -149,19 +149,42 @@ export const changePassword = async (data) => {
   }
 };
 
+/** Xoá phiên đăng nhập trên trình duyệt. */
+export const clearSession = () => {
+  ["accessToken", "refreshToken", "role", "fullName"].forEach((key) => localStorage.removeItem(key));
+};
+
+/**
+ * Đăng xuất: gửi access token (header, do interceptor gắn) và refresh token (body) để backend thu hồi cả hai.
+ * Phiên trên trình duyệt luôn bị xoá, kể cả khi gọi API lỗi (mất mạng, token đã hết hạn...).
+ */
 export const logout = async () => {
+  const refresh_token = localStorage.getItem("refreshToken");
   try {
-    const refresh_token = localStorage.getItem("refreshToken");
     const response = await request(axiosPrivate, {
       url: "/auth/logout",
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${refresh_token}`,
-      },
+      data: { refreshToken: refresh_token },
     });
     return response.data;
   } catch (error) {
     console.error("Logout API error:", error);
-    throw error;
+    return null;
+  } finally {
+    clearSession();
+  }
+};
+
+/** Gửi lại OTP kích hoạt tài khoản (backend cho tối đa 1 lần / phút / email). */
+export const resendOtp = async (email) => {
+  try {
+    const response = await request(axiosPublic, {
+      url: "/auth/resend-otp",
+      method: "POST",
+      data: { email },
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(getApiErrorMessage(error, t("auth:api.resendOtpFailed")));
   }
 };

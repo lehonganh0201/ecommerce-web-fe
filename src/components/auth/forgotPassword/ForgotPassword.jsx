@@ -1,7 +1,6 @@
 /* eslint-disable */
 import React, { useState } from "react";
-import axios from "axios";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 
 import "./ForgotPassword.scss";
@@ -26,19 +25,8 @@ const ForgotPassword = ({ setIsForgotPassword }) => {
       setUsernameOrEmail("");
       setIsForgotPassword(false);
     } catch (error) {
-      if (axios.isAxiosError(error) && error.response) {
-        switch (error.response.status) {
-          case 500:
-            toast.error(t("error.system"));
-            break;
-          case 404:
-            toast.error(t("error.accountNotFound"));
-            break;
-          default:
-            toast.error(t("error.checkConnection"));
-        }
-      }
-      console.log(error);
+      // forgotPassword() ném Error mang câu lỗi backend (email sai định dạng, gửi quá nhiều lần...)
+      toast.error(error.message || t("error.checkConnection"));
     }
   };
   return (

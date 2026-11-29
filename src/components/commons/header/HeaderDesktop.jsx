@@ -15,7 +15,7 @@ import { MdOutlineAccountCircle } from "react-icons/md";
 import { GrCart } from "react-icons/gr";
 
 import "./HeaderDesktop.scss";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { getProductsInCart } from "@/apis/cart";
 import { setQuantityOfCart } from "@/store/orderSlice";
 import { searchProducts } from "@/apis/product";

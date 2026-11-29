@@ -1,10 +1,13 @@
 /* eslint-disable */
 import React, { useEffect, useState } from "react";
 import { MdOutlineAccountCircle } from "react-icons/md";
-import { toast } from "react-toastify";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import "./Information.scss";
-import { getMe, uploadAvatar } from "@/apis/user";
+import { changeMyPassword, getMe, uploadAvatar } from "@/apis/user";
+import { clearSession } from "@/apis/auth";
+import { PASSWORD_PATTERN } from "@/utils/validation/authValidation";
+import { useNavigate } from "react-router-dom";
 
 const Infomation = () => {
   const { t } = useTranslation("profile");
@@ -23,6 +26,8 @@ const Infomation = () => {
   });
   const [avatar, setAvatar] = useState(null); 
   const [uploading, setUploading] = useState(false); 
+  const [savingPassword, setSavingPassword] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchUserInformation = async () => {
@@ -102,6 +107,7 @@ const Infomation = () => {
 
   const handleSubmitChangePassword = async () => {
     const { oldPassword, newPassword, confirmNewPassword } = passwords;
+    if (savingPassword) return;
     if (!oldPassword || !newPassword || !confirmNewPassword) {
       toast.error(t("password.fillAll"));
       return;
@@ -110,25 +116,25 @@ const Infomation = () => {
       toast.error(t("password.mismatch"));
       return;
     }
-    if (newPassword.length < 6) {
-      toast.error(t("password.minLength"));
+    if (!PASSWORD_PATTERN.test(newPassword)) {
+      toast.error(t("password.pattern"));
       return;
     }
-    // TODO: Gọi API đổi mật khẩu, ví dụ: await changePassword({ oldPassword, newPassword });
+    if (newPassword === oldPassword) {
+      toast.error(t("password.sameAsOld"));
+      return;
+    }
+    setSavingPassword(true);
     try {
-      // const response = await changePassword({ oldPassword, newPassword });
-      // if (response.success) {
-      toast.success(t("password.success"));
-      setShowChangePassword(false);
-      setPasswords({
-        oldPassword: "",
-        newPassword: "",
-        confirmNewPassword: "",
-      });
-      // }
+      await changeMyPassword({ oldPassword, newPassword });
+      // Backend đã thu hồi mọi phiên (kể cả phiên này): đăng nhập lại bằng mật khẩu mới
+      clearSession();
+      toast.success(t("password.successRelogin"), { duration: 4000 });
+      navigate("/auth");
     } catch (error) {
-      console.error("Error changing password:", error);
-      toast.error(t("password.error"));
+      toast.error(error.message || t("password.error"));
+    } finally {
+      setSavingPassword(false);
     }
   };
 
@@ -226,9 +232,10 @@ const Infomation = () => {
                 <div className="information__content__form__btn__group">
                   <button
                     onClick={handleSubmitChangePassword}
+                    disabled={savingPassword}
                     className="information__content__form__btn__group-save"
                   >
-                    {t("common:action.save")}
+                    {savingPassword ? t("password.saving") : t("common:action.save")}
                   </button>
                   <button
                     onClick={handleCancelChangePassword}
